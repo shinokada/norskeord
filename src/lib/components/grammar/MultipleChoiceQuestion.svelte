@@ -7,6 +7,19 @@
 
   const LETTERS = ['A', 'B', 'C', 'D'];
 
+  // The data lists the correct option first in most questions, so show the options in
+  // random order. Each option keeps its letter (the reveal screen lists them in data
+  // order), so only the display order changes. Re-rolled only when the question changes.
+  const shuffledOptions = $derived.by(() => {
+    void question.id;
+    const list = (question.options ?? []).map((option, i) => ({ option, i }));
+    for (let k = list.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [list[k], list[j]] = [list[j], list[k]];
+    }
+    return list;
+  });
+
   // "A eller B" / "A, B eller C"
   let keyHint = $derived.by(() => {
     const letters = LETTERS.slice(0, question.options?.length ?? 0);
@@ -56,7 +69,7 @@
   aria-labelledby="mc-{question.id}-instr mc-{question.id}-sentence mc-{question.id}-prompt"
   class="flex flex-col gap-3"
 >
-  {#each question.options ?? [] as option, i (option)}
+  {#each shuffledOptions as { option, i } (option)}
     <button
       type="button"
       onclick={() => onsubmit(option)}

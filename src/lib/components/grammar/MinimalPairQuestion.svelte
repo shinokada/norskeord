@@ -5,6 +5,19 @@
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();
 
+  // The data lists the correct sentence as A in most questions, so show the two
+  // sentences in random order. Each sentence keeps its letter (the reveal screen and
+  // the explanations refer to A/B), so only the display order changes. Re-rolled only
+  // when the question changes.
+  const swapped = $derived.by(() => {
+    void question.id;
+    return Math.random() < 0.5;
+  });
+  const firstLetter = $derived(swapped ? 'B' : 'A');
+  const secondLetter = $derived(swapped ? 'A' : 'B');
+  const first = $derived(swapped ? question.optionB : question.optionA);
+  const second = $derived(swapped ? question.optionA : question.optionB);
+
   function handleKeyDown(e: KeyboardEvent) {
     const i = optionKeyIndex(e, 2);
     if (i === -1) return;
@@ -40,28 +53,28 @@
 >
   <button
     type="button"
-    onclick={() => onsubmit('A')}
-    aria-keyshortcuts="a"
+    onclick={() => onsubmit(firstLetter)}
+    aria-keyshortcuts={firstLetter.toLowerCase()}
     class="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left text-sm font-medium text-gray-800 transition-colors hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-indigo-500 dark:hover:bg-indigo-900/30 dark:focus-visible:ring-indigo-400"
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >A</span
+      >{firstLetter}</span
     >
-    <span>{question.optionA}</span>
+    <span>{first}</span>
   </button>
 
   <button
     type="button"
-    onclick={() => onsubmit('B')}
-    aria-keyshortcuts="b"
+    onclick={() => onsubmit(secondLetter)}
+    aria-keyshortcuts={secondLetter.toLowerCase()}
     class="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left text-sm font-medium text-gray-800 transition-colors hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-indigo-500 dark:hover:bg-indigo-900/30 dark:focus-visible:ring-indigo-400"
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >B</span
+      >{secondLetter}</span
     >
-    <span>{question.optionB}</span>
+    <span>{second}</span>
   </button>
 </div>
 
