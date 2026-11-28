@@ -1,5 +1,13 @@
 # norske-flashcard
 
+## 2.122.0
+
+### Minor Changes
+
+- - **New Features**
+    - Answer choices now appear in a shuffled order when a question changes, with their labels and keyboard shortcuts matching their displayed positions.
+    - Minimal-pair questions may show the two sentences in either order. Each answer remains linked to its original sentence, so selecting a sentence submits the corresponding answer.
+
 ## 2.121.1
 
 ### Patch Changes
