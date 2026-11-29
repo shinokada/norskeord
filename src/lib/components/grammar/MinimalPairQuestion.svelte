@@ -1,28 +1,30 @@
 <script lang="ts">
   import type { GrammarQuestion } from '$lib/types';
   import { optionKeyIndex } from '$lib/grammar/option-keys';
+  import { optionOrder } from '$lib/grammar/option-order';
 
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();
 
-  // The data lists the correct sentence as A in most questions, so show the two
-  // sentences in random order. Each sentence keeps its letter (the reveal screen and
-  // the explanations refer to A/B), so only the display order changes. Re-rolled only
-  // when the question changes.
-  const swapped = $derived.by(() => {
-    void question.id;
-    return Math.random() < 0.5;
-  });
-  const firstLetter = $derived(swapped ? 'B' : 'A');
-  const secondLetter = $derived(swapped ? 'A' : 'B');
-  const first = $derived(swapped ? question.optionB : question.optionA);
-  const second = $derived(swapped ? question.optionA : question.optionB);
+  const LETTERS = ['A', 'B'];
+
+  // Shown in a random order (see option-order.ts); the labels A/B follow the position
+  // on screen. `answer` is the letter the sentence has in the data, which is what
+  // gets graded.
+  const order = $derived(optionOrder(question.id, 2));
+  const shown = $derived(
+    order.map((orig, pos) => ({
+      label: LETTERS[pos],
+      answer: LETTERS[orig],
+      text: (orig === 0 ? question.optionA : question.optionB) ?? ''
+    }))
+  );
 
   function handleKeyDown(e: KeyboardEvent) {
     const i = optionKeyIndex(e, 2);
     if (i === -1) return;
     e.preventDefault();
-    onsubmit(i === 0 ? 'A' : 'B');
+    onsubmit(shown[i].answer);
   }
 </script>
 
@@ -53,28 +55,28 @@
 >
   <button
     type="button"
-    onclick={() => onsubmit(firstLetter)}
-    aria-keyshortcuts={firstLetter.toLowerCase()}
+    onclick={() => onsubmit(shown[0].answer)}
+    aria-keyshortcuts="a"
     class="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left text-sm font-medium text-gray-800 transition-colors hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-indigo-500 dark:hover:bg-indigo-900/30 dark:focus-visible:ring-indigo-400"
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >{firstLetter}</span
+      >A</span
     >
-    <span>{first}</span>
+    <span>{shown[0].text}</span>
   </button>
 
   <button
     type="button"
-    onclick={() => onsubmit(secondLetter)}
-    aria-keyshortcuts={secondLetter.toLowerCase()}
+    onclick={() => onsubmit(shown[1].answer)}
+    aria-keyshortcuts="b"
     class="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-left text-sm font-medium text-gray-800 transition-colors hover:border-indigo-400 hover:bg-indigo-50 focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:border-indigo-500 dark:hover:bg-indigo-900/30 dark:focus-visible:ring-indigo-400"
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >{secondLetter}</span
+      >B</span
     >
-    <span>{second}</span>
+    <span>{shown[1].text}</span>
   </button>
 </div>
 

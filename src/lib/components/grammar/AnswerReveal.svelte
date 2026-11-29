@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import type { GrammarQuestion, GrammarRule } from '$lib/types';
   import ExplanationText from './ExplanationText.svelte';
+  import { optionOrder } from '$lib/grammar/option-order';
 
   let {
     question,
@@ -48,23 +49,32 @@
     picked: boolean;
   }
 
+  // Options are listed in the order the learner saw them (see option-order.ts), with
+  // labels by position. Grading still uses the data letter / option text.
   let options = $derived.by((): RevealOption[] => {
     if (question.type === 'minimal-pair') {
-      return [
-        { label: 'A', text: question.optionA ?? '' },
-        { label: 'B', text: question.optionB ?? '' }
-      ].map((o) => ({
-        ...o,
-        correct: same(question.answer, o.label),
-        picked: same(userAnswer, o.label)
-      }));
+      return optionOrder(question.id, 2).map((orig, pos) => {
+        const letter = LETTERS[orig];
+        return {
+          label: LETTERS[pos],
+          text: (orig === 0 ? question.optionA : question.optionB) ?? '',
+          correct: same(question.answer, letter),
+          picked: same(userAnswer, letter)
+        };
+      });
     }
     if (question.type === 'multiple-choice' || question.type === 'punctuation') {
-      return (question.options ?? []).map((text, i) => ({
-        label: LETTERS[i] ?? String(i + 1),
-        text,
-        correct: same(question.answer, text),
-        picked: userAnswer !== '' && same(userAnswer, text)
+      const texts = question.options ?? [];
+      // Punctuation questions are not shuffled.
+      const order =
+        question.type === 'multiple-choice'
+          ? optionOrder(question.id, texts.length)
+          : texts.map((_, i) => i);
+      return order.map((orig, pos) => ({
+        label: LETTERS[pos] ?? String(pos + 1),
+        text: texts[orig],
+        correct: same(question.answer, texts[orig]),
+        picked: userAnswer !== '' && same(userAnswer, texts[orig])
       }));
     }
     return [];

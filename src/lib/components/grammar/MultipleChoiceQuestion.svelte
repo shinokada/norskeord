@@ -1,23 +1,18 @@
 <script lang="ts">
   import type { GrammarQuestion } from '$lib/types';
   import { optionKeyIndex } from '$lib/grammar/option-keys';
+  import { optionOrder } from '$lib/grammar/option-order';
 
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();
 
   const LETTERS = ['A', 'B', 'C', 'D'];
 
-  // The data lists the correct option first in most questions, so show the options in
-  // random order. Each option keeps its letter (the reveal screen lists them in data
-  // order), so only the display order changes. Re-rolled only when the question changes.
-  const shuffledOptions = $derived.by(() => {
-    void question.id;
-    const list = (question.options ?? []).map((option, i) => ({ option, i }));
-    for (let k = list.length - 1; k > 0; k--) {
-      const j = Math.floor(Math.random() * (k + 1));
-      [list[k], list[j]] = [list[j], list[k]];
-    }
-    return list;
+  // Shown in a random order (see option-order.ts); the labels A/B/C follow the
+  // position on screen and match the reveal screen.
+  const shownOptions = $derived.by(() => {
+    const options = question.options ?? [];
+    return optionOrder(question.id, options.length).map((orig) => options[orig]);
   });
 
   // "A eller B" / "A, B eller C"
@@ -28,7 +23,7 @@
   });
 
   function handleKeyDown(e: KeyboardEvent) {
-    const options = question.options ?? [];
+    const options = shownOptions;
     const i = optionKeyIndex(e, Math.min(options.length, LETTERS.length));
     if (i === -1) return;
     e.preventDefault();
@@ -69,7 +64,7 @@
   aria-labelledby="mc-{question.id}-instr mc-{question.id}-sentence mc-{question.id}-prompt"
   class="flex flex-col gap-3"
 >
-  {#each shuffledOptions as { option, i } (option)}
+  {#each shownOptions as option, i (option)}
     <button
       type="button"
       onclick={() => onsubmit(option)}
