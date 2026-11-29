@@ -1,5 +1,20 @@
 # norske-flashcard
 
+## 2.122.1
+
+### Patch Changes
+
+- fix(grammar): fix minimal-pair answers, add third option to some questions
+
+  - 20 minimal-pair questions had the full sentence as answer instead of "A"/"B",
+    so they could never be marked correct.
+  - gq-adj-125 and gq-adj-131 used `options` under minimal-pair; make them
+    multiple-choice.
+  - Convert gq-dendisse-006/010, gq-reflposs-006/013/019 and the two adj
+    questions to three options.
+
+  - chore: submodule update
+
 ## 2.122.0
 
 ### Minor Changes
