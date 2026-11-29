@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { GrammarQuestion } from '$lib/types';
   import * as m from '$lib/paraglide/messages';
+  import { optionOrder } from '$lib/grammar/option-order';
 
   interface GrammarResult {
     question: GrammarQuestion;
@@ -36,18 +37,35 @@
     return '📖';
   }
 
+  const LABELS = ['A', 'B'];
+
+  // Minimal-pair questions are shown in a random order (see option-order.ts), but the
+  // stored answer and the data use the original letters. Convert a data letter to the
+  // label the learner saw. Grading and result.correct keep using the data letters.
+  function shownLabel(q: GrammarQuestion, letter: string): string {
+    if (q.type !== 'minimal-pair') return letter;
+    const orig = letter === 'A' ? 0 : letter === 'B' ? 1 : -1;
+    if (orig === -1) return letter;
+    const pos = optionOrder(q.id, 2).indexOf(orig);
+    return pos === -1 ? letter : LABELS[pos];
+  }
+
   function stimulus(q: GrammarQuestion): string {
     if (q.type === 'fill') return q.sentence ?? q.answer;
     if (q.type === 'transform') return q.source ?? q.answer;
     if (q.type === 'order') return (q.tokens ?? []).join(' / ');
-    if (q.type === 'minimal-pair') return `A: ${q.optionA}  |  B: ${q.optionB}`;
+    if (q.type === 'minimal-pair') {
+      return optionOrder(q.id, 2)
+        .map((orig, pos) => `${LABELS[pos]}: ${orig === 0 ? q.optionA : q.optionB}`)
+        .join('  |  ');
+    }
     if (q.type === 'multiple-choice') return q.prompt ?? (q.options ?? []).join(' / ');
     return q.answer;
   }
 
   function correctDisplay(q: GrammarQuestion): string {
     if (q.type === 'minimal-pair') {
-      return `${q.answer}: ${q.answer === 'A' ? q.optionA : q.optionB}`;
+      return `${shownLabel(q, q.answer)}: ${q.answer === 'A' ? q.optionA : q.optionB}`;
     }
     return q.answer;
   }
@@ -89,7 +107,7 @@
           {#if !result.correct && result.userAnswer}
             <p class="mt-0.5 text-xs text-gray-600 dark:text-gray-300">
               {m.grammar_summary_you_wrote()}
-              {result.userAnswer}
+              {shownLabel(result.question, result.userAnswer)}
             </p>
           {/if}
         </div>
