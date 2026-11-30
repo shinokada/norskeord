@@ -1,5 +1,16 @@
 # norske-flashcard
 
+## 2.122.2
+
+### Patch Changes
+
+- fix(grammar): fall back to sentence when transform source is missing
+
+  TransformQuestion only rendered `question.source`, so items that use `sentence` showed an empty "" under the prompt. Show `question.source ?? question.sentence` instead.
+
+  - **Bug Fixes**
+    - Source sentences now display the provided source text when available, with the original sentence shown as a fallback.
+
 ## 2.122.1
 
 ### Patch Changes
