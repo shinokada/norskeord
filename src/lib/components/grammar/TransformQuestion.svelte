@@ -35,7 +35,7 @@
   id="transform-{question.id}-source"
   class="mb-4 text-lg font-medium text-gray-900 italic dark:text-white"
 >
-  "{question.source}"
+  "{question.source ?? question.sentence}"
 </p>
 
 <div class="flex items-start gap-2">
