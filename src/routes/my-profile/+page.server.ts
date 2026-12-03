@@ -131,6 +131,16 @@ export const actions: Actions = {
     const quiz_limit_raw = data.get('quiz_limit') as string | null;
     const quiz_limit =
       quiz_limit_raw === null || quiz_limit_raw === 'default' ? null : parseInt(quiz_limit_raw, 10);
+    // grammar_limit: unlike session_limit and quiz_limit, a missing field leaves the stored value
+    // alone (undefined, left out of the update). Otherwise an old cached page (the app is a PWA)
+    // that saves other preferences without this field would switch the learner to "All" (null).
+    const grammar_limit_raw = data.get('grammar_limit') as string | null;
+    const grammar_limit: number | null | undefined =
+      grammar_limit_raw === null
+        ? undefined
+        : grammar_limit_raw === 'all'
+          ? null
+          : parseInt(grammar_limit_raw, 10);
     // show_example checkbox: present with value 'true' when checked, absent when unchecked
     const show_example = data.get('show_example') === 'true';
     const fsrs_retention_raw = data.get('fsrs_retention') as string | null;
@@ -148,6 +158,7 @@ export const actions: Actions = {
     const validPitches = [0.7, 1.0, 1.3];
     const validLimits = [10, 20, 30, 50, null];
     const validQuizLimits = [5, 10, 15, 20, null];
+    const validGrammarLimits = [10, 20, 30, 50, null];
     const validRetentions = [0.8, 0.9, 0.95, null];
 
     if (current_level && !validLevels.includes(current_level)) {
@@ -177,6 +188,9 @@ export const actions: Actions = {
     if (!validQuizLimits.includes(quiz_limit)) {
       return fail(422, { field: 'quiz_limit', message: 'Invalid quiz limit.' });
     }
+    if (grammar_limit !== undefined && !validGrammarLimits.includes(grammar_limit)) {
+      return fail(422, { field: 'grammar_limit', message: 'Invalid grammar limit.' });
+    }
     if (!validRetentions.includes(fsrs_retention)) {
       return fail(422, { field: 'fsrs_retention', message: 'Invalid review intensity.' });
     }
@@ -191,6 +205,7 @@ export const actions: Actions = {
       ...(voice_pitch !== null && { voice_pitch }),
       session_limit,
       quiz_limit,
+      ...(grammar_limit !== undefined && { grammar_limit }),
       show_example,
       fsrs_retention
     };

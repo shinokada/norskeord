@@ -11,6 +11,7 @@
   import SegmentedControl from '$lib/components/ui/SegmentedControl.svelte';
   import { toast } from '$lib/stores/toast.svelte';
   import { getSessionLimit, seedSessionLimit } from '$lib/session-limit';
+  import { seedGrammarLimit } from '$lib/grammar/grammar-limit';
 
   let {
     profile,
@@ -64,6 +65,7 @@
   let quizLimit = $state(
     untrack(() => (profile?.quiz_limit != null ? String(profile.quiz_limit) : 'default'))
   );
+  let grammarLimit = $state(untrack(() => seedGrammarLimit(profile)));
   let showExample = $state(untrack(() => profile?.show_example ?? false));
   let fsrsRetention = $state(
     untrack(() => (profile?.fsrs_retention != null ? String(profile.fsrs_retention) : 'default'))
@@ -82,6 +84,14 @@
     { value: 'default', label: m.profile_prefs_quiz_10_default() },
     { value: '15', label: m.profile_prefs_quiz_15() },
     { value: '20', label: m.profile_prefs_quiz_20() }
+  ];
+
+  const grammarLimitOptions = [
+    { value: '10', label: m.profile_prefs_grammar_10() },
+    { value: '20', label: m.profile_prefs_grammar_20() },
+    { value: '30', label: m.profile_prefs_grammar_30() },
+    { value: '50', label: m.profile_prefs_grammar_50() },
+    { value: 'all', label: m.profile_prefs_grammar_all() }
   ];
 
   const reviewIntensityOptions = [
@@ -133,6 +143,7 @@
     body.append('voice_pitch', voicePitch);
     body.append('session_limit', sessionLimit);
     body.append('quiz_limit', quizLimit);
+    body.append('grammar_limit', grammarLimit);
     if (showExample) body.append('show_example', 'true');
     body.append('fsrs_retention', fsrsRetention);
 
@@ -167,6 +178,7 @@
       voicePitch,
       sessionLimit,
       quizLimit,
+      grammarLimit,
       showExample,
       fsrsRetention
     ];
@@ -339,6 +351,29 @@
       </select>
       <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
         {m.profile_prefs_quiz_limit_hint()}
+      </p>
+    </div>
+
+    <!-- Grammar questions per session -->
+    <div>
+      <label
+        for="grammar_limit"
+        class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+      >
+        {m.profile_prefs_grammar_limit()}
+      </label>
+      <select
+        id="grammar_limit"
+        name="grammar_limit"
+        bind:value={grammarLimit}
+        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none dark:border-white/20 dark:bg-indigo-900/30 dark:text-gray-100"
+      >
+        {#each grammarLimitOptions as opt (opt.value)}
+          <option value={opt.value}>{opt.label}</option>
+        {/each}
+      </select>
+      <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
+        {m.profile_prefs_grammar_limit_hint()}
       </p>
     </div>
 

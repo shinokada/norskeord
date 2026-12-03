@@ -71,6 +71,7 @@ CREATE TABLE public.profiles (
   flashcard_language text NOT NULL DEFAULT 'english'::text CHECK (flashcard_language = ANY (ARRAY['english'::text, 'spanish'::text, 'ukrainian'::text, 'german'::text])),
   fsrs_retention numeric CHECK (fsrs_retention IS NULL OR (fsrs_retention = ANY (ARRAY[0.80, 0.90, 0.95]))),
   country text CHECK (country IS NULL OR country ~ '^[A-Z]{2}$'::text),
+  grammar_limit integer DEFAULT 20 CHECK (grammar_limit IS NULL OR (grammar_limit = ANY (ARRAY[10, 20, 30, 50]))),
   CONSTRAINT profiles_pkey PRIMARY KEY (id),
   CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
 );

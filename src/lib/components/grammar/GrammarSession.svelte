@@ -10,6 +10,7 @@
     countDueToday
   } from '$lib/progress';
   import { buildGrammarSession, gradeGrammarAnswer } from '$lib/grammar/session';
+  import { resolveGrammarLimit } from '$lib/grammar/grammar-limit';
   import { pickProgress } from '$lib/grammar/topic-page';
   import { GRAMMAR_RULES } from '$lib/grammar/rules';
   import * as m from '$lib/paraglide/messages';
@@ -49,8 +50,6 @@
     userAnswer: string;
   }
 
-  const SESSION_SIZE = 10;
-
   let sessionState = $state<SessionState>('loading');
   let questions = $state<GrammarQuestion[]>([]);
   let currentIndex = $state(0);
@@ -68,6 +67,12 @@
   // FSRS review-intensity preset from layout server (0.8/0.9/0.95, or null for
   // default Standard). Only meaningful when userId is set (Plus users).
   let fsrsRetention = $derived((page.data.fsrsRetention as number | null | undefined) ?? null);
+
+  // Questions per session from the profile (layout server): a number, null = All questions,
+  // undefined (guest or no profile row) = 20. Read when a session starts, so a restart uses it.
+  let sessionLimit = $derived(
+    resolveGrammarLimit(page.data.grammarLimit as number | null | undefined)
+  );
 
   let current = $derived(questions[currentIndex]);
   // Single-topic pages pass `rule`; chapter practice mixes topics, so it passes
@@ -99,7 +104,7 @@
   });
 
   function start() {
-    questions = buildGrammarSession(pool, progressMap, SESSION_SIZE);
+    questions = buildGrammarSession(pool, progressMap, sessionLimit ?? pool.length);
     currentIndex = 0;
     correctCount = 0;
     results = [];
