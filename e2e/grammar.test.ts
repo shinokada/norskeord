@@ -152,9 +152,9 @@ test('free user sees an A1-only session for a topic that also has plusOnly items
   // see ai-docs/gating-rules.md); its A2/B1 content stays Plus-gated even
   // though the topic itself spans A1/A2/B1. Gating is per (topic, cefr), not
   // a fixed count — free users get every non-plusOnly A1 question, capped
-  // only by the session's own SESSION_SIZE (10) if the free pool exceeds it.
-  // noun-plurals has 8 free A1 questions (none plusOnly), so the free session
-  // here is 8 questions, not the full 10-question cap.
+  // only by the learner's grammar limit (profile grammar_limit; guests play 20) if the free pool
+  // exceeds it. noun-plurals has 8 free A1 questions (none plusOnly), so the free session
+  // here is 8 questions.
   // The lock screen (🔒) only shows when playable.length === 0, i.e. when ALL
   // questions are plusOnly:true, which isn't the case here.
   await page.goto('/grammar/noun-plurals');
@@ -163,6 +163,18 @@ test('free user sees an A1-only session for a topic that also has plusOnly items
   const questionCounter = page.getByText(/question \d+ of|spørsmål \d+ av/i);
   await expect(questionCounter).toBeVisible({ timeout: 10000 });
   await expect(page.getByText(/of 8|av 8/i)).toBeVisible({ timeout: 5000 });
+});
+
+test('a guest plays every question of a 12-question topic (default grammar limit is 20)', async ({
+  page
+}) => {
+  // preteritum-a1 (section 11.7) has 12 free A1 questions. Sessions used to be capped at 10, so
+  // /my-progress showed 12/12 but a session played 10. A guest has no profile, so the default
+  // limit of 20 applies and all 12 are played.
+  await page.goto('/grammar/preteritum-a1?level=A1');
+  await openPractice(page);
+  await expect(page.getByText(/question \d+ of|spørsmål \d+ av/i)).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText(/of 12|av 12/i)).toBeVisible({ timeout: 5000 });
 });
 
 test('Plus user can answer a grammar question and progress is written to localStorage', async ({

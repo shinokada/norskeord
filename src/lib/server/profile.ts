@@ -18,6 +18,7 @@ export interface Profile {
   voice_pitch: number;
   session_limit: number | null; // null = All cards; the column default is 20
   quiz_limit: number | null; // null = default (10)
+  grammar_limit: number | null; // null = All questions; the column default is 20
   show_example: boolean; // show example translation below the card by default
   fsrs_retention: number | null; // FSRS request_retention preset: 0.8/0.9/0.95, null = default (0.9)
   country: string | null; // ISO 3166-1 alpha-2 from cf-ipcountry; set once by the root layout load, never by the UI
@@ -50,6 +51,7 @@ export type ProfileUpdate = Partial<
     | 'voice_pitch'
     | 'session_limit'
     | 'quiz_limit'
+    | 'grammar_limit'
     | 'show_example'
     | 'fsrs_retention'
   >

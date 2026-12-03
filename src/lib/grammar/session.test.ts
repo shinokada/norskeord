@@ -258,6 +258,12 @@ describe('buildGrammarSession', () => {
     expect(buildGrammarSession(pool.slice(0, 3), {}, 10)).toHaveLength(3);
   });
 
+  it('returns every question exactly once when the count is the pool length ("All questions")', () => {
+    const session = buildGrammarSession(pool, {}, pool.length);
+    expect(session).toHaveLength(pool.length);
+    expect(new Set(session.map((q) => q.id)).size).toBe(pool.length);
+  });
+
   it('prioritises overdue/new cards over far-future ones', () => {
     // Make every card far-future except one, which we expect to be selected.
     const map: Record<string, CardProgress> = {};

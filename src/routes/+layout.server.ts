@@ -51,6 +51,9 @@ export const load = async ({ url, locals, request }) => {
   // undefined = guest or no profile row (the client falls back to localStorage),
   // null = the profile chose "All cards", number = that limit.
   let sessionLimit: number | null | undefined = undefined;
+  // Same shape for grammar: undefined = guest or no profile row (the session plays 20),
+  // null = the profile chose "All questions", number = that limit.
+  let grammarLimit: number | null | undefined = undefined;
   let showExample: boolean = false;
   let onboardingDone: boolean = false;
   let onboardingSnoozedAt: string | null = null;
@@ -61,13 +64,14 @@ export const load = async ({ url, locals, request }) => {
     const { data } = await locals.supabase
       .from('profiles')
       .select(
-        'display_name, current_level, session_limit, show_example, onboarding_done, onboarding_snoozed_at, flashcard_language, fsrs_retention, country'
+        'display_name, current_level, session_limit, grammar_limit, show_example, onboarding_done, onboarding_snoozed_at, flashcard_language, fsrs_retention, country'
       )
       .eq('id', locals.user.id)
       .maybeSingle();
     displayName = data?.display_name ?? null;
     currentLevel = data?.current_level ?? null;
     sessionLimit = data ? data.session_limit : undefined;
+    grammarLimit = data ? data.grammar_limit : undefined;
     showExample = data?.show_example ?? false;
     onboardingDone = data?.onboarding_done ?? false;
     onboardingSnoozedAt = data?.onboarding_snoozed_at ?? null;
@@ -101,6 +105,7 @@ export const load = async ({ url, locals, request }) => {
     displayName,
     currentLevel,
     sessionLimit,
+    grammarLimit,
     showExample,
     isAdmin: dev && locals.user?.email === ADMIN_EMAIL,
     // Onboarding
