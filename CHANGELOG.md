@@ -1,5 +1,15 @@
 # norske-flashcard
 
+## 2.123.0
+
+### Minor Changes
+
+- - **New Features**
+    - Choose a grammar-practice session size of 10, 20, 30, 50, or all available questions. The default is 20, with unseen and review-due questions prioritized.
+    - Guest sessions display their available question count.
+  - **Documentation**
+    - Added translations for the grammar-session limit preference in English, German, Spanish, Norwegian, and Ukrainian.
+
 ## 2.122.2
 
 ### Patch Changes
