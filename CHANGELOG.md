@@ -1,5 +1,14 @@
 # norske-flashcard
 
+## 2.123.1
+
+### Patch Changes
+
+- - **Updates**
+    - Progress labels now describe mastered or memorized items as familiar (or known, depending on language) across study statistics, grammar progress, sharing, and tooltips.
+    - Guidance clarifies that familiar items have been reviewed repeatedly, answered correctly most recently, and may continue returning for review at increasing intervals.
+    - A hint now explains the review threshold for familiar items.
+
 ## 2.123.0
 
 ### Minor Changes
