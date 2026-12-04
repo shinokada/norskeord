@@ -115,7 +115,7 @@ export function buildReviewHref(
  * "Learning" an almost-dead bucket: a card rated "Hard" once already reads
  * as fully "Memorized" in the stats bars. See progressBucket() below.
  */
-const LEARNING_REPS_THRESHOLD = 3;
+export const LEARNING_REPS_THRESHOLD = 3;
 
 /**
  * Buckets a card into review/learning/relearning for the stats bars
