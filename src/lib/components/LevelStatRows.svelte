@@ -7,7 +7,12 @@
   // accordion wrapper and no level loop — it renders exactly the rows it's
   // given, for whichever single level the caller is currently showing.
   // Level selection lives in the level-tabs UI (Phase 3), not here.
-  import { type StatRow, buildReviewHref, type ReviewType } from '$lib/stats';
+  import {
+    type StatRow,
+    buildReviewHref,
+    type ReviewType,
+    LEARNING_REPS_THRESHOLD
+  } from '$lib/stats';
   import type { CEFRLevel } from '$lib/types';
   import * as m from '$lib/paraglide/messages.js';
 
@@ -202,6 +207,10 @@
         <span class="inline-block h-2 w-3 rounded-sm bg-gray-100 dark:bg-gray-700"></span>
         {m.stats_new()}
       </span>
+      <!-- What "Familiar" (blue) means, and why a familiar card can still show a due badge. -->
+      <p class="w-full text-gray-500 dark:text-gray-400" data-testid="stat-familiar-hint">
+        {m.stats_familiar_hint({ count: LEARNING_REPS_THRESHOLD })}
+      </p>
     </div>
   </div>
 {/if}
