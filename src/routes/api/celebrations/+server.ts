@@ -89,6 +89,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
   // and an expired subscription. A failed read must not look like "not a member": that would
   // reset the stored Plus milestone and replay it later, so it ends the request instead.
   let days: number | null = null;
+  // False when the membership state could not be confirmed. The stored Plus milestone is then
+  // left as it is: clearing it would replay a milestone once the state is readable again.
+  let plusStateKnown = true;
   if (locals.plan === 'plus') {
     const { data: subscription, error: subscriptionError } = await locals.supabase
       .from('subscriptions')
@@ -100,15 +103,38 @@ export const POST: RequestHandler = async ({ request, locals }) => {
       return none();
     }
     days = plusDays((subscription?.plus_since as string | null | undefined) ?? null, new Date());
+  } else if (previous.lastPlus > 0) {
+    // `locals.plan` is 'free' both for a learner who is not a member and when the read in
+    // hooks.server.ts failed (it fails closed). With a stored Plus milestone, a second read
+    // tells them apart: only a successful read that shows no paid membership may clear it.
+    // This costs one query, only for a learner who has such a milestone.
+    const { data: subscription, error: subscriptionError } = await locals.supabase
+      .from('subscriptions')
+      .select('plus_since')
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (subscriptionError) {
+      console.error('[celebrations] subscription read failed:', subscriptionError.message);
+      plusStateKnown = false;
+    } else if (subscription?.plus_since) {
+      // The row still shows a paid membership while the plan says free (a failed read in the
+      // hooks, or a membership past its end date that the expiry webhook has not cleared yet).
+      // Not confirmed as ended, so keep the marker. The streak is still evaluated below.
+      plusStateKnown = false;
+    }
   }
 
-  const { celebration, next } = evaluateCelebration({
+  const evaluation = evaluateCelebration({
     // 'my-progress' leaves the streak alone: feeding the stored milestone back in neither
     // celebrates nor resets it.
     streak: streak ?? previous.lastStreak,
     plusDays: days,
     ...previous
   });
+  const { celebration } = evaluation;
+  const next = plusStateKnown
+    ? evaluation.next
+    : { ...evaluation.next, lastPlus: previous.lastPlus };
 
   if (stateChanged(previous, next)) {
     const { data: updated, error: updateError } = await locals.supabase

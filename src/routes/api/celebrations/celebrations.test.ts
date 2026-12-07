@@ -241,13 +241,80 @@ describe('POST /api/celebrations: Plus membership', () => {
     expect(updates[0].values).toEqual({ last_streak_milestone: 35, last_plus_milestone: 30 });
   });
 
-  it('resets the stored Plus milestone for a learner who is no longer a paid member', async () => {
+  it('resets the stored Plus milestone when a successful read shows no paid membership', async () => {
     const { post, updates, reads } = setup({
-      profile: { last_streak_milestone: 0, last_plus_milestone: 90 }
+      profile: { last_streak_milestone: 0, last_plus_milestone: 90 },
+      subscription: { plus_since: null }
     });
     expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 3 }))).toBeNull();
     expect(updates[0].values).toEqual({ last_streak_milestone: 0, last_plus_milestone: 0 });
+    expect(reads).toEqual(['profiles', 'subscriptions']);
+  });
+
+  it('also resets it when the learner has no subscription row at all', async () => {
+    const { post, updates } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 90 },
+      subscription: null
+    });
+    expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 3 }))).toBeNull();
+    expect(updates[0].values).toEqual({ last_streak_milestone: 0, last_plus_milestone: 0 });
+  });
+
+  it('does not read subscriptions for a free learner with no stored Plus milestone', async () => {
+    const { post, reads } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 0 }
+    });
+    await post({ trigger: 'session-complete', streak: 3 });
     expect(reads).toEqual(['profiles']);
+  });
+});
+
+describe('POST /api/celebrations: Plus marker when the plan says free but membership is unconfirmed', () => {
+  // locals.plan is 'free' when the read in hooks.server.ts failed (it fails closed).
+
+  it('keeps the Plus milestone when the second subscription read also fails', async () => {
+    const { post, updates } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 90 },
+      subscriptionError: { message: 'boom' }
+    });
+    expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 3 }))).toBeNull();
+    expect(updates).toEqual([]);
+  });
+
+  it('keeps the Plus milestone when the row still shows a paid membership', async () => {
+    const { post, updates } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 90 },
+      subscription: { plus_since: daysAgo(100) }
+    });
+    expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 3 }))).toBeNull();
+    expect(updates).toEqual([]);
+  });
+
+  it('still celebrates a streak and stores it without touching the Plus milestone', async () => {
+    const { post, updates } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 90 },
+      subscriptionError: { message: 'boom' }
+    });
+    expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 7 }))).toEqual({
+      kind: 'streak',
+      milestone: 7
+    });
+    expect(updates).toHaveLength(1);
+    expect(updates[0].values).toEqual({ last_streak_milestone: 7, last_plus_milestone: 90 });
+    expect(updates[0].filters).toEqual({
+      id: 'u1',
+      last_streak_milestone: 0,
+      last_plus_milestone: 90
+    });
+  });
+
+  it('does not celebrate Plus from the row alone (the plan decides who is a paid member)', async () => {
+    const { post, updates } = setup({
+      profile: { last_streak_milestone: 0, last_plus_milestone: 30 },
+      subscription: { plus_since: daysAgo(100) }
+    });
+    expect(await celebrationOf(await post({ trigger: 'session-complete', streak: 3 }))).toBeNull();
+    expect(updates).toEqual([]);
   });
 });
 
