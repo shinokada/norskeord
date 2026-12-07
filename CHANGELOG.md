@@ -1,5 +1,18 @@
 # norske-flashcard
 
+## 2.124.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added celebratory overlays for learning streak and Plus membership milestones, with confetti and options to dismiss.
+    - Celebration checks now run after vocabulary, grammar, and quiz sessions, and when viewing progress.
+    - Added celebration messages in English, German, Spanish, Norwegian, and Ukrainian.
+  - **Improvements**
+    - Plus membership milestones now reflect membership duration, including when a subscription starts again.
+  - **Bug Fixes**
+    - Improved reliability of level-filter selection in automated tests.
+
 ## 2.123.1
 
 ### Patch Changes
