@@ -33,6 +33,7 @@ CREATE TABLE public.subscriptions (
   status text NOT NULL DEFAULT 'inactive'::text CHECK (status = ANY (ARRAY['active'::text, 'cancelled'::text, 'expired'::text, 'inactive'::text, 'past_due'::text, 'trial'::text])),
   ls_event_at timestamp with time zone,
   trial_started_at timestamp with time zone,
+  plus_since timestamp with time zone,
   CONSTRAINT subscriptions_pkey PRIMARY KEY (user_id),
   CONSTRAINT subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
 );
@@ -72,6 +73,8 @@ CREATE TABLE public.profiles (
   fsrs_retention numeric CHECK (fsrs_retention IS NULL OR (fsrs_retention = ANY (ARRAY[0.80, 0.90, 0.95]))),
   country text CHECK (country IS NULL OR country ~ '^[A-Z]{2}$'::text),
   grammar_limit integer DEFAULT 20 CHECK (grammar_limit IS NULL OR (grammar_limit = ANY (ARRAY[10, 20, 30, 50]))),
+  last_streak_milestone integer NOT NULL DEFAULT 0 CHECK (last_streak_milestone >= 0),
+  last_plus_milestone integer NOT NULL DEFAULT 0 CHECK (last_plus_milestone >= 0),
   CONSTRAINT profiles_pkey PRIMARY KEY (id),
   CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
 );

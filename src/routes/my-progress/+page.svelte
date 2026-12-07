@@ -39,6 +39,7 @@
     type QuizStatsMap
   } from '$lib/quiz-stats';
   import { clozeStatRowsForLevel } from '$lib/cloze-stats';
+  import { checkCelebration } from '$lib/celebrations.svelte';
   import type { QuizCategoryCount } from '$lib/quiz-gate';
   // Counts only (level, category, vocab, uttrykk), no content, so it is safe in the client.
   import clozeCounts from '$lib/data/cloze-counts.json';
@@ -621,20 +622,11 @@
       // 53 weeks (a year) for Plus: the chart shows all of it on a wide screen and 26 weeks
       // on a narrow one (ActivityChart.svelte).
       activityCells = buildActivityGrid(studyDays, 53);
-      // Derive streak from study_days
-      const studyDaySet = new Set(Object.keys(studyDays));
-      let s = 0;
-      const todayStr = new Date().toISOString().slice(0, 10);
-      let cursorMs = Date.now();
-      // If today has no entry, start counting from yesterday
-      if (!studyDaySet.has(todayStr)) cursorMs -= 86_400_000;
-      while (true) {
-        const key = new Date(cursorMs).toISOString().slice(0, 10);
-        if (!studyDaySet.has(key)) break;
-        s++;
-        cursorMs -= 86_400_000;
-      }
-      streak = s;
+      // Same local-date rule the study_days rows are written with (todayLocalDate), and the
+      // same function the free/guest branch below and the celebrations use. Counting with UTC
+      // dates (toISOString) was off by one for part of each day for learners ahead of or
+      // behind UTC.
+      streak = getStreakFromStudyDays(studyDays);
     } else {
       // Free/guest: derive streak + activity from vocab, grammar AND quiz activity, so a
       // grammar-only or multiple-choice-only session still counts. There is no study_days
@@ -645,6 +637,11 @@
     }
 
     activityLoading = false;
+
+    // Plus fallback for a milestone reached on a day with no session (celebrations.md, Phase 5).
+    // It does nothing for a guest or a free learner. It runs after the page has loaded, so a slow
+    // check never holds the stats back.
+    void checkCelebration({ trigger: 'my-progress', userId: userId ?? null, plan });
   });
 
   async function handleReset() {

@@ -18,6 +18,7 @@
   import TrialEndedNotice from '$lib/components/TrialEndedNotice.svelte';
   import OnboardingSlides from '$lib/components/OnboardingSlides.svelte';
   import Toast from '$lib/components/ui/Toast.svelte';
+  import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
   import { validFlashcardPathPattern } from '$lib/utils';
   import { languageStore } from '$lib/stores/language.svelte';
   import { FLASHCARD_LANGUAGES } from '$lib/config';
@@ -178,3 +179,5 @@
 
 <InAppBrowserBanner />
 <Toast />
+<!-- Outside the locale key block, so it stays mounted; it renders only while a milestone is due. -->
+<CelebrationOverlay />

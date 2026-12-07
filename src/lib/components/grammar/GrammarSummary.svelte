@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
   import type { GrammarQuestion } from '$lib/types';
   import * as m from '$lib/paraglide/messages';
   import { optionOrder } from '$lib/grammar/option-order';
+  import { checkCelebration } from '$lib/celebrations.svelte';
 
   interface GrammarResult {
     question: GrammarQuestion;
@@ -28,6 +31,17 @@
     /** Set when a higher level has playable questions: shown instead of "see all levels". */
     nextLevel?: { level: string; href: string } | null;
   } = $props();
+
+  // Celebrations (ai-docs/implementation/celebrations.md, Phase 5). This component is mounted
+  // once per finished session: GrammarSession (topic page, chapter practice) and /review/grammar
+  // both render it only on the summary screen, so mounting is "the session ended".
+  onMount(() => {
+    void checkCelebration({
+      trigger: 'session-complete',
+      userId: page.data.user?.id ?? null,
+      plan: page.data.plan as 'free' | 'plus'
+    });
+  });
 
   function scoreEmoji(correct: number, t: number): string {
     const pct = t > 0 ? correct / t : 0;

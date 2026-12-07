@@ -38,7 +38,11 @@ REVOKE EXECUTE ON FUNCTION public.upsert_study_day(uuid, date) FROM anon;
 -- Only service_role may call this: it's SECURITY DEFINER and takes p_user_id
 -- as a raw parameter with no ownership check, so PUBLIC/anon/authenticated
 -- are explicitly revoked and only service_role is granted EXECUTE.
--- Deployed via: Supabase Dashboard → SQL Editor (024, 025, 026, 027)
+-- Deployed via: Supabase Dashboard → SQL Editor (024, 025, 026, 027, 038)
+-- 038 (celebrations.md): also maintains subscriptions.plus_since, the start of the current
+-- continuous PAID Plus membership. Set on the first paid event, a trial turning paid, a comeback
+-- after expiry, or a different Lemon Squeezy subscription id; kept on renewal, cancel, pause,
+-- resume and plan change; NULL when the plan is free. Backfilled by scripts/backfill-plus-since.ts.
 
 CREATE OR REPLACE FUNCTION public.upsert_subscription_if_newer(
   p_user_id uuid,
@@ -62,11 +66,15 @@ BEGIN
   INSERT INTO public.subscriptions (
     user_id, plan, status, billing_interval, valid_until,
     lemon_squeezy_subscription_id, lemon_squeezy_customer_id,
-    lemon_squeezy_order_id, ls_event_at
+    lemon_squeezy_order_id, ls_event_at, plus_since
   )
   VALUES (
     p_user_id, COALESCE(p_plan, 'free'), p_status, p_billing_interval, p_valid_until,
-    p_subscription_id, p_customer_id, p_order_id, p_event_at
+    p_subscription_id, p_customer_id, p_order_id, p_event_at,
+    CASE
+      WHEN COALESCE(p_plan, 'free') = 'plus' AND p_status IN ('active', 'cancelled', 'past_due')
+        THEN p_event_at
+    END
   )
   ON CONFLICT (user_id) DO UPDATE SET
     plan = COALESCE(p_plan, public.subscriptions.plan),
@@ -76,7 +84,19 @@ BEGIN
     lemon_squeezy_subscription_id = p_subscription_id,
     lemon_squeezy_customer_id = p_customer_id,
     lemon_squeezy_order_id = p_order_id,
-    ls_event_at = p_event_at
+    ls_event_at = p_event_at,
+    plus_since = CASE
+      -- Free (expired or unpaid): the continuous membership is over.
+      WHEN COALESCE(p_plan, public.subscriptions.plan) = 'free' THEN NULL
+      -- First paid event, a trial turning paid, a comeback after expiry, or a different
+      -- Lemon Squeezy subscription: the clock starts at this event.
+      WHEN public.subscriptions.plus_since IS NULL
+        OR public.subscriptions.status IN ('trial', 'expired', 'inactive')
+        OR public.subscriptions.lemon_squeezy_subscription_id IS DISTINCT FROM p_subscription_id
+        THEN p_event_at
+      -- Renewal, cancel, pause, resume, plan change: keep the clock.
+      ELSE public.subscriptions.plus_since
+    END
   WHERE
     public.subscriptions.ls_event_at IS NULL
     OR public.subscriptions.ls_event_at < p_event_at;

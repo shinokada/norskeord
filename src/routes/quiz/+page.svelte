@@ -50,6 +50,7 @@
   import { shellSession } from '$lib/stores/shellSession.svelte';
   import { sessionHeader } from '$lib/stores/sessionHeader.svelte';
   import { getTranslation, getExampleTranslation, categoryLabel } from '$lib/vocab-helpers';
+  import { checkCelebration } from '$lib/celebrations.svelte';
   import * as m from '$lib/paraglide/messages';
 
   let { data } = $props();
@@ -156,6 +157,26 @@
         onback: goToIdle
       });
     }
+  });
+
+  // Celebrations (ai-docs/implementation/celebrations.md, Phase 5): once when the summary screen
+  // appears, for Words and Sentences alike. A function for the same narrowing reason as
+  // hasQuestionsOnScreen. Starting another quiz and finishing it flips this again, so it checks
+  // again; the stored milestone stops a replay. The user id is the real one (not `userId` above,
+  // which is null for free users): a signed-in free learner has a server-side milestone too.
+  function hasSummaryOnScreen(state: QuizState): boolean {
+    return state === 'summary';
+  }
+  const summaryOnScreen = $derived(hasSummaryOnScreen(quizState));
+  $effect(() => {
+    if (!summaryOnScreen) return;
+    untrack(() => {
+      void checkCelebration({
+        trigger: 'session-complete',
+        userId: page.data.user?.id ?? null,
+        plan: page.data.plan as 'free' | 'plus'
+      });
+    });
   });
 
   // The picker is built from per-level, per-category counts (no entry content). The

@@ -1,5 +1,10 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
+  "celebration_streak_title": "Congratulations!",
+  "celebration_streak_body": "{count} days in a row. Keep it going!",
+  "celebration_plus_title": "Thank you!",
+  "celebration_plus_body": "You have been a Plus member for {count} days. It means a lot to us.",
+  "celebration_dismiss": "Close",
   "bottom_nav_progress": "Progress",
   "more_menu_title": "More",
   "more_menu_dark_mode": "Dark mode",

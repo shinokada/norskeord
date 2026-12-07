@@ -1,5 +1,10 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
+  "celebration_streak_title": "Вітаємо!",
+  "celebration_streak_body": "{count} днів поспіль. Так тримати!",
+  "celebration_plus_title": "Дякуємо!",
+  "celebration_plus_body": "Ви вже {count} днів з Plus. Для нас це багато значить.",
+  "celebration_dismiss": "Закрити",
   "bottom_nav_progress": "Прогрес",
   "more_menu_title": "Ще",
   "more_menu_dark_mode": "Темний режим",
