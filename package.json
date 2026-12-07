@@ -102,6 +102,7 @@
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "resend": "^6.35.0",
+    "svelte-confetti": "^2.3.2",
     "ts-fsrs": "^5.4.2"
   }
 }

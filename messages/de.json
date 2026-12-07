@@ -1,5 +1,10 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
+  "celebration_streak_title": "Glückwunsch!",
+  "celebration_streak_body": "{count} Tage in Folge. Weiter so!",
+  "celebration_plus_title": "Danke!",
+  "celebration_plus_body": "Du bist seit {count} Tagen Plus-Mitglied. Das bedeutet uns viel.",
+  "celebration_dismiss": "Schließen",
   "bottom_nav_progress": "Fortschritt",
   "more_menu_title": "Mehr",
   "more_menu_dark_mode": "Dunkelmodus",

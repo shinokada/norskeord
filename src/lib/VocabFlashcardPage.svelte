@@ -23,6 +23,7 @@
     getFsrs
   } from '$lib/progress';
   import { countDueForPlan } from '$lib/due-count';
+  import { checkCelebration } from '$lib/celebrations.svelte';
   import { State } from 'ts-fsrs';
   import { SvelteSet } from 'svelte/reactivity';
   import * as m from '$lib/paraglide/messages.js';
@@ -411,6 +412,20 @@
       }
     }
   }
+
+  // Celebrations (ai-docs/implementation/celebrations.md, Phase 5): once when the session ends.
+  // Undo and finish again, or Restart and finish again, run it again; the stored milestone stops
+  // a replay. `checkCelebration` loads its own data and never throws.
+  $effect(() => {
+    if (!completed) return;
+    untrack(() => {
+      void checkCelebration({
+        trigger: 'session-complete',
+        userId: page.data.user?.id ?? null,
+        plan
+      });
+    });
+  });
 
   let current = $derived(deck[currentIndex]);
 

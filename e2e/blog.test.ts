@@ -190,6 +190,20 @@ function levelBtn(page: Page, level: string) {
   return page.locator('button.rounded-full').filter({ hasText: new RegExp(`^${level}$`) });
 }
 
+// Selects a level pill and waits until the filter is really applied. The filter lives in the
+// URL and the pill's handler only exists once the page has hydrated, so a click made right after
+// goto() can be lost (seen under parallel load against the preview server: nothing selected,
+// list unfiltered). Retry until the URL carries the level. The URL is checked before each click,
+// so a first click that lands late is never undone by the retry (the pill is a toggle).
+async function selectLevel(page: Page, level: string) {
+  await expect(async () => {
+    if (new URL(page.url()).searchParams.get('level') !== level) {
+      await levelBtn(page, level).click();
+    }
+    await expect(page).toHaveURL(new RegExp(`[?&]level=${level}(&|$)`), { timeout: 2000 });
+  }).toPass({ timeout: 15000 });
+}
+
 // CEFR levels in ascending order — used to determine which levels are "above" a selected level.
 const cefrOrder = ['A1', 'A2', 'B1', 'B2', 'C'];
 
@@ -206,7 +220,7 @@ test.describe('Blog level filter', () => {
 
   test('clicking a level shows only posts with that badge', async ({ page }) => {
     const selectedLevel = 'A2';
-    await levelBtn(page, selectedLevel).click();
+    await selectLevel(page, selectedLevel);
 
     // Wait for the active-filter summary to confirm the level filter has
     // actually applied before reading card badges — asserting right after
@@ -257,8 +271,8 @@ test.describe('Blog level filter', () => {
 
   test('clicking the same level again deselects it', async ({ page }) => {
     const allCount = await page.locator('a[href^="/blog/"]').count();
-    await levelBtn(page, 'A2').click();
-    // Wait for the filter to take effect (guide section disappears) before deselecting
+    await selectLevel(page, 'A2');
+    // The filter is applied (guide section disappears) before deselecting
     await expect(page.locator('a[href="/blog/slik-bruker-du-norskeord"]')).toHaveCount(0);
     await levelBtn(page, 'A2').click();
     await expect(page.locator('a[href^="/blog/"]')).toHaveCount(allCount);
