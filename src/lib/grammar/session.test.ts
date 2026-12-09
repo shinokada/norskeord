@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { normalizeAnswer, gradeGrammarAnswer, buildGrammarSession, shuffleTokens } from './session';
+import {
+  normalizeAnswer,
+  gradeGrammarAnswer,
+  distinctAlternates,
+  buildGrammarSession,
+  shuffleTokens
+} from './session';
 import {
   loadGrammarProgressMap,
   saveGrammarProgress,
@@ -240,6 +246,50 @@ describe('gradeGrammarAnswer', () => {
       answer: 'Ja, det stemmer.'
     });
     expect(gradeGrammarAnswer('', q)).toEqual({ correct: false, rating: 'again' });
+  });
+});
+
+// ── distinctAlternates ────────────────────────────────────────────────────────
+
+describe('distinctAlternates', () => {
+  it('returns [] when there are no alternates', () => {
+    expect(distinctAlternates(makeQuestion())).toEqual([]);
+  });
+
+  it('drops alternates that differ from the answer only in punctuation or case', () => {
+    const q = makeQuestion({
+      answer: 'At du hviler, er viktig.',
+      alternates: ['At du hviler er viktig', 'at du hviler, er viktig']
+    });
+    expect(distinctAlternates(q)).toEqual([]);
+  });
+
+  it('keeps one per wording and adds the missing full stop', () => {
+    const q = makeQuestion({
+      answer: 'Hun begynte i jobben for tre måneder siden.',
+      alternates: [
+        'Hun startet jobben for tre måneder siden.',
+        'Hun startet jobben for tre måneder siden',
+        'Hun begynte jobben for tre måneder siden'
+      ]
+    });
+    expect(distinctAlternates(q)).toEqual([
+      'Hun startet jobben for tre måneder siden.',
+      'Hun begynte jobben for tre måneder siden.'
+    ]);
+  });
+
+  it('prefers the version with commas', () => {
+    const q = makeQuestion({
+      answer: 'Han leste mens hun sov.',
+      alternates: ['Mens hun sov leste han.', 'Mens hun sov, leste han']
+    });
+    expect(distinctAlternates(q)).toEqual(['Mens hun sov, leste han.']);
+  });
+
+  it('adds no full stop when the answer has none', () => {
+    const q = makeQuestion({ answer: 'dårligste', alternates: ['verste'] });
+    expect(distinctAlternates(q)).toEqual(['verste']);
   });
 });
 
