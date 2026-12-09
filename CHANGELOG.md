@@ -1,5 +1,12 @@
 # norske-flashcard
 
+## 2.125.0
+
+### Minor Changes
+
+- - **New Features**
+    - Correct answers now show distinct accepted alternative wordings when available, with punctuation and capitalization handled consistently.
+
 ## 2.124.0
 
 ### Minor Changes
