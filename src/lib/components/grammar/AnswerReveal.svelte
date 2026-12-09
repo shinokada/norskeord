@@ -3,6 +3,7 @@
   import type { GrammarQuestion, GrammarRule } from '$lib/types';
   import ExplanationText from './ExplanationText.svelte';
   import { optionOrder } from '$lib/grammar/option-order';
+  import { distinctAlternates } from '$lib/grammar/session';
 
   let {
     question,
@@ -87,6 +88,9 @@
     const parts = question.sentence.split(BLANK);
     return parts.length > 1 ? parts : null;
   });
+
+  // Other accepted wordings, shown under the answer after right and wrong answers.
+  let alternates = $derived(distinctAlternates(question));
 
   // «Du skrev» only for a wrong typed answer; a skipped question has none.
   let showUser = $derived(!isCorrect && userAnswer !== '' && !isOptionType);
@@ -204,6 +208,19 @@
                   class="font-bold text-green-700 dark:text-green-300">{question.answer}</strong
                 >{/if}{part}{/each}
           </p>
+        {/if}
+        {#if alternates.length > 0}
+          <div
+            class="mt-3 text-sm text-gray-700 dark:text-gray-300"
+            data-testid="reveal-alternates"
+          >
+            <p class="font-semibold">Også godkjent</p>
+            <ul>
+              {#each alternates as alt (alt)}
+                <li>{alt}</li>
+              {/each}
+            </ul>
+          </div>
         {/if}
       </div>
     </div>

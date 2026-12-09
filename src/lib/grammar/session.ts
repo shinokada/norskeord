@@ -66,6 +66,23 @@ export function gradeGrammarAnswer(
     : { correct: false, rating: 'again' };
 }
 
+/** Alternates worded differently from `answer`, one per wording, best punctuated. */
+export function distinctAlternates(question: GrammarQuestion): string[] {
+  const hasEnd = /[.!?]$/;
+  const end = question.answer.match(hasEnd)?.[0] ?? '';
+  const score = (s: string) => (s.split(',').length - 1) * 2 + (hasEnd.test(s) ? 1 : 0);
+
+  const best = new Map<string, string>();
+  for (const alt of (question.alternates ?? []).map((a) => a.trim())) {
+    const key = normalizeAnswer(alt);
+    const prev = best.get(key);
+    if (prev === undefined || score(alt) > score(prev)) best.set(key, alt);
+  }
+  best.delete(normalizeAnswer(question.answer));
+
+  return [...best.values()].map((s) => (hasEnd.test(s) ? s : s + end));
+}
+
 /** Fisher–Yates shuffle (returns a new array). */
 function shuffle<T>(arr: T[]): T[] {
   const out = [...arr];
