@@ -1,5 +1,15 @@
 # norske-flashcard
 
+## 2.126.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added grammar practice sets for selected topics and levels, with links to switch between sets and continue to the next set.
+    - Practice-set progress appears in expandable rows beneath topic totals, with open or closed state remembered for the session.
+    - Practice sets are available to Plus users; free users continue to see topic-level progress.
+    - Added English, German, Spanish, Norwegian, and Ukrainian labels for practice-set controls.
+
 ## 2.125.0
 
 ### Minor Changes
