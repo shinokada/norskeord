@@ -41,6 +41,14 @@ export function filterProgressForPlan(
   return out;
 }
 
+/** A copy of the row without its practice-set children (the row itself when it has none). */
+function withoutChildren(row: StatRow): StatRow {
+  if (!row.children) return row;
+  const copy = { ...row };
+  delete copy.children;
+  return copy;
+}
+
 /**
  * The grammar topic rows for one level, as a free user sees them: topics that are free at
  * that level first (`isFreeGrammarTopic`, i.e. FREE_GRAMMAR_TOPICS), then the rest as
@@ -51,6 +59,11 @@ export function filterProgressForPlan(
  * already that level's own question count, so no total needs correcting. Plus sees every
  * row unchanged. Free totals for the cross-level view come from buildGrammarProgress with
  * `isFreeGrammarTopic` as its scope (grammar/progress.ts).
+ *
+ * Practice sets (`children`, grammar-practice-sets.md) are Plus-only for now: free users get
+ * no child rows, locked or not. Nothing above A1 is free (FREE_GRAMMAR_TOPICS) and every set
+ * lives at B1 or higher, so a free user never has an unlocked row with sets. free-grammar-rows.test.ts
+ * fails if that ever changes, so the "only sets with playable questions" rule gets built then.
  */
 export function freeGrammarRows(rows: StatRow[], level: CEFRLevel, isPlus: boolean): StatRow[] {
   if (isPlus) return rows;
@@ -58,10 +71,10 @@ export function freeGrammarRows(rows: StatRow[], level: CEFRLevel, isPlus: boole
   const locked: StatRow[] = [];
   for (const row of rows) {
     if (isFreeGrammarTopic(row.key as GrammarTopic, level)) {
-      free.push(row);
+      free.push(withoutChildren(row));
     } else {
       locked.push({
-        ...row,
+        ...withoutChildren(row),
         seen: 0,
         review: 0,
         learning: 0,

@@ -10,11 +10,15 @@
   import {
     lockedFromCounts,
     nextPlayableLevel,
+    nextSetAfter,
+    parseSetParam,
     parseTabParam,
+    setHref,
     teaserLevelsFrom,
     teaserText,
     topicNavModel
   } from '$lib/grammar/topic-page';
+  import { setsFor } from '$lib/grammar/sets';
   import * as m from '$lib/paraglide/messages';
 
   let { data } = $props();
@@ -42,14 +46,22 @@
     return CEFR_LEVELS.has(raw) ? (raw as (typeof data.questions)[number]['cefr']) : null;
   });
 
+  // Practice sets (ai-docs/implementation/grammar-practice-sets.md, Phase 4). `?set=` only counts on
+  // a level-scoped page of a topic that has sets at that level; an unknown id is ignored, so the
+  // page then shows the whole level.
+  let setDefs = $derived(levelParam() ? setsFor(data.topic, levelParam()!) : []);
+  let setParam = $derived(
+    parseSetParam(data.topic, levelParam(), page.url.searchParams.get('set'))
+  );
+
   // Free users get the free subset; Plus users get everything. Either way,
   // the result is further scoped to levelParam when present, so a user
   // coming from a specific level hub/pill only ever practices that level.
   let freeSet = $derived(new Set(data.freeQuestionIds));
   let playable = $derived(
-    (isPlus ? data.questions : data.questions.filter((q) => freeSet.has(q.id))).filter(
-      (q) => !levelParam() || q.cefr === levelParam()
-    )
+    (isPlus ? data.questions : data.questions.filter((q) => freeSet.has(q.id)))
+      .filter((q) => !levelParam() || q.cefr === levelParam())
+      .filter((q) => !setParam || q.set === setParam.id)
   );
   let locked = $derived(!isPlus && playable.length === 0);
 
@@ -67,6 +79,15 @@
     const lvl = levelParam();
     const next = lvl ? nextPlayableLevel(data.levelCounts, lvl, isPlus) : null;
     return next ? { level: next, href: `/grammar/${data.topic}?level=${next}` } : null;
+  });
+
+  // End-of-session link on a set-scoped page: the next set of this level, if there is one.
+  let nextSet = $derived.by(() => {
+    const lvl = levelParam();
+    const next = lvl && setParam ? nextSetAfter(data.topic, lvl, setParam) : null;
+    return next
+      ? { title: next.titleNb, href: setHref(data.topic, page.url.searchParams, next.id) }
+      : null;
   });
 
   // Breadcrumb, prev/next and related topics, all from the taxonomy (Phase 6a).
@@ -194,7 +215,54 @@
         </a>
       </p>
     {/if}
-    {#key `${data.topic}:${levelParam() ?? ''}`}
+    {#if setDefs.length > 0}
+      <!-- Practice-set chips: "Alle" plus one per set (labels are Norwegian, like the topic). Other
+           chips are plain links, so a set has its own URL; the session restarts through the {#key}
+           below. The selected chip is not a link: clicking it would keep the same {#key} (no
+           remount), so it could not switch a learner from Regel to Practise, and a link that does
+           nothing is worse than none. The Practise tab is right below. -->
+      {#snippet setChip(label: string, href: string, active: boolean, testid: string)}
+        {#if active}
+          <span
+            aria-current="page"
+            data-testid={testid}
+            class="rounded-full bg-indigo-600 px-3 py-1 text-sm text-white dark:bg-indigo-500"
+          >
+            {label}
+          </span>
+        {:else}
+          <a
+            {href}
+            data-sveltekit-noscroll
+            data-testid={testid}
+            class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60"
+          >
+            {label}
+          </a>
+        {/if}
+      {/snippet}
+      <nav
+        aria-label={m.grammar_sets_label()}
+        class="mb-4 flex flex-wrap gap-2"
+        data-testid="topic-set-chips"
+      >
+        {@render setChip(
+          m.grammar_sets_all(),
+          setHref(data.topic, page.url.searchParams, null),
+          !setParam,
+          'topic-set-chip-all'
+        )}
+        {#each setDefs as s (s.id)}
+          {@render setChip(
+            s.titleNb,
+            setHref(data.topic, page.url.searchParams, s.id),
+            setParam?.id === s.id,
+            'topic-set-chip'
+          )}
+        {/each}
+      </nav>
+    {/if}
+    {#key `${data.topic}:${levelParam() ?? ''}:${setParam?.id ?? ''}`}
       <TopicTabs
         {rule}
         questions={playable}
@@ -202,6 +270,7 @@
         {tabParam}
         allLevelsHref={levelParam() ? `/grammar/${data.topic}` : null}
         {nextLevel}
+        {nextSet}
       />
     {/key}
     {#if !isPlus && lockedInfo.total > 0}

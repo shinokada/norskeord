@@ -19,8 +19,10 @@ import grammarB1 from '$lib/data/grammar-b1.json';
 import grammarB2 from '$lib/data/grammar-b2.json';
 import grammarC from '$lib/data/grammar-c.json';
 import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
+import grammarSetIndex from '$lib/data/grammar-set-index.json';
 import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
 import { GRAMMAR_RULES } from './rules';
+import { GRAMMAR_SETS, setsFor } from './sets';
 
 const questions = grammarData as GrammarQuestion[];
 
@@ -107,5 +109,79 @@ describe('grammar split files <-> grammar.json reconciliation', () => {
     }
 
     expect(actual).toEqual(expected);
+  });
+});
+
+// Practice sets (ai-docs/implementation/grammar-practice-sets.md, Phase 1).
+// Sets are assigned by scripts/assign-grammar-sets.mjs and defined in ./sets.ts;
+// grammar-set-index.json is derived by scripts/build-grammar-level-index.mjs.
+describe('grammar practice sets', () => {
+  const MIN_SET_SIZE = 7;
+  const key = (topic: string, level: string) => `${topic}::${level}`;
+
+  const groupsWithSets = new Set<string>();
+  for (const [topic, byLevel] of Object.entries(GRAMMAR_SETS)) {
+    for (const level of Object.keys(byLevel ?? {})) groupsWithSets.add(key(topic, level));
+  }
+
+  it('every question of a (topic, level) with sets carries a known set', () => {
+    const offenders = questions
+      .filter((q) => groupsWithSets.has(key(q.topic, q.cefr)))
+      .filter((q) => !setsFor(q.topic, q.cefr).some((s) => s.id === q.set))
+      .map((q) => `${q.id} (${q.set ?? 'no set'})`);
+    expect(offenders).toEqual([]);
+  });
+
+  it('questions outside a (topic, level) with sets carry no set', () => {
+    const offenders = questions
+      .filter((q) => !groupsWithSets.has(key(q.topic, q.cefr)) && q.set !== undefined)
+      .map((q) => `${q.id} (${q.set})`);
+    expect(offenders).toEqual([]);
+  });
+
+  it('set ids are unique within a topic', () => {
+    for (const [topic, byLevel] of Object.entries(GRAMMAR_SETS)) {
+      const ids = Object.values(byLevel ?? {}).flatMap((defs) => defs.map((s) => s.id));
+      expect(new Set(ids).size, `duplicate set id in ${topic}`).toBe(ids.length);
+    }
+  });
+
+  it(`no empty or tiny set (minimum ${MIN_SET_SIZE} questions)`, () => {
+    const sizes = new Map<string, number>();
+    for (const q of questions) {
+      if (q.set === undefined) continue;
+      const k = `${q.topic}::${q.cefr}::${q.set}`;
+      sizes.set(k, (sizes.get(k) ?? 0) + 1);
+    }
+    const tooSmall: string[] = [];
+    for (const [topic, byLevel] of Object.entries(GRAMMAR_SETS)) {
+      for (const [level, defs] of Object.entries(byLevel ?? {})) {
+        for (const s of defs) {
+          const n = sizes.get(`${topic}::${level}::${s.id}`) ?? 0;
+          if (n < MIN_SET_SIZE) tooSmall.push(`${topic} ${level} ${s.id}: ${n}`);
+        }
+      }
+    }
+    expect(tooSmall).toEqual([]);
+  });
+
+  it('grammar-set-index.json matches grammar.json', () => {
+    const index = grammarSetIndex as {
+      ids: Record<string, string>;
+      counts: Record<string, Record<string, Record<string, number>>>;
+    };
+
+    const expectedIds: Record<string, string> = {};
+    const expectedCounts: Record<string, Record<string, Record<string, number>>> = {};
+    for (const q of questions) {
+      if (!q.set) continue;
+      expectedIds[q.id] = q.set;
+      const byTopic = (expectedCounts[q.topic] ??= {});
+      const byLevel = (byTopic[q.cefr] ??= {});
+      byLevel[q.set] = (byLevel[q.set] ?? 0) + 1;
+    }
+
+    expect(index.ids).toEqual(expectedIds);
+    expect(index.counts).toEqual(expectedCounts);
   });
 });

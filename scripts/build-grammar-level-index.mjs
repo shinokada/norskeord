@@ -13,6 +13,7 @@
  *   - src/lib/data/grammar-c.json
  *   - src/lib/data/grammar-topic-index.json
  *   - src/lib/data/grammar-id-index.json   (question id -> [topic, cefr])
+ *   - src/lib/data/grammar-set-index.json  (practice sets: { ids, counts }, see below)
  *
  * grammar-id-index.json lets progress/stats code resolve a stored question
  * id to its CURRENT topic and level at read time, instead of trusting the
@@ -48,6 +49,7 @@ const LEVEL_FILE = {
 };
 const TOPIC_INDEX_FILE = resolve(DATA_DIR, 'grammar-topic-index.json');
 const ID_INDEX_FILE = resolve(DATA_DIR, 'grammar-id-index.json');
+const SET_INDEX_FILE = resolve(DATA_DIR, 'grammar-set-index.json');
 
 const raw = readFileSync(SRC_FILE, 'utf-8');
 const questions = JSON.parse(raw);
@@ -112,6 +114,20 @@ if (duplicateIds.length > 0) {
   process.exit(1);
 }
 
+// --- Build set index (practice sets, see ai-docs/implementation/grammar-practice-sets.md) ---
+// ids:    question id -> set id (only questions that carry `set`)
+// counts: topic -> cefr -> set id -> number of questions
+// Kept separate from grammar-id-index.json so that file stays small.
+const setIds = {};
+const setCounts = {};
+for (const q of questions) {
+  if (typeof q.set !== 'string' || q.set === '') continue;
+  setIds[q.id] = q.set;
+  const byTopic = (setCounts[q.topic] ??= {});
+  const byCefr = (byTopic[q.cefr] ??= {});
+  byCefr[q.set] = (byCefr[q.set] ?? 0) + 1;
+}
+
 // --- Safety check: split totals + index totals reconcile to source total ---
 const sourceTotal = questions.length;
 const splitTotal = LEVELS.reduce((sum, lvl) => sum + byLevel[lvl].length, 0);
@@ -149,6 +165,18 @@ const idIndexBody = [...idIndex.entries()]
   .join(',\n');
 writeFileSync(ID_INDEX_FILE, `{\n${idIndexBody}\n}\n`, 'utf-8');
 console.log(`  grammar-id-index.json: ${idIndex.size} question ids`);
+
+// ids: one entry per line keeps diffs readable; counts: normal 2-space JSON.
+const setIdsBody = Object.entries(setIds)
+  .map(([id, set]) => `    ${JSON.stringify(id)}: ${JSON.stringify(set)}`)
+  .join(',\n');
+const setCountsBody = JSON.stringify(setCounts, null, 2).replace(/\n/g, '\n  ');
+writeFileSync(
+  SET_INDEX_FILE,
+  `{\n  "ids": {\n${setIdsBody}\n  },\n  "counts": ${setCountsBody}\n}\n`,
+  'utf-8'
+);
+console.log(`  grammar-set-index.json: ${Object.keys(setIds).length} questions in sets`);
 
 console.log(
   `\n✅  Split ${sourceTotal} questions across ${LEVELS.length} level files, ` +

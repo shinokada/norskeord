@@ -11,6 +11,7 @@ import {
 import { CATEGORIES_BY_LEVEL } from '$lib/config';
 import { UTTRYKK_C_KEYS } from '$lib/uttrykk-c-stats';
 import { GRAMMAR_RULES } from '$lib/grammar/rules';
+import { GRAMMAR_SETS, setsFor } from '$lib/grammar/sets';
 import type { CardProgress, GrammarQuestion, GrammarTopic, VocabEntry } from '$lib/types';
 import grammarData from '$lib/data/grammar.json';
 import vocabA1 from '$lib/data/vocab-a1.json';
@@ -251,6 +252,85 @@ describe('grammarTopicStatsForLevel', () => {
     };
     const rows = grammarTopicStatsForLevel('A1', grammarMap, false);
     expect(rows.reduce((s, r) => s + r.seen, 0)).toBe(0);
+  });
+});
+
+// Practice sets (ai-docs/implementation/grammar-practice-sets.md, Phase 2): child rows under
+// a topic that is split into sets. Parent counts stay topic-wide; each child counts only the
+// cards of its set, with the set's full size as the denominator.
+describe('grammarTopicStatsForLevel: practice sets', () => {
+  const allQuestions = grammarData as GrammarQuestion[];
+  const NYANSER = 'nyanser-uttrykk';
+
+  it('adds one child per set, in sets.ts order, with the set size as total', () => {
+    const row = grammarTopicStatsForLevel('B1', {}, false).find((r) => r.key === NYANSER)!;
+    const defs = setsFor(NYANSER, 'B1');
+    expect(defs.length).toBeGreaterThan(0);
+    expect(row.children?.map((c) => c.key)).toEqual(defs.map((d) => `${NYANSER}:${d.id}`));
+    expect(row.children?.map((c) => c.label)).toEqual(defs.map((d) => d.titleNb));
+    for (const child of row.children!) {
+      const setId = child.key.split(':')[1];
+      const expected = allQuestions.filter(
+        (q) => q.topic === NYANSER && q.cefr === 'B1' && q.set === setId
+      ).length;
+      expect(child.total).toBe(expected);
+      expect(child.href).toBe(`/grammar/${NYANSER}?level=B1&set=${setId}`);
+      expect([child.seen, child.review, child.learning, child.relearning, child.due]).toEqual([
+        0, 0, 0, 0, 0
+      ]);
+    }
+  });
+
+  it('children add up to the parent total for every topic and level with sets', () => {
+    for (const [topic, byLevel] of Object.entries(GRAMMAR_SETS)) {
+      for (const level of Object.keys(byLevel ?? {}) as ('B1' | 'B2' | 'C')[]) {
+        const row = grammarTopicStatsForLevel(level, {}, false).find((r) => r.key === topic)!;
+        expect(row, `${topic} ${level}`).toBeDefined();
+        const sum = row.children!.reduce((s, c) => s + c.total, 0);
+        expect(sum, `${topic} ${level}`).toBe(row.total);
+      }
+    }
+  });
+
+  it('gives rows without sets no children', () => {
+    for (const level of ['A1', 'A2', 'B1', 'B2', 'C'] as const) {
+      for (const row of grammarTopicStatsForLevel(level, {}, false)) {
+        if (setsFor(row.key as GrammarTopic, level).length === 0) {
+          expect(row.children, `${row.key} ${level}`).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('counts a practised card in the parent and only in its own set', () => {
+    const q = allQuestions.find((x) => x.id === 'gq-nyanser-042')!;
+    expect(q.set).toBe('b1-fatte');
+    const grammarMap = { [q.id]: fakeCard({ level: 'B1', category: q.topic }) };
+    const row = grammarTopicStatsForLevel('B1', grammarMap, false).find((r) => r.key === NYANSER)!;
+    expect(row.seen).toBe(1);
+    expect(row.children!.reduce((s, c) => s + c.seen, 0)).toBe(1);
+    const fatte = row.children!.find((c) => c.key === `${NYANSER}:b1-fatte`)!;
+    expect(fatte.seen).toBe(1);
+    expect(fatte.review).toBe(1);
+    expect(fatte.due).toBe(1);
+  });
+
+  it('does not count a card at another level in the sets of this level', () => {
+    const q = allQuestions.find((x) => x.id === 'gq-nyanser-042')!;
+    const grammarMap = { [q.id]: fakeCard({ level: 'C', category: q.topic }) };
+    const rows = grammarTopicStatsForLevel('C', grammarMap, false);
+    const row = rows.find((r) => r.key === NYANSER);
+    // nyanser-uttrykk has C questions but no sets at C, and the B1 card must not show up there.
+    expect(row?.seen ?? 0).toBe(0);
+    expect(row?.children).toBeUndefined();
+  });
+
+  it('lists the nine idiom sets as "Del 1" to "Del 9" with the existing set ids', () => {
+    const row = grammarTopicStatsForLevel('C', {}, false).find((r) => r.key === 'uttrykk')!;
+    expect(row.children?.map((c) => c.label)).toEqual(
+      Array.from({ length: 9 }, (_, i) => `Del ${i + 1}`)
+    );
+    expect(row.children![2].href).toBe('/grammar/uttrykk?level=C&set=uttrykk-3');
   });
 });
 

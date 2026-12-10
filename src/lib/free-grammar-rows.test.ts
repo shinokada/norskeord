@@ -4,7 +4,10 @@
 
 import { describe, it, expect } from 'vitest';
 import type { StatRow } from '$lib/stats';
+import type { CEFRLevel, GrammarTopic } from '$lib/types';
 import { FREE_GRAMMAR_TOPICS } from '$lib/config';
+import { isFreeGrammarTopic } from '$lib/access';
+import { GRAMMAR_SETS } from '$lib/grammar/sets';
 import { freeGrammarRows } from '$lib/free-progress';
 
 function row(key: string, overrides: Partial<StatRow> = {}): StatRow {
@@ -55,5 +58,51 @@ describe('freeGrammarRows', () => {
     const rows = [row('b-locked'), row(freeAtA1), row('a-locked')];
     const out = freeGrammarRows(rows, 'A1', false).map((r) => r.key);
     expect(out).toEqual([freeAtA1, 'b-locked', 'a-locked']);
+  });
+});
+
+// Practice sets (ai-docs/implementation/grammar-practice-sets.md, Phase 2).
+describe('freeGrammarRows and practice sets', () => {
+  const children = [row('x:set-a', { total: 6 }), row('x:set-b', { total: 6 })];
+
+  it('returns Plus rows with their children unchanged', () => {
+    const rows = [row('x', { children })];
+    expect(freeGrammarRows(rows, 'B1', true)).toBe(rows);
+    expect(rows[0].children).toHaveLength(2);
+  });
+
+  it('drops the children of a locked row and keeps its teaser fields', () => {
+    const [r] = freeGrammarRows([row('x', { children })], 'B1', false);
+    expect(r.locked).toBe(true);
+    expect(r.children).toBeUndefined();
+    expect(r.total).toBe(12);
+  });
+
+  it('drops the children of a free row without changing its counts', () => {
+    const [r] = freeGrammarRows([row(freeAtA1, { children })], 'A1', false);
+    expect(r.locked).toBeUndefined();
+    expect(r.children).toBeUndefined();
+    expect([r.total, r.seen, r.due]).toEqual([12, 5, 3]);
+  });
+
+  it('does not modify the input rows', () => {
+    const input = row('x', { children });
+    freeGrammarRows([input], 'B1', false);
+    expect(input.children).toBe(children);
+  });
+
+  // freeGrammarRows gives free users no set rows because no (topic, level) with sets is free.
+  // If the policy ever frees one, build the "only sets with playable questions" rule (plan,
+  // Decisions > Free users) and then delete this test.
+  it('no (topic, level) with sets is free for a free user', () => {
+    const free: string[] = [];
+    for (const [topic, byLevel] of Object.entries(GRAMMAR_SETS)) {
+      for (const level of Object.keys(byLevel ?? {})) {
+        if (isFreeGrammarTopic(topic as GrammarTopic, level as CEFRLevel)) {
+          free.push(`${topic} ${level}`);
+        }
+      }
+    }
+    expect(free).toEqual([]);
   });
 });
