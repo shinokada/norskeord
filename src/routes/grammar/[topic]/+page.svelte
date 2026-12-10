@@ -216,37 +216,49 @@
       </p>
     {/if}
     {#if setDefs.length > 0}
-      <!-- Practice-set chips: "Alle" plus one per set (labels are Norwegian, like the topic). Plain
-           links, so a set has its own URL; the session restarts through the {#key} below. -->
+      <!-- Practice-set chips: "Alle" plus one per set (labels are Norwegian, like the topic). Other
+           chips are plain links, so a set has its own URL; the session restarts through the {#key}
+           below. The selected chip is not a link: clicking it would keep the same {#key} (no
+           remount), so it could not switch a learner from Regel to Practise, and a link that does
+           nothing is worse than none. The Practise tab is right below. -->
+      {#snippet setChip(label: string, href: string, active: boolean, testid: string)}
+        {#if active}
+          <span
+            aria-current="page"
+            data-testid={testid}
+            class="rounded-full bg-indigo-600 px-3 py-1 text-sm text-white dark:bg-indigo-500"
+          >
+            {label}
+          </span>
+        {:else}
+          <a
+            {href}
+            data-sveltekit-noscroll
+            data-testid={testid}
+            class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60"
+          >
+            {label}
+          </a>
+        {/if}
+      {/snippet}
       <nav
         aria-label={m.grammar_sets_label()}
         class="mb-4 flex flex-wrap gap-2"
         data-testid="topic-set-chips"
       >
-        <a
-          href={setHref(data.topic, page.url.searchParams, null)}
-          data-sveltekit-noscroll
-          aria-current={setParam ? undefined : 'page'}
-          data-testid="topic-set-chip-all"
-          class="rounded-full px-3 py-1 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none {setParam
-            ? 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60'
-            : 'bg-indigo-600 text-white dark:bg-indigo-500'}"
-        >
-          {m.grammar_sets_all()}
-        </a>
+        {@render setChip(
+          m.grammar_sets_all(),
+          setHref(data.topic, page.url.searchParams, null),
+          !setParam,
+          'topic-set-chip-all'
+        )}
         {#each setDefs as s (s.id)}
-          <a
-            href={setHref(data.topic, page.url.searchParams, s.id)}
-            data-sveltekit-noscroll
-            aria-current={setParam?.id === s.id ? 'page' : undefined}
-            data-testid="topic-set-chip"
-            class="rounded-full px-3 py-1 text-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none {setParam?.id ===
-            s.id
-              ? 'bg-indigo-600 text-white dark:bg-indigo-500'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60'}"
-          >
-            {s.titleNb}
-          </a>
+          {@render setChip(
+            s.titleNb,
+            setHref(data.topic, page.url.searchParams, s.id),
+            setParam?.id === s.id,
+            'topic-set-chip'
+          )}
         {/each}
       </nav>
     {/if}

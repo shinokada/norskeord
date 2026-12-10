@@ -21,10 +21,15 @@
  * Usage (from project root):
  *   node scripts/assign-grammar-sets.mjs            # dry run + report
  *   node scripts/assign-grammar-sets.mjs --apply    # write `set` into grammar.json
+ *   node scripts/assign-grammar-sets.mjs --allow-moves [--apply]
+ *                                                   # also allow changing a question's existing set
  *   pnpm grammar:split                              # then regenerate level files
  *
- * Assignment is by question id (the ids are stable). To move a question, edit
- * the SETS table below and run the dry run again.
+ * Assignment is by question id (the ids are stable). To move a question to another set after the
+ * first --apply, edit the GROUPS table below and run with --allow-moves: without it a question
+ * that already carries a different set stops the run (protection against a wrong table silently
+ * overwriting data). The report then lists every move under "Moves". Run `pnpm grammar:split`
+ * and `pnpm test:unit` afterwards; the set sizes in the tests and in sets.ts must still agree.
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
@@ -35,6 +40,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const GRAMMAR_FILE = resolve(__dirname, '../src/lib/data/grammar.json');
 const REPORT_FILE = resolve(__dirname, 'outputs/grammar-sets-dry-run.md');
 const APPLY = process.argv.includes('--apply');
+const ALLOW_MOVES = process.argv.includes('--allow-moves');
 // b1-forberede (7) is kept as its own set (decided 2026-12-10), so 7 is the minimum.
 const MIN_SET_SIZE = 7;
 
@@ -136,6 +142,8 @@ if (!Array.isArray(questions)) {
 const byId = new Map(questions.map((q) => [q.id, q]));
 
 const errors = [];
+/** Questions that already carry a different set: { id, from, to }. */
+const moves = [];
 /** question id -> set id */
 const assignment = new Map();
 const report = [];
@@ -156,7 +164,7 @@ for (const g of GROUPS) {
       seen.add(id);
       assignment.set(id, s.id);
       const q = byId.get(id);
-      if (q && q.set && q.set !== s.id) errors.push(`${id} already has set "${q.set}"`);
+      if (q && q.set && q.set !== s.id) moves.push({ id, from: q.set, to: s.id });
     }
 
     const small =
@@ -186,6 +194,16 @@ for (const id of assignment.keys()) {
     errors.push(`${id} is an uttrykk question; must not be changed`);
 }
 
+if (moves.length > 0 && !ALLOW_MOVES) {
+  errors.push(
+    `${moves.length} question(s) already carry a different set (${moves
+      .slice(0, 5)
+      .map((mv) => `${mv.id}: ${mv.from} -> ${mv.to}`)
+      .join(', ')}${moves.length > 5 ? ', ...' : ''}). ` +
+      'If this move is intended, run again with --allow-moves.'
+  );
+}
+
 if (errors.length > 0) {
   console.error('Assignment errors:');
   for (const e of errors) console.error('  ' + e);
@@ -206,6 +224,17 @@ for (const g of GROUPS) {
       `| ${g.topic} ${g.cefr} | \`${s.id}\` | ${s.name} | ${s.nums.length}${s.nums.length < MIN_SET_SIZE ? ' ⚠' : ''} |`
     );
   }
+}
+if (moves.length > 0) {
+  summary.push(
+    '',
+    '## Moves (questions whose set changes)',
+    '',
+    '| id | from | to |',
+    '| --- | --- | --- |'
+  );
+  for (const mv of moves) summary.push(`| ${mv.id} | ${mv.from} | ${mv.to} |`);
+  summary.push('');
 }
 mkdirSync(dirname(REPORT_FILE), { recursive: true });
 writeFileSync(REPORT_FILE, [...summary, ...report].join('\n') + '\n', 'utf-8');

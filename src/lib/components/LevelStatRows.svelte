@@ -72,9 +72,7 @@
   {@const open = hasKids && sets.isOpen(keyOf(row))}
 
   <div
-    class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50 {child
-      ? 'pl-8'
-      : ''}"
+    class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50"
     data-testid={child ? 'stat-row-child' : undefined}
   >
     <a href={row.href} class="absolute inset-0 z-0" aria-label={row.label}></a>
@@ -94,45 +92,51 @@
         <span class="w-9 shrink-0" aria-hidden="true"></span>
       {/if}
     {/if}
-    <!-- Practice-set toggle: above the row link (z-10) so a click opens the sets instead of
-       following the link. The before: pseudo-element enlarges the tap area. -->
-    {#if hasToggleCol}
-      {#if hasKids}
-        <button
-          type="button"
-          class="relative z-10 flex h-6 w-5 shrink-0 items-center justify-center rounded text-gray-500 before:absolute before:-inset-x-1 before:-inset-y-2.5 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-400 dark:hover:text-blue-400"
-          aria-expanded={open}
-          aria-controls={panelIdOf(row)}
-          aria-label={row.label}
-          data-testid="stat-row-toggle"
-          onclick={() => sets.toggle(keyOf(row))}
-        >
-          <svg
-            class="h-3.5 w-3.5 transition-transform {open ? 'rotate-90' : ''}"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
+    <!-- Label cell (row label already display-formatted by the stats.ts builder). When any row
+       in the list has practice sets the cell starts with a 20px slot: the toggle button on a topic
+       with sets, an empty spacer on every other row (set rows included), so label text lines up
+       and set rows read as indented. The slot lives INSIDE the label's existing width instead of
+       being a new column: at 375px a grammar row (section number, label, count, due) leaves only
+       a few px for the bar, so an extra column would squeeze every bar to zero. The cell has no
+       overflow clipping, so the toggle's enlarged tap area (before: pseudo-element) still works.
+       The cell ignores pointer events so a click on the label reaches the row link underneath;
+       the toggle opts back in and sits above the link (z-10). -->
+    <div class="pointer-events-none relative z-[1] flex w-28 shrink-0 items-center sm:w-44">
+      {#if hasToggleCol}
+        {#if hasKids}
+          <button
+            type="button"
+            class="pointer-events-auto relative z-10 flex h-6 w-5 shrink-0 items-center justify-center rounded text-gray-500 before:absolute before:-inset-x-1 before:-inset-y-2.5 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-400 dark:hover:text-blue-400"
+            aria-expanded={open}
+            aria-controls={panelIdOf(row)}
+            aria-label={row.label}
+            data-testid="stat-row-toggle"
+            onclick={() => sets.toggle(keyOf(row))}
           >
-            <path
-              fill-rule="evenodd"
-              d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-              clip-rule="evenodd"
-            />
-          </svg>
-        </button>
-      {:else}
-        <span class="w-5 shrink-0" aria-hidden="true"></span>
+            <svg
+              class="h-3.5 w-3.5 transition-transform {open ? 'rotate-90' : ''}"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        {:else}
+          <span class="w-5 shrink-0" aria-hidden="true"></span>
+        {/if}
       {/if}
-    {/if}
-    <!-- Row label (already display-formatted by the stats.ts builder) -->
-    <span
-      class="pointer-events-none relative z-[1] shrink-0 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400 {child
-        ? 'w-24 sm:w-40'
-        : 'w-28 sm:w-44'}"
-      title={row.label}
-    >
-      {row.label}
-    </span>
+      <span
+        class="min-w-0 flex-1 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400"
+        title={row.label}
+      >
+        {row.label}
+      </span>
+    </div>
 
     <!-- Progress bar: full width = 100% of this row's total -->
     <div class="pointer-events-none relative z-[1] min-w-0 flex-1">
