@@ -7,6 +7,10 @@
   // accordion wrapper and no level loop — it renders exactly the rows it's
   // given, for whichever single level the caller is currently showing.
   // Level selection lives in the level-tabs UI (Phase 3), not here.
+  //
+  // Grammar rows can carry `children` (practice sets, grammar-practice-sets.md Phase 3): a
+  // toggle button opens them as child rows under the topic. They start collapsed; what the
+  // user opened is remembered for the browser session (grammar-sets-open.svelte.ts).
   import {
     type StatRow,
     buildReviewHref,
@@ -14,6 +18,7 @@
     LEARNING_REPS_THRESHOLD
   } from '$lib/stats';
   import type { CEFRLevel } from '$lib/types';
+  import { GrammarSetsOpen, openKeyFor } from '$lib/stores/grammar-sets-open.svelte';
   import * as m from '$lib/paraglide/messages.js';
 
   interface Props {
@@ -40,7 +45,166 @@
   // Grammar rows carry a section number (e.g. '9.1'); the column only exists when
   // at least one row has one, so vocab and uttrykk lists are unchanged.
   const hasSectionCol = $derived(rows.some((r) => r.sectionId));
+
+  // Likewise the toggle column only exists when at least one row has practice sets, so
+  // every list without sets renders exactly as before.
+  const hasToggleCol = $derived(rows.some((r) => !r.locked && r.children && r.children.length > 0));
+
+  // Open state of the set rows. Render collapsed on the server; read sessionStorage after
+  // mount (an $effect never runs on the server). Re-runs when the level tab changes.
+  const sets = new GrammarSetsOpen();
+  const keyOf = (row: StatRow) => openKeyFor(row.key, level ?? '');
+  const panelIdOf = (row: StatRow) => `grammar-sets-${row.key}-${(level ?? '').toLowerCase()}`;
+
+  $effect(() => {
+    sets.load(rows.filter((r) => r.children && r.children.length > 0).map(keyOf));
+  });
 </script>
+
+<!-- One progress row. `child` rows are practice sets under a topic: indented, no section number,
+     no toggle and no due badge (a spacer keeps the bar and counts aligned with the parent). -->
+{#snippet statRow(row: StatRow, child: boolean)}
+  {@const seenPct = row.total > 0 ? (row.seen / row.total) * 100 : 0}
+  {@const reviewW = row.seen > 0 ? (row.review / row.seen) * seenPct : 0}
+  {@const learningW = row.seen > 0 ? (row.learning / row.seen) * seenPct : 0}
+  {@const relearningW = row.seen > 0 ? (row.relearning / row.seen) * seenPct : 0}
+  {@const hasKids = !child && !!row.children && row.children.length > 0}
+  {@const open = hasKids && sets.isOpen(keyOf(row))}
+
+  <div
+    class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50 {child
+      ? 'pl-8'
+      : ''}"
+    data-testid={child ? 'stat-row-child' : undefined}
+  >
+    <a href={row.href} class="absolute inset-0 z-0" aria-label={row.label}></a>
+    <!-- Section number: its own link to the chapter page, above the row link.
+       Fixed width keeps the names aligned; rows without one keep the gap. -->
+    {#if hasSectionCol}
+      {#if !child && row.sectionId && row.sectionHref}
+        <a
+          href={row.sectionHref}
+          class="relative z-10 w-9 shrink-0 text-xs text-gray-500 tabular-nums hover:text-blue-600 hover:underline dark:text-gray-400 dark:hover:text-blue-400"
+          title={row.sectionId}
+          data-testid="stat-row-section"
+        >
+          {row.sectionId}
+        </a>
+      {:else}
+        <span class="w-9 shrink-0" aria-hidden="true"></span>
+      {/if}
+    {/if}
+    <!-- Practice-set toggle: above the row link (z-10) so a click opens the sets instead of
+       following the link. The before: pseudo-element enlarges the tap area. -->
+    {#if hasToggleCol}
+      {#if hasKids}
+        <button
+          type="button"
+          class="relative z-10 flex h-6 w-5 shrink-0 items-center justify-center rounded text-gray-500 before:absolute before:-inset-x-1 before:-inset-y-2.5 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-gray-400 dark:hover:text-blue-400"
+          aria-expanded={open}
+          aria-controls={panelIdOf(row)}
+          aria-label={row.label}
+          data-testid="stat-row-toggle"
+          onclick={() => sets.toggle(keyOf(row))}
+        >
+          <svg
+            class="h-3.5 w-3.5 transition-transform {open ? 'rotate-90' : ''}"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+      {:else}
+        <span class="w-5 shrink-0" aria-hidden="true"></span>
+      {/if}
+    {/if}
+    <!-- Row label (already display-formatted by the stats.ts builder) -->
+    <span
+      class="pointer-events-none relative z-[1] shrink-0 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400 {child
+        ? 'w-24 sm:w-40'
+        : 'w-28 sm:w-44'}"
+      title={row.label}
+    >
+      {row.label}
+    </span>
+
+    <!-- Progress bar: full width = 100% of this row's total -->
+    <div class="pointer-events-none relative z-[1] min-w-0 flex-1">
+      <div
+        class="h-4 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-indigo-900/40"
+        title="{row.seen}/{row.total} cards seen"
+      >
+        <div class="flex h-full">
+          {#if reviewW > 0}
+            <div
+              class="h-full transition-all {levelColor}"
+              style="width: {reviewW}%"
+              title="{m.stats_review()}: {row.review}"
+            ></div>
+          {/if}
+          {#if learningW > 0}
+            <div
+              class="h-full bg-yellow-400 transition-all"
+              style="width: {learningW}%"
+              title="{m.stats_learning()}: {row.learning}"
+            ></div>
+          {/if}
+          {#if relearningW > 0}
+            <div
+              class="h-full bg-orange-400 transition-all"
+              style="width: {relearningW}%"
+              title="{m.stats_forgotten()}: {row.relearning}"
+            ></div>
+          {/if}
+        </div>
+      </div>
+    </div>
+
+    <!-- Seen / total count -->
+    <span
+      class="pointer-events-none relative z-[1] w-12 shrink-0 text-right text-xs text-gray-700 tabular-nums sm:w-14 dark:text-gray-300"
+    >
+      {row.seen}/{row.total}
+    </span>
+
+    <!-- Due badge — its own link into a due-only review session when
+       reviewType is set (Step 4c); otherwise a plain badge like today.
+       Set rows (child) show no badge for now: due-by-set links are Phase 5. -->
+    <span class="relative z-[1] w-10 shrink-0 text-right">
+      {#if row.due > 0 && !child}
+        {@const href = buildReviewHref(row, level, reviewType)}
+        {#if href}
+          <!-- The before: pseudo-element stretches the tap area to roughly the
+             full row height (≈48px) without changing how the pill looks,
+             so it's easy to hit on mobile and doesn't bleed into the
+             neighbouring rows. -->
+          <a
+            {href}
+            class="relative z-10 inline-block min-w-8 rounded-full bg-red-100 px-2.5 py-1 text-center text-sm font-semibold text-red-600 before:absolute before:-inset-x-1 before:-inset-y-2.5 hover:bg-red-200 dark:bg-red-900/40 dark:text-red-400 dark:hover:bg-red-900/60"
+            title={m.stats_due_review_title({ count: row.due })}
+            aria-label={m.stats_due_review_title({ count: row.due })}
+          >
+            {row.due}
+          </a>
+        {:else}
+          <span
+            class="inline-block min-w-8 rounded-full bg-red-100 px-2.5 py-1 text-center text-sm font-semibold text-red-600 dark:bg-red-900/40 dark:text-red-400"
+            title={m.stats_due_count({ count: row.due })}
+          >
+            <span aria-hidden="true">{row.due}</span>
+            <span class="sr-only">{m.stats_due_count({ count: row.due })}</span>
+          </span>
+        {/if}
+      {/if}
+    </span>
+  </div>
+{/snippet}
 
 {#if rows.length === 0}
   {#if emptyMessage}
@@ -50,11 +214,6 @@
   <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-white/10">
     <div class="divide-y divide-gray-100 bg-white dark:divide-gray-700/60 dark:bg-indigo-950/60">
       {#each rows as row (row.key)}
-        {@const seenPct = row.total > 0 ? (row.seen / row.total) * 100 : 0}
-        {@const reviewW = row.seen > 0 ? (row.review / row.seen) * seenPct : 0}
-        {@const learningW = row.seen > 0 ? (row.learning / row.seen) * seenPct : 0}
-        {@const relearningW = row.seen > 0 ? (row.relearning / row.seen) * seenPct : 0}
-
         {#if row.locked}
           <!-- Locked teaser (free users, grammar): title and question count only, linking to the
                topic page. No bar, no due badge, no review link. -->
@@ -85,104 +244,25 @@
               {row.total}
             </span>
           </div>
-        {:else}
-          <div
-            class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50"
-          >
-            <a href={row.href} class="absolute inset-0 z-0" aria-label={row.label}></a>
-            <!-- Section number: its own link to the chapter page, above the row link.
-               Fixed width keeps the names aligned; rows without one keep the gap. -->
-            {#if hasSectionCol}
-              {#if row.sectionId && row.sectionHref}
-                <a
-                  href={row.sectionHref}
-                  class="relative z-10 w-9 shrink-0 text-xs text-gray-500 tabular-nums hover:text-blue-600 hover:underline dark:text-gray-400 dark:hover:text-blue-400"
-                  title={row.sectionId}
-                  data-testid="stat-row-section"
-                >
-                  {row.sectionId}
-                </a>
-              {:else}
-                <span class="w-9 shrink-0" aria-hidden="true"></span>
-              {/if}
-            {/if}
-            <!-- Row label (already display-formatted by the stats.ts builder) -->
-            <span
-              class="pointer-events-none relative z-[1] w-28 shrink-0 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 sm:w-44 dark:text-gray-300 dark:group-hover:text-blue-400"
-              title={row.label}
+        {:else if row.children && row.children.length > 0}
+          <!-- Topic with practice sets: the row, then its set rows (collapsed by default). The
+               panel is always in the DOM and hidden with the `hidden` attribute, so aria-controls
+               always points at an element. -->
+          <div data-testid="stat-row-group">
+            {@render statRow(row, false)}
+            <div
+              id={panelIdOf(row)}
+              hidden={!sets.isOpen(keyOf(row))}
+              class="divide-y divide-gray-100 border-t border-gray-100 bg-gray-50/60 dark:divide-gray-700/60 dark:border-gray-700/60 dark:bg-indigo-950/40"
+              data-testid="stat-row-children"
             >
-              {row.label}
-            </span>
-
-            <!-- Progress bar: full width = 100% of this row's total -->
-            <div class="pointer-events-none relative z-[1] min-w-0 flex-1">
-              <div
-                class="h-4 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-indigo-900/40"
-                title="{row.seen}/{row.total} cards seen"
-              >
-                <div class="flex h-full">
-                  {#if reviewW > 0}
-                    <div
-                      class="h-full transition-all {levelColor}"
-                      style="width: {reviewW}%"
-                      title="{m.stats_review()}: {row.review}"
-                    ></div>
-                  {/if}
-                  {#if learningW > 0}
-                    <div
-                      class="h-full bg-yellow-400 transition-all"
-                      style="width: {learningW}%"
-                      title="{m.stats_learning()}: {row.learning}"
-                    ></div>
-                  {/if}
-                  {#if relearningW > 0}
-                    <div
-                      class="h-full bg-orange-400 transition-all"
-                      style="width: {relearningW}%"
-                      title="{m.stats_forgotten()}: {row.relearning}"
-                    ></div>
-                  {/if}
-                </div>
-              </div>
+              {#each row.children as child (child.key)}
+                {@render statRow(child, true)}
+              {/each}
             </div>
-
-            <!-- Seen / total count -->
-            <span
-              class="pointer-events-none relative z-[1] w-12 shrink-0 text-right text-xs text-gray-700 tabular-nums sm:w-14 dark:text-gray-300"
-            >
-              {row.seen}/{row.total}
-            </span>
-
-            <!-- Due badge — its own link into a due-only review session when
-               reviewType is set (Step 4c); otherwise a plain badge like today. -->
-            <span class="relative z-[1] w-10 shrink-0 text-right">
-              {#if row.due > 0}
-                {@const href = buildReviewHref(row, level, reviewType)}
-                {#if href}
-                  <!-- The before: pseudo-element stretches the tap area to roughly the
-                     full row height (≈48px) without changing how the pill looks,
-                     so it's easy to hit on mobile and doesn't bleed into the
-                     neighbouring rows. -->
-                  <a
-                    {href}
-                    class="relative z-10 inline-block min-w-8 rounded-full bg-red-100 px-2.5 py-1 text-center text-sm font-semibold text-red-600 before:absolute before:-inset-x-1 before:-inset-y-2.5 hover:bg-red-200 dark:bg-red-900/40 dark:text-red-400 dark:hover:bg-red-900/60"
-                    title={m.stats_due_review_title({ count: row.due })}
-                    aria-label={m.stats_due_review_title({ count: row.due })}
-                  >
-                    {row.due}
-                  </a>
-                {:else}
-                  <span
-                    class="inline-block min-w-8 rounded-full bg-red-100 px-2.5 py-1 text-center text-sm font-semibold text-red-600 dark:bg-red-900/40 dark:text-red-400"
-                    title={m.stats_due_count({ count: row.due })}
-                  >
-                    <span aria-hidden="true">{row.due}</span>
-                    <span class="sr-only">{m.stats_due_count({ count: row.due })}</span>
-                  </span>
-                {/if}
-              {/if}
-            </span>
           </div>
+        {:else}
+          {@render statRow(row, false)}
         {/if}
       {/each}
     </div>

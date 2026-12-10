@@ -22,7 +22,8 @@
     userId,
     tabParam = null,
     allLevelsHref = null,
-    nextLevel = null
+    nextLevel = null,
+    nextSet = null
   }: {
     rule: GrammarRule | undefined;
     /** The questions this learner can practise (already gated and level-scoped). */
@@ -34,6 +35,8 @@
     allLevelsHref?: string | null;
     /** Set when a higher level has playable questions: the summary links to it. */
     nextLevel?: { level: string; href: string } | null;
+    /** Set when the questions are one practice set and another follows: the summary links to it. */
+    nextSet?: { title: string; href: string } | null;
   } = $props();
 
   let dueCount = $state(0);
@@ -169,6 +172,7 @@
     {userId}
     {allLevelsHref}
     {nextLevel}
+    {nextSet}
     onprogressloaded={handleProgress}
   />
 </div>

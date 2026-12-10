@@ -8,9 +8,12 @@ import {
   defaultTab,
   lockedBreakdown,
   nextPlayableLevel,
+  nextSetAfter,
+  parseSetParam,
   parseTabParam,
   pickProgress,
   relatedTopics,
+  setHref,
   tabForKey,
   teaserText,
   topicNavModel
@@ -222,5 +225,74 @@ describe('teaserText', () => {
       expect(text.length, id).toBeLessThanOrEqual(TEASER_MAX + 1);
       expect(text, id).not.toContain('**');
     }
+  });
+});
+
+// Practice sets (ai-docs/implementation/grammar-practice-sets.md, Phase 4).
+describe('parseSetParam', () => {
+  it('returns the set for a valid id on its own level', () => {
+    expect(parseSetParam('nyanser-uttrykk', 'B1', 'b1-fatte')?.titleNb).toBe('Fatte');
+    expect(parseSetParam('uttrykk', 'C', 'uttrykk-3')?.titleNb).toBe('Del 3');
+  });
+
+  it('ignores a missing, empty or unknown id', () => {
+    expect(parseSetParam('nyanser-uttrykk', 'B1', null)).toBeNull();
+    expect(parseSetParam('nyanser-uttrykk', 'B1', undefined)).toBeNull();
+    expect(parseSetParam('nyanser-uttrykk', 'B1', '')).toBeNull();
+    expect(parseSetParam('nyanser-uttrykk', 'B1', 'b1-nope')).toBeNull();
+  });
+
+  it('ignores a set of another level or topic', () => {
+    expect(parseSetParam('ordfamilie-avledning', 'B2', 'c-substantiv')).toBeNull();
+    expect(parseSetParam('kommaregler', 'B2', 'b1-fatte')).toBeNull();
+  });
+
+  it('ignores a set when there is no level scope or the topic has no sets', () => {
+    expect(parseSetParam('nyanser-uttrykk', null, 'b1-fatte')).toBeNull();
+    expect(parseSetParam('nyanser-uttrykk', 'B2', 'b1-fatte')).toBeNull();
+  });
+});
+
+describe('setHref', () => {
+  const topic = 'nyanser-uttrykk' as GrammarTopic;
+
+  it('sets the set and opens the practice tab, keeping the other parameters', () => {
+    const href = setHref(topic, new URLSearchParams('level=B1&from=b1'), 'b1-fatte');
+    const url = new URL(href, 'https://example.com');
+    expect(url.pathname).toBe('/grammar/nyanser-uttrykk');
+    expect(url.searchParams.get('level')).toBe('B1');
+    expect(url.searchParams.get('from')).toBe('b1');
+    expect(url.searchParams.get('set')).toBe('b1-fatte');
+    expect(url.searchParams.get('tab')).toBe('practice');
+  });
+
+  it('replaces an existing set and drops it for "all"', () => {
+    const search = new URLSearchParams('level=B1&set=b1-fatte&tab=rule');
+    const other = new URL(setHref(topic, search, 'b1-miste'), 'https://example.com');
+    expect(other.searchParams.getAll('set')).toEqual(['b1-miste']);
+    expect(other.searchParams.get('tab')).toBe('practice');
+    const all = new URL(setHref(topic, search, null), 'https://example.com');
+    expect(all.searchParams.has('set')).toBe(false);
+    expect(all.searchParams.get('level')).toBe('B1');
+  });
+
+  it('does not change the URLSearchParams it is given', () => {
+    const search = new URLSearchParams('level=B1&set=b1-fatte');
+    setHref(topic, search, null);
+    expect(search.toString()).toBe('level=B1&set=b1-fatte');
+  });
+});
+
+describe('nextSetAfter', () => {
+  it('returns the following set in order', () => {
+    const fatte = parseSetParam('nyanser-uttrykk', 'B1', 'b1-fatte');
+    expect(nextSetAfter('nyanser-uttrykk', 'B1', fatte)?.id).toBe('b1-kalle-venne');
+  });
+
+  it('is null after the last set, for no set and for an unknown set', () => {
+    const last = parseSetParam('uttrykk', 'C', 'uttrykk-9');
+    expect(nextSetAfter('uttrykk', 'C', last)).toBeNull();
+    expect(nextSetAfter('uttrykk', 'C', null)).toBeNull();
+    expect(nextSetAfter('uttrykk', 'B1', { id: 'b1-fatte', titleNb: 'Fatte' })).toBeNull();
   });
 });

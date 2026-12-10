@@ -8,6 +8,7 @@
 import type { CardProgress, CEFRLevel, GrammarRule, GrammarTopic } from '$lib/types';
 import { GRAMMAR_RULES } from './rules';
 import { plainSummary } from './summary';
+import { findSet, setsFor, type GrammarSetDef } from './sets';
 import {
   adjacentTopics,
   placementOf,
@@ -258,4 +259,50 @@ export function nextPlayableLevel(
 /** Plain-text preview of a rule (its opening paragraph), or '' when there is no rule. */
 export function teaserText(rule: GrammarRule | undefined): string {
   return rule ? plainSummary(rule.explanationNb, TEASER_MAX) : '';
+}
+
+// ── Practice sets (?set=) ─────────────────────────────────────────────────────────────────────────────
+// ai-docs/implementation/grammar-practice-sets.md, Phase 4. A set belongs to one (topic, level), so
+// `?set=` only means something together with a valid `?level=`.
+
+/**
+ * The set named by `?set=` on a level-scoped topic page, or null when there is no level, the
+ * topic has no sets at that level, or the id is not one of them (anything else is ignored).
+ */
+export function parseSetParam(
+  topic: GrammarTopic,
+  level: CEFRLevel | null,
+  raw: string | null | undefined
+): GrammarSetDef | null {
+  if (!level) return null;
+  return findSet(topic, level, raw) ?? null;
+}
+
+/**
+ * Link to a set (or to every set of the level when `setId` is null) from the current query
+ * string: other parameters such as `level` and `from` are kept, `set` is replaced or removed,
+ * and `tab=practice` is set so that choosing a set lands on the practice tab.
+ */
+export function setHref(
+  topic: GrammarTopic,
+  search: URLSearchParams,
+  setId: string | null
+): string {
+  const params = new URLSearchParams(search);
+  if (setId) params.set('set', setId);
+  else params.delete('set');
+  params.set('tab', 'practice');
+  return `/grammar/${topic}?${params.toString()}`;
+}
+
+/** The set after `current` in the order of sets.ts, or null for the last set or an unknown one. */
+export function nextSetAfter(
+  topic: GrammarTopic,
+  level: CEFRLevel,
+  current: GrammarSetDef | null
+): GrammarSetDef | null {
+  if (!current) return null;
+  const defs = setsFor(topic, level);
+  const i = defs.findIndex((s) => s.id === current.id);
+  return i >= 0 && i < defs.length - 1 ? defs[i + 1] : null;
 }

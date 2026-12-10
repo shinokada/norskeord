@@ -31,7 +31,7 @@ export function indexableTopics(): GrammarTopic[] {
  * Page-level meta for a topic, merged over the layout defaults by
  * `+layout.svelte` (same `pageMetaTags` convention as the blog and flashcard
  * routes). Null for an unknown topic. The canonical URL is already
- * path-only in the layout, so `?level=`, `?from=` and `?tab=` never create
+ * path-only in the layout, so `?level=`, `?set=`, `?from=` and `?tab=` never create
  * duplicate canonicals.
  */
 export function topicMetaTags(topic: GrammarTopic): MetaProps | null {

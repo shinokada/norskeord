@@ -29,6 +29,7 @@
     userId,
     allLevelsHref = null,
     nextLevel = null,
+    nextSet = null,
     onprogressloaded
   }: {
     questions: GrammarQuestion[];
@@ -38,6 +39,8 @@
     allLevelsHref?: string | null;
     /** Set when a higher level has playable questions: the summary links to it. */
     nextLevel?: { level: string; href: string } | null;
+    /** Set when the pool is one practice set and another follows: the summary links to it first. */
+    nextSet?: { title: string; href: string } | null;
     /** Called once with the loaded progress map, before the first session is built. */
     onprogressloaded?: (map: Record<string, CardProgress>) => void;
   } = $props();
@@ -245,6 +248,7 @@
         onrestart={restart}
         {allLevelsHref}
         {nextLevel}
+        {nextSet}
       />
     </div>
   {/if}

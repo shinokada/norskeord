@@ -23,6 +23,8 @@ import { GRAMMAR_RULES } from '$lib/grammar/rules';
 import { resolveGrammarQuestion } from '$lib/grammar/id-index';
 import { orderedTopics, placementOf } from '$lib/grammar/taxonomy';
 import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
+import grammarSetIndex from '$lib/data/grammar-set-index.json';
+import { setsFor } from '$lib/grammar/sets';
 import { categoryCount, categoryCountsFor } from '$lib/content-index';
 
 /**
@@ -58,6 +60,15 @@ export interface StatRow {
    * shown as a teaser (lock, question count, link to the topic page) with no progress.
    */
   locked?: boolean;
+  /**
+   * Grammar rows only: practice sets of this (topic, level), one child row per set in
+   * the order of grammar/sets.ts (ai-docs/implementation/grammar-practice-sets.md, Phase 2).
+   * The parent's own counts are unchanged and still cover the whole topic at this level.
+   * A child's `key` is `{topic}:{setId}`, its `total` is the set's full size and its
+   * counts are scoped to the set's cards. Absent for every row without sets, and always
+   * absent for free users (see freeGrammarRows).
+   */
+  children?: StatRow[];
 }
 
 /**
@@ -456,6 +467,17 @@ for (const [topic, entry] of Object.entries(
 }
 
 /**
+ * Practice-set data from grammar-set-index.json (scripts/build-grammar-level-index.mjs):
+ * which set a question belongs to, and each set's full size per topic and level.
+ */
+const GRAMMAR_SET_IDS = (grammarSetIndex as { ids: Record<string, string> }).ids;
+const GRAMMAR_SET_COUNTS = (
+  grammarSetIndex as {
+    counts: Record<string, Partial<Record<CEFRLevel, Record<string, number>>>>;
+  }
+).counts;
+
+/**
  * Topic breakdown for one CEFR level. Only includes topics that actually
  * have questions at this level (see grammarTotalsByLevel) — a topic whose
  * questions are all, say, B2 never shows up under the A1 tab.
@@ -480,12 +502,22 @@ export function grammarTopicStatsForLevel(
   const totalsForLevel = grammarTotalsByLevel[level];
 
   const cardsByTopic = new Map<string, CardProgress[]>();
+  // Cards per practice set, keyed `{topic}:{setId}`.
+  const cardsBySet = new Map<string, CardProgress[]>();
   for (const [id, card] of Object.entries(grammarMap)) {
     const resolved = resolveGrammarQuestion(id);
     if (!resolved || resolved.level !== level) continue;
     const list = cardsByTopic.get(resolved.topic) ?? [];
     list.push(card);
     cardsByTopic.set(resolved.topic, list);
+
+    const setId = GRAMMAR_SET_IDS[id];
+    if (setId) {
+      const setKey = `${resolved.topic}:${setId}`;
+      const setList = cardsBySet.get(setKey) ?? [];
+      setList.push(card);
+      cardsBySet.set(setKey, setList);
+    }
   }
 
   // Book order (chapter, section, topic) so the list follows /grammar/chapter/…;
@@ -514,6 +546,27 @@ export function grammarTopicStatsForLevel(
       if (placement) {
         row.sectionId = placement.section.id;
         row.sectionHref = `/grammar/chapter/${placement.chapter.slug}`;
+      }
+
+      // Practice sets: one child row per set, with the set's full size as the
+      // denominator (so the children add up to the parent's total) and the same
+      // seen/bucket/due counts as any other row, scoped to the set's cards.
+      const setDefs = setsFor(rule.id, level);
+      if (setDefs.length > 0) {
+        const setCounts = GRAMMAR_SET_COUNTS[rule.id]?.[level] ?? {};
+        const children = setDefs
+          .filter((def) => (setCounts[def.id] ?? 0) > 0)
+          .map((def) =>
+            buildStatRow(
+              `${rule.id}:${def.id}`,
+              def.titleNb,
+              `/grammar/${rule.id}?level=${level}&set=${def.id}`,
+              setCounts[def.id] ?? 0,
+              cardsBySet.get(`${rule.id}:${def.id}`) ?? [],
+              now
+            )
+          );
+        if (children.length > 0) row.children = children;
       }
       return row;
     });

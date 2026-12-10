@@ -19,7 +19,8 @@
     dueSoon,
     onrestart,
     allLevelsHref = null,
-    nextLevel = null
+    nextLevel = null,
+    nextSet = null
   }: {
     results: GrammarResult[];
     total: number;
@@ -30,6 +31,8 @@
     allLevelsHref?: string | null;
     /** Set when a higher level has playable questions: shown instead of "see all levels". */
     nextLevel?: { level: string; href: string } | null;
+    /** Set when the session was one practice set and another follows: shown before the level link. */
+    nextSet?: { title: string; href: string } | null;
   } = $props();
 
   // Celebrations (ai-docs/implementation/celebrations.md, Phase 5). This component is mounted
@@ -139,7 +142,16 @@
     </button>
   </div>
   <p class="mt-4 text-xs text-gray-700 dark:text-gray-300">{m.grammar_summary_restart_hint()}</p>
-  {#if nextLevel}
+  {#if nextSet}
+    <a
+      href={nextSet.href}
+      data-testid="summary-next-set"
+      class="mt-3 inline-block text-sm font-medium text-indigo-600 underline hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+    >
+      {m.grammar_summary_next_set({ set: nextSet.title })} →
+    </a>
+    <br />
+  {:else if nextLevel}
     <a
       href={nextLevel.href}
       data-testid="summary-next-level"
