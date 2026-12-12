@@ -401,6 +401,15 @@
     entries.length > 0 && entries.every((e) => progressMap[vocabKey(e)] !== undefined)
   );
 
+  // On a set page in due mode, Restart deals the same pool again, so cards of the set that were
+  // never rated (a set larger than the session limit) would not come up. This offers a practice
+  // deck that puts them first.
+  let hasUnratedInSet = $derived(
+    effectiveDeckMode === 'due' &&
+      page.url.searchParams.has('set') &&
+      entries.some((e) => progressMap[vocabKey(e)] === undefined)
+  );
+
   function setMode(mo: Mode) {
     if (mo === mode) return;
     mode = mo;
@@ -576,8 +585,14 @@
       restoreProgressToLocalStorage(entry, previousProgress);
     }
 
-    progressMap = previousMap;
-    dueCount = countDueForPlan(previousMap, isPlus);
+    // Restore only this card. previousMap is a snapshot from when the card was rated and can lack a
+    // result that was still being saved at that moment, so putting the whole snapshot back could
+    // lose it.
+    const restoredMap = { ...progressMap };
+    if (previousProgress === null) delete restoredMap[vocabKey(entry)];
+    else restoredMap[vocabKey(entry)] = previousProgress;
+    progressMap = restoredMap;
+    dueCount = countDueForPlan(restoredMap, isPlus);
     currentIndex = previousIndex;
     resetCardState();
     completed = false;
@@ -721,7 +736,12 @@
 
     next();
 
-    progressMap = await saveProgress(entry, rating, progressMap, userId, fsrsRetention);
+    const saved = await saveProgress(entry, rating, progressMap, userId, fsrsRetention);
+    // Merge only this card's result. `saved` was built from the map as it was when this save started,
+    // so replacing progressMap with it would drop the result of a save that finished in between
+    // (two quick ratings), and "Continue with Del N" would stay hidden.
+    const savedProgress = saved[key];
+    progressMap = savedProgress ? { ...progressMap, [key]: savedProgress } : saved;
     dueCount = countDueForPlan(progressMap, isPlus);
     if (effectiveDeckMode === 'due') {
       ratedThisVisit.add(key);
@@ -1043,6 +1063,16 @@
           >
             {m.grammar_summary_next_set({ set: nextSet.label })}
           </a>
+        {/if}
+
+        {#if hasUnratedInSet}
+          <button
+            type="button"
+            onclick={() => (practiceEntries = entries)}
+            class="rounded-lg border border-white/60 px-6 py-3 text-lg font-medium text-white hover:bg-white/10 focus:ring-4 focus:ring-blue-300 focus:outline-none"
+          >
+            {m.flashcard_practise_anyway()}
+          </button>
         {/if}
 
         <button
