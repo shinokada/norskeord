@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/svelte';
 import type { StatRow } from '$lib/stats';
-import { openKeyFor } from '$lib/stores/grammar-sets-open.svelte';
+import { openKeyFor } from '$lib/stores/sets-open.svelte';
 import LevelStatRows from './LevelStatRows.svelte';
 
 function row(key: string, overrides: Partial<StatRow> = {}): StatRow {
@@ -45,7 +45,7 @@ const baseProps = {
   level: 'C' as const,
   reviewType: 'grammar' as const
 };
-const KEY = openKeyFor('uttrykk', 'C');
+const KEY = openKeyFor('grammar', 'uttrykk', 'C');
 
 beforeEach(() => {
   sessionStorage.clear();
@@ -138,6 +138,23 @@ describe('LevelStatRows with practice sets', () => {
     });
     render(LevelStatRows, { props: { ...baseProps, rows: [withSets] } });
     expect(screen.getByTestId('stat-row-toggle').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('works for vocabulary rows: own storage key, set links named with their category', async () => {
+    const category = row('household-items', {
+      label: 'Household Items',
+      href: '/a1/household-items',
+      children: [
+        row('household-items:del-1', { label: 'Del 1', href: '/a1/household-items?set=del-1' })
+      ]
+    });
+    render(LevelStatRows, {
+      props: { ...baseProps, level: 'A1', reviewType: 'vocab', rows: [category] }
+    });
+    await fireEvent.click(screen.getByTestId('stat-row-toggle'));
+    expect(sessionStorage.getItem(openKeyFor('vocab', 'household-items', 'A1'))).toBe('1');
+    const link = screen.getByRole('link', { name: 'Household Items, Del 1' });
+    expect(link.getAttribute('href')).toBe('/a1/household-items?set=del-1');
   });
 
   it('adds no toggle to a locked row', () => {
