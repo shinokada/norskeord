@@ -49,6 +49,8 @@
     prevCategory?: CategoryNav | null;
     nextCategory?: CategoryNav | null;
     nextLocked?: LockedNav | null;
+    /** The practice set after the one being studied; shown on the completion screen. */
+    nextSet?: { label: string; href: string } | null;
   }
 
   let {
@@ -58,6 +60,7 @@
     prevCategory = null,
     nextCategory = null,
     nextLocked = null,
+    nextSet = null,
     language = 'english' as FlashcardLanguage
   }: Props = $props();
 
@@ -389,6 +392,13 @@
     effectiveDeckMode === 'due'
       ? dueSessionPool.filter((e) => !ratedThisVisit.has(vocabKey(e))).length
       : 0
+  );
+
+  // "Continue with Del N" is offered only once every card of this set has been rated at least
+  // once, so a session limit below the set size cannot lead people to skip cards. Reacts to the
+  // async save of the last rating, since progressMap is updated after it resolves.
+  let setStudied = $derived(
+    entries.length > 0 && entries.every((e) => progressMap[vocabKey(e)] !== undefined)
   );
 
   function setMode(mo: Mode) {
@@ -1023,6 +1033,16 @@
               Log in for free →
             </a>
           </div>
+        {/if}
+
+        {#if nextSet && setStudied}
+          <a
+            href={nextSet.href}
+            data-sveltekit-noscroll
+            class="rounded-lg bg-white px-6 py-3 text-lg font-medium text-blue-700 hover:bg-white/90 focus:ring-4 focus:ring-blue-300 focus:outline-none"
+          >
+            {m.grammar_summary_next_set({ set: nextSet.label })}
+          </a>
         {/if}
 
         <button
