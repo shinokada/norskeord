@@ -34,6 +34,13 @@
  *      Only the vocab files being checked are grouped (+ production as context in --draft).
  *  12. kind field — uttrykk only (data-rules/vocab-and-uttrykk-v2.md): a vocab entry must
  *      not have one. Catches a leftover `kind` after an uttrykk → vocab move.
+ *  13. set field — practice sets (ai-docs/implementation/vocabulary-practice-sets.md). A `set`
+ *      must have the form `del-N`. In a category with MORE than 40 entries every entry needs
+ *      a valid `set` (an error: also reports a category that has just crossed 40, or new
+ *      entries after a merge: run `node scripts/assign-vocab-sets.mjs --apply`); in a
+ *      category with 40 or fewer no entry has one. Warns about sets under 12 or over 35
+ *      entries and about gaps in the set numbers. Skipped in --draft mode, where new
+ *      entries get their `set` after the merge.
  *
  * NOTE: "numeral" appears in vocab-a1.json (numbers category) but is not in
  * types.ts PartOfSpeech. It is treated as a warning, not an error, so you can
@@ -58,6 +65,8 @@ import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join, resolve } from 'path';
 import { CATEGORIES_BY_LEVEL as CATEGORIES_BY_LEVEL_RAW } from '../src/lib/config.ts';
+// One source of truth for the set rules (the module only runs its CLI when executed directly).
+import { THRESHOLD, MIN_SET, MAX_SET, setNumber } from './assign-vocab-sets.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -381,6 +390,11 @@ for (const level of LEVELS) {
       );
     }
 
+    // set: the form is checked per entry (not in drafts); the per-category rules follow the loop
+    if (!DRAFT && entry.set !== undefined && setNumber(entry.set) === null) {
+      errs.push(`set ${JSON.stringify(entry.set)} is not of the form del-N (e.g. "del-2")`);
+    }
+
     senseGroupPool.push({ entry, filename, checked: true, index: i });
 
     // Language consistency: translation field and its example_{lang} must both be present
@@ -400,6 +414,59 @@ for (const level of LEVELS) {
       for (const e of errs) console.log(`  ❌  ${loc}: ${e}`);
     }
     if (warns.length > 0) {
+      fileWarnings += warns.length;
+      for (const w of warns) console.log(`  ⚠️   ${loc}: ${w}`);
+    }
+  }
+
+  // Practice sets, per category (rule 13). Not in drafts: those get their `set` after the merge.
+  if (!DRAFT) {
+    const fix = 'run: node scripts/assign-vocab-sets.mjs --apply';
+    const byCategory = new Map();
+    for (const e of entries) {
+      if (!e.category) continue;
+      if (!byCategory.has(e.category)) byCategory.set(e.category, []);
+      byCategory.get(e.category).push(e);
+    }
+    for (const [cat, list] of [...byCategory].sort((a, b) => a[0].localeCompare(b[0]))) {
+      const loc = `category ${cat}`;
+      const errs = [];
+      const warns = [];
+      if (list.length > THRESHOLD) {
+        const sizes = new Map(); // set number -> entries
+        let missing = 0;
+        for (const e of list) {
+          const n = setNumber(e.set);
+          if (n === null) missing++;
+          else sizes.set(n, (sizes.get(n) ?? 0) + 1);
+        }
+        if (missing === list.length) {
+          errs.push(`has ${list.length} entries (more than ${THRESHOLD}) and no sets yet — ${fix}`);
+        } else if (missing > 0) {
+          errs.push(`${missing} of ${list.length} entries have no valid "set" — ${fix}`);
+        } else {
+          for (const [n, size] of [...sizes].sort((a, b) => a[0] - b[0])) {
+            if (size < MIN_SET) warns.push(`del-${n} has only ${size} entries`);
+            if (size > MAX_SET) warns.push(`del-${n} has ${size} entries`);
+          }
+          const gaps = [];
+          for (let n = 1; n <= Math.max(...sizes.keys()); n++) if (!sizes.has(n)) gaps.push(n);
+          if (gaps.length > 0) {
+            warns.push(
+              `set numbers ${gaps.join(', ')} are missing (a set was emptied, or an entry kept a "set" from another category)`
+            );
+          }
+        }
+      } else {
+        const stray = list.filter((e) => e.set !== undefined).length;
+        if (stray > 0) {
+          errs.push(
+            `${stray} of ${list.length} entries have a "set", but a category with ${THRESHOLD} entries or fewer has no sets — ${fix} removes them`
+          );
+        }
+      }
+      fileErrors += errs.length;
+      for (const e of errs) console.log(`  ❌  ${loc}: ${e}`);
       fileWarnings += warns.length;
       for (const w of warns) console.log(`  ⚠️   ${loc}: ${w}`);
     }

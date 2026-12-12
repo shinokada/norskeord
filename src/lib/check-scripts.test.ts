@@ -153,6 +153,76 @@ describe('check-vocab.ts: sense rules', { timeout: 30_000 }, () => {
   });
 });
 
+/** `n` valid, distinct entries of one category; `setOf(i)` gives each one's `set` (undefined = none). */
+function bulk(n: number, setOf: (i: number) => string | undefined = () => undefined) {
+  return Array.from({ length: n }, (_, i) =>
+    entry({
+      id: `w-${910000 + i}`,
+      norsk: `kasse${i} (en)`,
+      lemma: `kasse${i}`,
+      set: setOf(i)
+    })
+  );
+}
+
+/** 21 entries in del-1, the rest in del-2 (41 entries: 21 and 20). */
+const evenSets = (i: number) => (i < 21 ? 'del-1' : 'del-2');
+
+describe('check-vocab.ts: set rules', { timeout: 30_000 }, () => {
+  it('passes a category over 40 whose entries all have a valid set', () => {
+    const r = checkVocab(makeTree(bulk(41, evenSets)));
+    expect(r.status).toBe(0);
+    expect(r.out).not.toContain('no sets yet');
+    expect(r.out).not.toContain('no valid "set"');
+  });
+
+  it('errors on a category that crossed 40 and has no sets yet', () => {
+    const r = checkVocab(makeTree(bulk(41)));
+    expect(r.status).toBe(1);
+    expect(r.out).toContain('has 41 entries (more than 40) and no sets yet');
+    expect(r.out).toContain('assign-vocab-sets.mjs --apply');
+  });
+
+  it('errors when new entries in a category with sets have no set', () => {
+    const r = checkVocab(makeTree(bulk(42, (i) => (i < 41 ? evenSets(i) : undefined))));
+    expect(r.status).toBe(1);
+    expect(r.out).toContain('1 of 42 entries have no valid "set"');
+  });
+
+  it('errors on a set in a category with 40 entries or fewer', () => {
+    const r = checkVocab(makeTree(bulk(40, () => 'del-1')));
+    expect(r.status).toBe(1);
+    expect(r.out).toContain('40 of 40 entries have a "set"');
+  });
+
+  it('errors on a set that is not of the form del-N', () => {
+    for (const bad of ['del-0', 'set-1', 'del-01', '']) {
+      const r = checkVocab(makeTree([entry({ set: bad })]));
+      expect(r.status).toBe(1);
+      expect(r.out).toContain('is not of the form del-N');
+    }
+  });
+
+  it('warns, without failing, about a set that is too small', () => {
+    const r = checkVocab(makeTree(bulk(41, (i) => (i < 39 ? 'del-1' : 'del-2'))));
+    expect(r.status).toBe(0);
+    expect(r.out).toContain('del-2 has only 2 entries');
+  });
+
+  it('warns, without failing, about missing set numbers', () => {
+    const r = checkVocab(makeTree(bulk(41, (i) => (i < 21 ? 'del-1' : 'del-3'))));
+    expect(r.status).toBe(0);
+    expect(r.out).toContain('set numbers 2 are missing');
+  });
+
+  it('--draft: skips the set rules (new entries get their set after the merge)', () => {
+    const draft = bulk(41).map((e) => ({ ...e, id: '' }));
+    const r = checkVocab(makeTree([entry()], draft), ['--draft']);
+    expect(r.status).toBe(0);
+    expect(r.out).not.toContain('no sets yet');
+  });
+});
+
 const hasPython = spawnSync('python3', ['--version']).status === 0;
 
 describe.skipIf(!hasPython)('find_dupes.py: sense skip', { timeout: 30_000 }, () => {

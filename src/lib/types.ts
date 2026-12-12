@@ -68,6 +68,11 @@ export interface VocabEntry {
    *  optional in this shared type because vocab entries use it too. Never set on vocab entries.
    *  See data-rules/vocab-and-uttrykk-v2.md. */
   kind?: UttrykkKind;
+  /** Vocabulary entries only: the practice set (`del-N`) of a category with more than 40 entries.
+   *  Only meaningful together with the category it was assigned in, so whatever moves an entry
+   *  to another category must drop it. Written by scripts/assign-vocab-sets.mjs; validated by
+   *  check-vocab.ts. See ai-docs/implementation/vocabulary-practice-sets.md. */
+  set?: string;
 }
 
 type TitleType = {

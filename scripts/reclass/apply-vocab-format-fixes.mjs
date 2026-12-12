@@ -70,6 +70,12 @@ for (const level of levels) {
       console.log(`  ${id}  ${k}: ${JSON.stringify(entry[k])} -> ${JSON.stringify(v)}`);
       entry[k] = v;
     }
+    // A `set` (del-N) only means something in the category it was assigned in; assign-vocab-sets.mjs
+    // --apply gives the entry a new one.
+    if (diffs.some(([k]) => k === 'category') && 'set' in entry) {
+      console.log(`  ${id}  set: ${JSON.stringify(entry.set)} -> (removed, category changed)`);
+      delete entry.set;
+    }
     changed++;
   }
 

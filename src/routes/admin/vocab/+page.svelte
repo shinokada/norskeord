@@ -197,7 +197,11 @@
     } else {
       draft = draft.map((d) => {
         if (d._key !== e._key) return d;
-        return { ...e, _status: d._status === 'added' ? 'added' : 'edited' };
+        const edited: DraftEntry = { ...e, _status: d._status === 'added' ? 'added' : 'edited' };
+        // A `set` (del-N) only means something in the category it was assigned in. After a category
+        // change the entry gets a new one from scripts/assign-vocab-sets.mjs --apply.
+        if (e.category !== d.category) delete edited.set;
+        return edited;
       });
     }
 
