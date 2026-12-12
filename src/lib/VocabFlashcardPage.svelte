@@ -896,6 +896,7 @@
       heading={m.flashcard_plus_due_heading()}
       body={m.flashcard_plus_due_body()}
       upgradeLabel={m.flashcard_plus_upgrade()}
+      dismissKey="flashcard-due"
     />
   {/if}
 
