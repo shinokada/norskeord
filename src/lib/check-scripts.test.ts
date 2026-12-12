@@ -196,7 +196,8 @@ describe('check-vocab.ts: set rules', { timeout: 30_000 }, () => {
   });
 
   it('errors on a set that is not of the form del-N', () => {
-    for (const bad of ['del-0', 'set-1', 'del-01', '']) {
+    // del-100 and del-1000000000: above the cap of 99 (keeps the gap loops short)
+    for (const bad of ['del-0', 'set-1', 'del-01', '', 'del-100', 'del-1000000000']) {
       const r = checkVocab(makeTree([entry({ set: bad })]));
       expect(r.status).toBe(1);
       expect(r.out).toContain('is not of the form del-N');

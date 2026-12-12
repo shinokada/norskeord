@@ -58,10 +58,13 @@ export const FILL_LIMIT = 30; // a set at or above this takes no more new entrie
 export const MIN_SET = 12; // report sets smaller than this
 export const MAX_SET = 35; // report sets larger than this
 export const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c'];
+// Highest set number accepted. A category needs about 6 sets at most (143 entries / 25), so a bigger
+// number is a typo or a hand edit; rejecting it keeps every loop over set numbers short.
+export const MAX_SET_NUMBER = 99;
 
-const SET_RE = /^del-([1-9]\d*)$/;
+const SET_RE = /^del-([1-9]\d?)$/;
 
-/** The number in a valid set id ("del-3" gives 3), or null for anything else. */
+/** The number in a valid set id ("del-3" gives 3, up to MAX_SET_NUMBER), or null for anything else. */
 export function setNumber(value) {
   const m = typeof value === 'string' ? SET_RE.exec(value) : null;
   return m ? Number(m[1]) : null;

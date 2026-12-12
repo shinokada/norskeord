@@ -392,7 +392,9 @@ for (const level of LEVELS) {
 
     // set: the form is checked per entry (not in drafts); the per-category rules follow the loop
     if (!DRAFT && entry.set !== undefined && setNumber(entry.set) === null) {
-      errs.push(`set ${JSON.stringify(entry.set)} is not of the form del-N (e.g. "del-2")`);
+      errs.push(
+        `set ${JSON.stringify(entry.set)} is not of the form del-N (e.g. "del-2", N from 1 to 99)`
+      );
     }
 
     senseGroupPool.push({ entry, filename, checked: true, index: i });
