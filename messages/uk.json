@@ -134,6 +134,8 @@
   "flashcard_new_limit": "Ліміт нових карток для цієї сесії досягнуто",
   "flashcard_undo_countdown": "Скасувати ({seconds}с)",
   "flashcard_no_items": "Для цього вибору не знайдено жодного слова.",
+  "flashcard_nothing_due": "У цій категорії зараз немає карток до повторення.",
+  "flashcard_practise_anyway": "Все одно потренуватися в цій категорії",
   "flashcard_no_definitions_available": "Для цього вибору немає визначень. Спробуйте іншу категорію.",
   "flashcard_all_done": "🎉 Всі {count} карток виконано!",
   "flashcard_shuffle_restart": "Перемішати та почати знову",

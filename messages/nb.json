@@ -134,6 +134,8 @@
   "flashcard_new_limit": "Grensen for nye kort er nådd for denne økten",
   "flashcard_undo_countdown": "Angre ({seconds}s)",
   "flashcard_no_items": "Ingen ord funnet for dette valget.",
+  "flashcard_nothing_due": "Ingenting skal repeteres i denne kategorien akkurat nå.",
+  "flashcard_practise_anyway": "Øv på denne kategorien likevel",
   "flashcard_no_definitions_available": "Ingen definisjoner tilgjengelig for dette valget. Prøv å bytte til en annen kategori.",
   "flashcard_all_done": "🎉 Alle {count} kort er ferdig!",
   "flashcard_shuffle_restart": "Bland og start på nytt",

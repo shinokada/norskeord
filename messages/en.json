@@ -133,6 +133,8 @@
   "flashcard_new_limit": "New card limit reached for this session",
   "flashcard_undo_countdown": "Undo ({seconds}s)",
   "flashcard_no_items": "No vocabulary items found for this selection.",
+  "flashcard_nothing_due": "Nothing is due in this category right now.",
+  "flashcard_practise_anyway": "Practise this category anyway",
   "flashcard_no_definitions_available": "No definitions available for this selection. Try switching to another category.",
   "flashcard_all_done": "🎉 All {count} cards done!",
   "flashcard_shuffle_restart": "Shuffle & Restart",

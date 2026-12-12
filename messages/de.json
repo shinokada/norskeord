@@ -134,6 +134,8 @@
   "flashcard_new_limit": "Limit für neue Karten in dieser Sitzung erreicht",
   "flashcard_undo_countdown": "Rückgängig ({seconds}s)",
   "flashcard_no_items": "Keine Vokabeln für diese Auswahl gefunden.",
+  "flashcard_nothing_due": "In dieser Kategorie ist gerade nichts fällig.",
+  "flashcard_practise_anyway": "Diese Kategorie trotzdem üben",
   "flashcard_no_definitions_available": "Keine Definitionen für diese Auswahl verfügbar. Versuche eine andere Kategorie.",
   "flashcard_all_done": "🎉 Alle {count} Karten erledigt!",
   "flashcard_shuffle_restart": "Mischen & Neu starten",

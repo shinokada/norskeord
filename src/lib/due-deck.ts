@@ -106,3 +106,31 @@ export function dealChunk<T>(pool: T[], dealIndex: number, limit: number | null)
 
   return { chunk, pool: workingPool, dealIndex: idx };
 }
+
+/**
+ * The cards for one "all cards" session, used where there is no due mode (free and guest
+ * users). Cards the person has never rated come first, then cards already seen, each group in
+ * random order; the first `limit` are kept (`null` = no cap) and shuffled so the session does
+ * not show every new card before every old one.
+ *
+ * A plain random sample of the category ignores progress: with 20 cards per session and 74 in
+ * the category, an unseen card is no more likely than a seen one, so the category is never
+ * worked through. Picking unseen first means each session moves the "seen" count forward until
+ * the category is complete, after which the sample is random again.
+ *
+ * `progressMap` must already be loaded, or every card reads as unseen.
+ */
+export function pickUnseenFirst(
+  entries: VocabEntry[],
+  progressMap: Record<string, CardProgress>,
+  limit: number | null
+): VocabEntry[] {
+  const unseen: VocabEntry[] = [];
+  const seen: VocabEntry[] = [];
+  for (const e of entries) {
+    if (progressMap[vocabKey(e)]) seen.push(e);
+    else unseen.push(e);
+  }
+  const ordered = [...shuffle(unseen), ...shuffle(seen)];
+  return shuffle(limit === null ? ordered : ordered.slice(0, limit));
+}

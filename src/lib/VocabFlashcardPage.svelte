@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getSessionLimit, resolveSessionLimit } from '$lib/session-limit';
-  import { computeDuePool, dealChunk } from '$lib/due-deck';
+  import { computeDuePool, dealChunk, pickUnseenFirst } from '$lib/due-deck';
   import { onMount, untrack } from 'svelte';
   import { browser } from '$app/environment';
   import { page } from '$app/state';
@@ -119,7 +119,20 @@
   let speakButtonRef = $state<SpeakButton | undefined>(undefined);
   let speakExampleRef = $state<SpeakButton | undefined>(undefined);
   let progressMap = $state<Record<string, CardProgress>>({});
+  // True once the saved progress has loaded (or the load failed or timed out). The deck is built
+  // only after this: it reads progressMap, which is empty until the async loaders resolve, and
+  // nothing rebuilds the deck when the map arrives.
+  let progressLoaded = $state(false);
   let dueCount = $state(0);
+
+  // Plus users have no deck toggle, so an empty due pool would be a dead end. "Practise anyway"
+  // builds the 'all' deck (unseen first). It holds the `entries` array itself (raw, so identity
+  // survives), which means moving to another category resets it.
+  let practiceEntries = $state.raw<VocabEntry[] | null>(null);
+  let practiceAll = $derived(practiceEntries === entries);
+  let effectiveDeckMode = $derived<DeckMode>(practiceAll ? 'all' : deckMode);
+  // True when due mode found nothing due in a non-empty category (drives the specific message).
+  let nothingDue = $state(false);
 
   // 2-B: track new-card count for this session
   let sessionNewCardCount = $state(0);
@@ -202,17 +215,24 @@
     // Plus users: load progress from Supabase (single source of truth).
     // Guest/free users: load from localStorage (async — may fetch the
     // id-migration-map.json fallback for stale pre-migration vocab ids).
-    if (isPlus && page.data.user?.id) {
-      loadProgressMapFromSupabase(page.data.user.id).then((map) => {
-        progressMap = map;
-        dueCount = countDueForPlan(map, isPlus);
-      });
-    } else {
-      loadProgressMap().then((map) => {
-        progressMap = map;
-        dueCount = countDueForPlan(map, isPlus);
-      });
-    }
+    // The deck waits for this (see progressLoaded); a failed or hanging load
+    // (offline, blocked request) must not leave the page blank, so a timeout
+    // lets the deck build with whatever map there is.
+    const applyLoadedMap = (map: Record<string, CardProgress>) => {
+      progressMap = map;
+      dueCount = countDueForPlan(map, isPlus);
+      progressLoaded = true;
+    };
+    const load =
+      isPlus && page.data.user?.id
+        ? loadProgressMapFromSupabase(page.data.user.id)
+        : loadProgressMap();
+    load.then(applyLoadedMap).catch(() => {
+      progressLoaded = true;
+    });
+    const loadTimeout = setTimeout(() => {
+      progressLoaded = true;
+    }, 4000);
 
     // Seed showExampleDefault from the layout server value for logged-in users,
     // so it syncs across devices. localStorage remains the fallback for guests.
@@ -240,7 +260,10 @@
       localStorage.setItem(LS_DECK_MODE, 'all');
     }
 
-    return () => window.removeEventListener('storage', onStorageChange);
+    return () => {
+      clearTimeout(loadTimeout);
+      window.removeEventListener('storage', onStorageChange);
+    };
   });
 
   // ── Deck building ────────────────────────────────────────────────────────────
@@ -297,6 +320,7 @@
     const source = mo === 'defnor' ? es.filter((e) => !!e.definition) : es;
     const targetEntry = target ? resolveTargetEntry(source, target) : undefined;
 
+    nothingDue = false;
     let items: DeckItem[];
     if (targetEntry) {
       // Jumped in from search: put the searched word first, then fill the
@@ -329,9 +353,13 @@
       const dealt = dealChunk(dueSessionPool, dueDealIndex, limit);
       dueSessionPool = dealt.pool;
       dueDealIndex = dealt.dealIndex;
+      nothingDue = source.length > 0 && dueSessionPool.length === 0;
       items = spaceSiblings(dealt.chunk, siblingKey).map((e) => makeDeckItem(e, mo, ct));
     } else {
-      items = spaceSiblings(shuffle(source).slice(0, limit ?? source.length), siblingKey).map((e) =>
+      // Free and guest users have no due mode, so prefer cards they have never rated:
+      // repeated sessions then work through the category instead of re-sampling it at
+      // random (a 74-card category with 20 per session otherwise never gets finished).
+      items = spaceSiblings(pickUnseenFirst(source, progressMap, limit), siblingKey).map((e) =>
         makeDeckItem(e, mo, ct)
       );
     }
@@ -351,14 +379,16 @@
   }
 
   function restart() {
-    buildDeck(entries, mode, cardType, deckMode, sessionLimit, null, true);
+    buildDeck(entries, mode, cardType, effectiveDeckMode, sessionLimit, null, true);
   }
 
   // Fix 1: cards left in this visit's due pool that haven't been rated yet —
   // drives the completion-screen message instead of the app-wide dueCount,
   // since the pool now loops rather than ever truly emptying.
   let sessionUnseenRemaining = $derived(
-    deckMode === 'due' ? dueSessionPool.filter((e) => !ratedThisVisit.has(vocabKey(e))).length : 0
+    effectiveDeckMode === 'due'
+      ? dueSessionPool.filter((e) => !ratedThisVisit.has(vocabKey(e))).length
+      : 0
   );
 
   function setMode(mo: Mode) {
@@ -560,8 +590,10 @@
     // Also read entries directly (above) so it re-runs on category navigation.
     const mo = effectiveMode;
     const ct = cardType;
-    const dm = deckMode;
+    const dm = effectiveDeckMode;
     const lim = sessionLimit;
+    // Read outside untrack so the deck is built when the saved progress finishes loading.
+    const ready = progressLoaded;
     const target: DeckTarget = { id: targetId, word: targetWord };
     untrack(() => {
       if (e.length === 0) {
@@ -572,6 +604,7 @@
         clearUndo();
         return;
       }
+      if (!ready) return;
       buildDeck(e, mo, ct, dm, lim, target);
     });
   });
@@ -651,7 +684,7 @@
     // Fix 1: repeat encounter of a card already rated this visit (deck looped
     // after Restart) — practice-only. Same interaction, but skip saveProgress
     // so FSRS scheduling/undo aren't touched by a non-genuine second rating.
-    if (deckMode === 'due' && ratedThisVisit.has(key)) {
+    if (effectiveDeckMode === 'due' && ratedThisVisit.has(key)) {
       if (rating === 'again') requeueCard(current);
       next();
       return;
@@ -672,7 +705,7 @@
     startUndoTimer({ entry, previousProgress, previousMap, previousIndex });
 
     // 2-B: requeue "again" cards in due mode (before await so deck updates immediately)
-    if (rating === 'again' && deckMode === 'due') {
+    if (rating === 'again' && effectiveDeckMode === 'due') {
       requeueCard(current);
     }
 
@@ -680,7 +713,7 @@
 
     progressMap = await saveProgress(entry, rating, progressMap, userId, fsrsRetention);
     dueCount = countDueForPlan(progressMap, isPlus);
-    if (deckMode === 'due') {
+    if (effectiveDeckMode === 'due') {
       ratedThisVisit.add(key);
     }
   }
@@ -910,7 +943,29 @@
       !completed &&
       deck.length > 0}
   >
-    {#if deck.length === 0 && mode !== 'defnor'}
+    {#if !progressLoaded && entries.length > 0}
+      <!-- Waiting for the saved progress, so the deck is built from it (see progressLoaded). -->
+      <div
+        class="min-h-96 animate-pulse rounded-xl bg-gray-100 dark:bg-gray-800"
+        aria-busy="true"
+      ></div>
+    {:else if nothingDue && deck.length === 0}
+      <!-- Plus, due mode, nothing due: say so and offer an unseen-first practice deck. -->
+      <div
+        class="flex min-h-96 flex-col items-center justify-center gap-4 rounded-xl bg-gray-100 px-4 text-center dark:bg-gray-800"
+      >
+        <p class="text-lg font-medium text-gray-700 dark:text-gray-300">
+          {m.flashcard_nothing_due()}
+        </p>
+        <button
+          type="button"
+          onclick={() => (practiceEntries = entries)}
+          class="rounded-lg bg-blue-600 px-6 py-3 text-lg font-medium text-white hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 focus:outline-none"
+        >
+          {m.flashcard_practise_anyway()}
+        </button>
+      </div>
+    {:else if deck.length === 0 && mode !== 'defnor'}
       <div
         class="flex min-h-96 flex-col items-center justify-center gap-4 rounded-xl bg-gray-100 dark:bg-gray-800"
       >
@@ -939,11 +994,11 @@
              has been dealt — so "more due" reflects unseen-this-visit cards,
              not the app-wide due count, and the message flips to a practice
              prompt once the whole pool has been seen at least once. -->
-        {#if deckMode === 'due' && sessionUnseenRemaining > 0}
+        {#if effectiveDeckMode === 'due' && sessionUnseenRemaining > 0}
           <p class="-mt-2 text-sm text-white/80">
             {sessionUnseenRemaining} more due — tap restart to keep going.
           </p>
-        {:else if deckMode === 'due' && dueSessionPool.length > 0}
+        {:else if effectiveDeckMode === 'due' && dueSessionPool.length > 0}
           <p class="-mt-2 text-sm text-white/80">
             All caught up — Shuffle &amp; Restart to keep practicing.
           </p>
@@ -1060,7 +1115,7 @@
   </div>
 
   <!-- 2-B: new-card cap notice (the cap is the Cards per session setting; none for All cards) -->
-  {#if deckMode === 'due' && sessionLimit !== null && sessionNewCardCount >= sessionLimit}
+  {#if effectiveDeckMode === 'due' && sessionLimit !== null && sessionNewCardCount >= sessionLimit}
     <p class="mt-2 text-xs text-gray-700 dark:text-gray-300">
       {m.flashcard_new_limit()}
     </p>

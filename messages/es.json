@@ -134,6 +134,8 @@
   "flashcard_new_limit": "Límite de tarjetas nuevas alcanzado para esta sesión",
   "flashcard_undo_countdown": "Deshacer ({seconds}s)",
   "flashcard_no_items": "No se encontraron elementos de vocabulario para esta selección.",
+  "flashcard_nothing_due": "No hay nada pendiente en esta categoría por ahora.",
+  "flashcard_practise_anyway": "Practicar esta categoría de todos modos",
   "flashcard_no_definitions_available": "No hay definiciones disponibles para esta selección. Prueba con otra categoría.",
   "flashcard_all_done": "🎉 ¡{count} tarjetas completadas!",
   "flashcard_shuffle_restart": "Mezclar y reiniciar",
