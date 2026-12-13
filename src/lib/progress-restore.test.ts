@@ -37,12 +37,15 @@ describe('restoreProgressToSupabase', () => {
   });
 
   it('upserts the previous state unchanged (no new review, seenCount not incremented)', async () => {
-    const upsert = vi.fn().mockResolvedValue({ error: null });
+    const abortSignal = vi.fn().mockResolvedValue({ error: null });
+    const upsert = vi.fn().mockReturnValue({ abortSignal });
     vi.mocked(supabase.from).mockReturnValue({ upsert } as never);
 
     const ok = await restoreProgressToSupabase('user-1', entry, previous);
 
     expect(ok).toBe(true);
+    // The write has a deadline: an aborted request cannot land later over a newer state.
+    expect(abortSignal).toHaveBeenCalledWith(expect.any(AbortSignal));
     expect(supabase.from).toHaveBeenCalledWith('card_progress');
     expect(upsert).toHaveBeenCalledTimes(1);
     const [row, options] = upsert.mock.calls[0];
@@ -64,7 +67,18 @@ describe('restoreProgressToSupabase', () => {
 
   it('logs a failed upsert and returns false without throwing', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    const upsert = vi.fn().mockResolvedValue({ error: { message: 'boom' } });
+    const abortSignal = vi.fn().mockResolvedValue({ error: { message: 'boom' } });
+    const upsert = vi.fn().mockReturnValue({ abortSignal });
+    vi.mocked(supabase.from).mockReturnValue({ upsert } as never);
+
+    await expect(restoreProgressToSupabase('user-1', entry, previous)).resolves.toBe(false);
+    expect(spy).toHaveBeenCalled();
+  });
+
+  it('returns false when the request throws (for example an abort after the deadline)', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const abortSignal = vi.fn().mockRejectedValue(new DOMException('timed out', 'TimeoutError'));
+    const upsert = vi.fn().mockReturnValue({ abortSignal });
     vi.mocked(supabase.from).mockReturnValue({ upsert } as never);
 
     await expect(restoreProgressToSupabase('user-1', entry, previous)).resolves.toBe(false);
