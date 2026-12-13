@@ -1,5 +1,19 @@
 # norske-flashcard
 
+## 2.127.0
+
+### Minor Changes
+
+- - **New Features**
+    - Larger vocabulary categories are organized into practice sets, with options to view all entries, choose a set, and continue to the next set.
+    - Vocabulary statistics now show progress by practice set.
+    - Flashcards prioritize unseen entries. When no cards are due—or a set has unrated cards—you can choose to practise anyway.
+    - Plus offers can be dismissed and stay hidden for a limited time.
+
+  - **Bug Fixes**
+    - Flashcard decks wait for saved progress to load, with a timeout to keep practice moving.
+    - Flashcard ratings and undo actions preserve progress on other cards.
+
 ## 2.126.0
 
 ### Minor Changes
