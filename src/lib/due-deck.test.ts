@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { computeDuePool, dealChunk, shuffle, NEW_CARD_SESSION_LIMIT } from './due-deck';
+import {
+  computeDuePool,
+  dealChunk,
+  pickUnseenFirst,
+  shuffle,
+  NEW_CARD_SESSION_LIMIT
+} from './due-deck';
 import type { CardProgress, VocabEntry } from './types';
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────
@@ -203,5 +209,70 @@ describe('dealChunk', () => {
       pool = result.pool;
       dealIndex = result.dealIndex;
     }
+  });
+});
+
+// ── pickUnseenFirst ───────────────────────────────────────────────────────────
+
+describe('pickUnseenFirst', () => {
+  const entries = Array.from({ length: 30 }, (_, i) => makeEntry({ id: `v-${i}` }));
+  // The first 20 are already seen (due in the future or overdue makes no difference here).
+  const progressMap: Record<string, CardProgress> = {};
+  for (const e of entries.slice(0, 20)) progressMap[e.id] = progressDue(3);
+  const unseenIds = new Set(entries.slice(20).map((e) => e.id));
+
+  it('takes only unseen cards when there are at least `limit` of them', () => {
+    const picked = pickUnseenFirst(entries, progressMap, 5);
+    expect(picked).toHaveLength(5);
+    expect(picked.every((e) => unseenIds.has(e.id))).toBe(true);
+  });
+
+  it('fills the rest with seen cards when fewer than `limit` are unseen', () => {
+    const picked = pickUnseenFirst(entries, progressMap, 15);
+    expect(picked).toHaveLength(15);
+    // All 10 unseen cards are in, plus 5 seen ones.
+    expect(picked.filter((e) => unseenIds.has(e.id))).toHaveLength(10);
+  });
+
+  it('returns every card when the limit is null (All cards)', () => {
+    const picked = pickUnseenFirst(entries, progressMap, null);
+    expect(picked.map((e) => e.id).sort()).toEqual(entries.map((e) => e.id).sort());
+  });
+
+  it('returns a plain random sample once every card has been seen', () => {
+    const allSeen: Record<string, CardProgress> = {};
+    for (const e of entries) allSeen[e.id] = progressDue(1);
+    const picked = pickUnseenFirst(entries, allSeen, 12);
+    expect(picked).toHaveLength(12);
+    expect(new Set(picked.map((e) => e.id)).size).toBe(12);
+  });
+
+  it('treats every card as unseen when the progress map is empty', () => {
+    expect(pickUnseenFirst(entries, {}, 7)).toHaveLength(7);
+  });
+
+  it('returns fewer cards than the limit when the category is smaller', () => {
+    expect(pickUnseenFirst(entries.slice(0, 4), {}, 20)).toHaveLength(4);
+  });
+
+  it('does not mutate its inputs', () => {
+    const copy = [...entries];
+    pickUnseenFirst(entries, progressMap, 10);
+    expect(entries).toEqual(copy);
+  });
+
+  it('working through a category in sessions sees every card once before any repeat', () => {
+    // Simulates a free user: each session picks 8, then those cards become "seen".
+    const map: Record<string, CardProgress> = {};
+    const seenOrder: string[] = [];
+    for (let session = 0; session < 4; session++) {
+      const picked = pickUnseenFirst(entries.slice(0, 24), map, 8);
+      for (const e of picked) {
+        seenOrder.push(e.id);
+        map[e.id] = progressDue(1);
+      }
+    }
+    // 3 sessions of 8 cover all 24 cards exactly once; the 4th starts repeating.
+    expect(new Set(seenOrder.slice(0, 24)).size).toBe(24);
   });
 });

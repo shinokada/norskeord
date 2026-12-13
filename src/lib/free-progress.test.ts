@@ -99,4 +99,19 @@ describe('freeStatRows', () => {
     const rows = [row('academic'), row('philosophy'), row(UTTRYKK_OTHERS_THEME)];
     expect(keysOf(freeStatRows(rows, 'C', 'uttrykk', false))).toEqual(['academic']);
   });
+
+  it('keeps practice-set children on the vocabulary rows it shows, and drops them with a locked row', () => {
+    const withSets = (key: string): StatRow => ({
+      ...row(key),
+      children: [row(`${key}:del-1`), row(`${key}:del-2`)]
+    });
+    const a1 = freeStatRows([withSets('household-items')], 'A1', 'vocab', false);
+    expect(a1[0].children?.map((c) => c.key)).toEqual([
+      'household-items:del-1',
+      'household-items:del-2'
+    ]);
+    const b1 = freeStatRows([withSets('travel'), withSets('media')], 'B1', 'vocab', false);
+    expect(keysOf(b1)).toEqual(['travel']);
+    expect(b1[0].children).toHaveLength(2);
+  });
 });

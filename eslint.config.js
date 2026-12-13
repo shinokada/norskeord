@@ -79,7 +79,14 @@ export default ts.config(
         {
           patterns: [
             {
-              group: ['**/data/vocab-*', '**/data/uttrykk-*', '**/data/norskproven-*'],
+              // vocab-set-index.json is ids only (no entry text), like content-index.json,
+              // so it is safe in the client bundle and exempt from the vocab-* ban.
+              group: [
+                '**/data/vocab-*',
+                '**/data/uttrykk-*',
+                '**/data/norskproven-*',
+                '!**/data/vocab-set-index.json'
+              ],
               message:
                 'Do not import vocab/uttrykk/norskproven content in client-reachable code (it ships to every visitor). Use $lib/content-index, or fetch entries from the gated server API.'
             }

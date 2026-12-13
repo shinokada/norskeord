@@ -1,6 +1,6 @@
-// src/lib/stores/grammar-sets-open.svelte.ts
-// Which grammar topic rows on /my-progress have their practice sets open
-// (ai-docs/implementation/grammar-practice-sets.md, Phase 3).
+// src/lib/stores/sets-open.svelte.ts
+// Which rows on /my-progress (grammar topics, vocabulary categories) have their practice sets
+// open (ai-docs/implementation/grammar-practice-sets.md and vocabulary-practice-sets.md, Phase 3).
 //
 // Rows start collapsed on a fresh visit, even when the user has progress in them. A row the
 // user opens stays open for the browser session: it survives going to another page and
@@ -15,11 +15,13 @@
 // between requests on the server. The component creates one instance and calls `load()` from
 // an $effect, which only runs in the browser, so the server always renders everything collapsed.
 
-const PREFIX = 'grammar-sets-open:';
-
-/** sessionStorage key for one (topic, level) row, e.g. `grammar-sets-open:uttrykk:C`. */
-export function openKeyFor(topic: string, level: string): string {
-  return `${PREFIX}${topic}:${level}`;
+/**
+ * sessionStorage key for one row, e.g. `grammar-sets-open:uttrykk:C` or
+ * `vocab-sets-open:household-items:A1`. The content type keeps a grammar topic and a vocabulary
+ * category with the same slug apart.
+ */
+export function openKeyFor(contentType: string, rowKey: string, level: string): string {
+  return `${contentType}-sets-open:${rowKey}:${level}`;
 }
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -55,7 +57,7 @@ export function writeOpenFlag(key: string, open: boolean, storage?: StorageLike 
   }
 }
 
-export class GrammarSetsOpen {
+export class SetsOpen {
   /** Open rows by storage key. Reactive; empty until `load()` or `toggle()`. */
   open = $state<Record<string, boolean>>({});
 

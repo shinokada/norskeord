@@ -11,6 +11,7 @@ import type { MetaProps } from 'runes-meta-tags';
 import { removeHyphensAndCapitalize } from '$lib/utils';
 import { partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
 import { buildTeaser } from '$lib/teaser';
+import { findVocabSet, vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
 
 // ---------------------------------------------------------------------------
 // Vocab loaders — imported server-side so the JSON is never bundled into the
@@ -500,8 +501,22 @@ export const load: PageServerLoad = async ({ params, locals, url, setHeaders }) 
     };
   }
 
+  // Practice sets (ai-docs/implementation/vocabulary-practice-sets.md, Phase 4). `?set=` narrows
+  // the deck to one set; an unknown value is ignored. Uttrykk entries on C pages are in no set, so
+  // they show only under "All".
+  const sets = vocabSetsFor(levelUpper, category).map(({ id, label }) => ({ id, label }));
+  const selectedSet = findVocabSet(levelUpper, category, url.searchParams.get('set'))?.id ?? null;
+  if (selectedSet) {
+    const ids = new Set<string | undefined>(vocabSetIds(levelUpper, category, selectedSet));
+    entries = entries.filter((e) => ids.has(e.id));
+    // The "Includes N fixed expressions" note would be wrong for a set.
+    uttrykkContext = null;
+  }
+
   return {
     entries,
+    sets,
+    selectedSet,
     level: levelUpper,
     category,
     section: (fromUttrykk ? 'uttrykk' : 'vocab') as 'uttrykk' | 'vocab',

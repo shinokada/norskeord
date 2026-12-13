@@ -8,9 +8,10 @@
   // given, for whichever single level the caller is currently showing.
   // Level selection lives in the level-tabs UI (Phase 3), not here.
   //
-  // Grammar rows can carry `children` (practice sets, grammar-practice-sets.md Phase 3): a
-  // toggle button opens them as child rows under the topic. They start collapsed; what the
-  // user opened is remembered for the browser session (grammar-sets-open.svelte.ts).
+  // Grammar and vocabulary rows can carry `children` (practice sets, grammar-practice-sets.md and
+  // vocabulary-practice-sets.md, Phase 3): a toggle button opens them as child rows under the
+  // parent. They start collapsed; what the user opened is remembered for the browser session
+  // (sets-open.svelte.ts).
   import {
     type StatRow,
     buildReviewHref,
@@ -18,7 +19,7 @@
     LEARNING_REPS_THRESHOLD
   } from '$lib/stats';
   import type { CEFRLevel } from '$lib/types';
-  import { GrammarSetsOpen, openKeyFor } from '$lib/stores/grammar-sets-open.svelte';
+  import { SetsOpen, openKeyFor } from '$lib/stores/sets-open.svelte';
   import * as m from '$lib/paraglide/messages.js';
 
   interface Props {
@@ -52,18 +53,22 @@
 
   // Open state of the set rows. Render collapsed on the server; read sessionStorage after
   // mount (an $effect never runs on the server). Re-runs when the level tab changes.
-  const sets = new GrammarSetsOpen();
-  const keyOf = (row: StatRow) => openKeyFor(row.key, level ?? '');
-  const panelIdOf = (row: StatRow) => `grammar-sets-${row.key}-${(level ?? '').toLowerCase()}`;
+  const sets = new SetsOpen();
+  // Only grammar and vocab rows have sets, and /my-progress passes reviewType for both.
+  const contentType = $derived(reviewType ?? 'grammar');
+  const keyOf = (row: StatRow) => openKeyFor(contentType, row.key, level ?? '');
+  const panelIdOf = (row: StatRow) =>
+    `${contentType}-sets-${row.key}-${(level ?? '').toLowerCase()}`;
 
   $effect(() => {
     sets.load(rows.filter((r) => r.children && r.children.length > 0).map(keyOf));
   });
 </script>
 
-<!-- One progress row. `child` rows are practice sets under a topic: indented, no section number,
+<!-- One progress row. `parentLabel` is set for practice-set rows: indented, no section number,
      no toggle and no due badge (a spacer keeps the bar and counts aligned with the parent). -->
-{#snippet statRow(row: StatRow, child: boolean)}
+{#snippet statRow(row: StatRow, parentLabel?: string)}
+  {@const child = parentLabel !== undefined}
   {@const seenPct = row.total > 0 ? (row.seen / row.total) * 100 : 0}
   {@const reviewW = row.seen > 0 ? (row.review / row.seen) * seenPct : 0}
   {@const learningW = row.seen > 0 ? (row.learning / row.seen) * seenPct : 0}
@@ -75,7 +80,12 @@
     class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50"
     data-testid={child ? 'stat-row-child' : undefined}
   >
-    <a href={row.href} class="absolute inset-0 z-0" aria-label={row.label}></a>
+    <!-- "Del 1" repeats under every parent, so a set link also names its parent. -->
+    <a
+      href={row.href}
+      class="absolute inset-0 z-0"
+      aria-label={child ? `${parentLabel}, ${row.label}` : row.label}
+    ></a>
     <!-- Section number: its own link to the chapter page, above the row link.
        Fixed width keeps the names aligned; rows without one keep the gap. -->
     {#if hasSectionCol}
@@ -131,7 +141,9 @@
         {/if}
       {/if}
       <span
-        class="min-w-0 flex-1 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400"
+        class="min-w-0 flex-1 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400 {child
+          ? 'pl-4'
+          : ''}"
         title={row.label}
       >
         {row.label}
@@ -253,7 +265,7 @@
                panel is always in the DOM and hidden with the `hidden` attribute, so aria-controls
                always points at an element. -->
           <div data-testid="stat-row-group">
-            {@render statRow(row, false)}
+            {@render statRow(row)}
             <div
               id={panelIdOf(row)}
               hidden={!sets.isOpen(keyOf(row))}
@@ -261,12 +273,12 @@
               data-testid="stat-row-children"
             >
               {#each row.children as child (child.key)}
-                {@render statRow(child, true)}
+                {@render statRow(child, row.label)}
               {/each}
             </div>
           </div>
         {:else}
-          {@render statRow(row, false)}
+          {@render statRow(row)}
         {/if}
       {/each}
     </div>

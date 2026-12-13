@@ -23,7 +23,7 @@
 //   by apply-reverse-moves.mjs). Each: { "id", "kind": "idiom|ordtak|formula", "definition", "reason",
 //   optional "category", "norsk", "lemma" }. The decision's `uttrykk` object is the full entry built
 //   from the live vocab entry (same id, so progress keeps resolving) with part "phrase", `kind` set,
-//   `definition` replaced (format "Brukes ..."), a bare `lemma`, and `verb_type`/`sense` removed.
+//   `definition` replaced (format "Brukes ..."), a bare `lemma`, and `verb_type`/`sense`/`set` removed.
 //   `category` defaults to the vocab entry's category; for A1-B2 give one already used in uttrykk-<level>.
 // stays: reviewed, no change (type no_action), kept as audit trail so the entry is not re-reviewed.
 //   `from` is "uttrykk" or "vocab" (which file the entry lives in).
@@ -371,7 +371,14 @@ for (const m of spec.reverse_moves ?? []) {
   // Build the uttrykk entry: same fields and order, definition just before level, kind after part.
   const uttrykk = {};
   for (const [k, v] of Object.entries(src)) {
-    if (k === 'verb_type' || k === 'sense' || k === 'kind' || k === 'theme' || k === 'definition')
+    if (
+      k === 'verb_type' ||
+      k === 'sense' ||
+      k === 'set' ||
+      k === 'kind' ||
+      k === 'theme' ||
+      k === 'definition'
+    )
       continue;
     if (k === 'level') uttrykk.definition = m.definition;
     uttrykk[k] =

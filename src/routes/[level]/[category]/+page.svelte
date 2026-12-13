@@ -1,5 +1,6 @@
 <script lang="ts">
   import { VocabFlashcardPage } from '$lib';
+  import { page } from '$app/state';
   import { languageStore } from '$lib/stores/language.svelte';
   import { categoryLabel, partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
   import * as m from '$lib/paraglide/messages.js';
@@ -27,6 +28,25 @@
   }
 
   const levelLower = $derived(data.level.toLowerCase());
+
+  // Practice sets: chips "All" and "Del N" (vocabulary-practice-sets.md, Phase 4).
+  const sets = $derived(data.sets ?? []);
+  const selectedSet = $derived(data.selectedSet ?? null);
+
+  /** Link to one set (null = the whole category), keeping the C page's `?from=uttrykk`. */
+  function setHref(id: string | null): string {
+    const query = [data.section === 'uttrykk' && 'from=uttrykk', id && `set=${id}`]
+      .filter(Boolean)
+      .join('&');
+    return `/${levelLower}/${data.category}${query ? `?${query}` : ''}`;
+  }
+
+  // A search result (?word= / ?id=) opens the whole category, so no set is marked as next.
+  const nextSet = $derived.by(() => {
+    const i = sets.findIndex((s) => s.id === page.url.searchParams.get('set'));
+    const next = i === -1 ? undefined : sets[i + 1];
+    return next ? { label: next.label, href: setHref(next.id) } : null;
+  });
 
   // Phase 3: unconditional "Studying: X" label — falls back to the plain
   // category slug when no ?theme= filter is active, instead of only ever
@@ -129,10 +149,41 @@
       </div>
     {/if}
   </div>
+  {#if sets.length > 0}
+    {#snippet setChip(label: string, id: string | null)}
+      {#if id === selectedSet}
+        <span
+          aria-current="page"
+          class="rounded-full bg-indigo-600 px-3 py-1 text-sm text-white dark:bg-indigo-500"
+        >
+          {label}
+        </span>
+      {:else}
+        <a
+          href={setHref(id)}
+          data-sveltekit-noscroll
+          class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60"
+        >
+          {label}
+        </a>
+      {/if}
+    {/snippet}
+    <nav
+      aria-label={m.grammar_sets_label()}
+      class="mx-auto mt-3 flex w-full max-w-lg flex-wrap justify-center gap-2 px-2"
+      data-testid="vocab-set-chips"
+    >
+      {@render setChip(m.grammar_sets_all(), null)}
+      {#each sets as s (s.id)}
+        {@render setChip(s.label, s.id)}
+      {/each}
+    </nav>
+  {/if}
   <VocabFlashcardPage
     entries={data.entries}
     level={data.level}
     {sectionLabel}
+    {nextSet}
     language={languageStore.current}
     prevCategory={data.prevCategory}
     nextCategory={data.nextCategory}

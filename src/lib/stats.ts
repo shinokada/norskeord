@@ -25,6 +25,7 @@ import { orderedTopics, placementOf } from '$lib/grammar/taxonomy';
 import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
 import grammarSetIndex from '$lib/data/grammar-set-index.json';
 import { setsFor } from '$lib/grammar/sets';
+import { vocabSetsFor, vocabSetOf } from '$lib/vocab-sets';
 import { categoryCount, categoryCountsFor } from '$lib/content-index';
 
 /**
@@ -61,12 +62,18 @@ export interface StatRow {
    */
   locked?: boolean;
   /**
-   * Grammar rows only: practice sets of this (topic, level), one child row per set in
+   * Practice sets. Grammar rows: the sets of this (topic, level), one child row per set in
    * the order of grammar/sets.ts (ai-docs/implementation/grammar-practice-sets.md, Phase 2).
    * The parent's own counts are unchanged and still cover the whole topic at this level.
    * A child's `key` is `{topic}:{setId}`, its `total` is the set's full size and its
    * counts are scoped to the set's cards. Absent for every row without sets, and always
    * absent for free users (see freeGrammarRows).
+   *
+   * Vocabulary rows get children the same way (ai-docs/implementation/vocabulary-practice-sets.md,
+   * Phase 2): a category over 40 cards has one child per set from vocab-sets.ts, key
+   * `{category}:{setId}` (`del-N`), label "Del N", href `{category}?set=del-N`. Unlike grammar they
+   * stay for free users: A1 and some free categories are over 40 cards (freeStatRows keeps rows
+   * as they are).
    */
   children?: StatRow[];
 }
@@ -259,10 +266,21 @@ export function vocabCategoryStatsForLevel(
   const lvl = level.toLowerCase();
 
   const levelCards: { c: CardProgress; category: string }[] = [];
+  // Cards per practice set, keyed `{category}:{setId}` (vocabulary-practice-sets.md, Phase 2).
+  const cardsBySet = new Map<string, CardProgress[]>();
   for (const [id, c] of Object.entries(progressMap)) {
     const resolved = resolveEntry(id);
     if (resolved && resolved.level === level && resolved.type === 'vocab') {
       levelCards.push({ c, category: resolved.category });
+      // The set index is built from the same files, so its category normally equals the live one;
+      // a stale index (entry moved since the last build) must not count a card in the wrong set.
+      const inSet = vocabSetOf(id);
+      if (inSet && inSet.level === level && inSet.category === resolved.category) {
+        const setKey = `${resolved.category}:${inSet.setId}`;
+        const setList = cardsBySet.get(setKey) ?? [];
+        setList.push(c);
+        cardsBySet.set(setKey, setList);
+      }
     }
   }
 
@@ -271,7 +289,7 @@ export function vocabCategoryStatsForLevel(
     .map((category) => {
       const catCards = levelCards.filter((lc) => lc.category === category).map((lc) => lc.c);
       const total = categoryCount(level, 'vocab', category);
-      return buildStatRow(
+      const row = buildStatRow(
         category,
         categoryLabel(level, category),
         `/${lvl}/${category}`,
@@ -279,6 +297,22 @@ export function vocabCategoryStatsForLevel(
         catCards,
         now
       );
+      // Practice sets: one child per set, the set's full size as its denominator (so the children
+      // add up to the parent's total) and the same counts as any row, scoped to the set's cards.
+      const sets = vocabSetsFor(level, category);
+      if (sets.length > 0) {
+        row.children = sets.map((def) =>
+          buildStatRow(
+            `${category}:${def.id}`,
+            def.label,
+            `/${lvl}/${category}?set=${def.id}`,
+            def.size,
+            cardsBySet.get(`${category}:${def.id}`) ?? [],
+            now
+          )
+        );
+      }
+      return row;
     });
 }
 

@@ -354,6 +354,13 @@ const PROGRESS_MAX_PAGES = 100;
  * null and the page shows a retry banner.
  */
 export const PROGRESS_REQUEST_TIMEOUT_MS = 30_000;
+/**
+ * Upper bound for one progress write (a rating's upsert and the undo restore). Shorter than the
+ * read limit: a write that stalls keeps the card's undo waiting. The request is aborted, not just
+ * left unawaited, so it cannot land later and overwrite a restore. A write that timed out counts
+ * as failed: saveProgressToSupabase logs it, restoreProgressToSupabase returns false.
+ */
+export const PROGRESS_WRITE_TIMEOUT_MS = 10_000;
 
 /**
  * Every row of one of a user's progress tables, or `null` when any page failed: never a
@@ -438,13 +445,41 @@ async function saveProgressToSupabase(
   // silently swallowed. Check `error` explicitly and log it.
   const { error } = await supabase
     .from('card_progress')
-    .upsert({ user_id: userId, ...toRow(entry, progress) }, { onConflict: 'user_id,vocab_id' });
+    .upsert({ user_id: userId, ...toRow(entry, progress) }, { onConflict: 'user_id,vocab_id' })
+    .abortSignal(AbortSignal.timeout(PROGRESS_WRITE_TIMEOUT_MS));
 
   if (error) {
     console.error('saveProgressToSupabase: upsert failed', error);
   }
 
   return updated;
+}
+
+/**
+ * Writes `progress` back exactly as it was: the undo of a rating for a Plus user. It does not run
+ * FSRS and does not touch `seenCount` (saveProgress would schedule the card again and count a
+ * second review). Returns false when the write failed (it is logged), so undo() can keep the card
+ * as it is on screen and offer a retry.
+ */
+export async function restoreProgressToSupabase(
+  userId: string,
+  entry: VocabEntry,
+  progress: CardProgress
+): Promise<boolean> {
+  try {
+    const { error } = await supabase
+      .from('card_progress')
+      .upsert({ user_id: userId, ...toRow(entry, progress) }, { onConflict: 'user_id,vocab_id' })
+      .abortSignal(AbortSignal.timeout(PROGRESS_WRITE_TIMEOUT_MS));
+    if (error) {
+      console.error('restoreProgressToSupabase: upsert failed', error);
+      return false;
+    }
+    return true;
+  } catch (error) {
+    console.error('restoreProgressToSupabase: upsert threw', error);
+    return false;
+  }
 }
 
 /**

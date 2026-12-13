@@ -12,11 +12,19 @@ import { CATEGORIES_BY_LEVEL } from '$lib/config';
 import { UTTRYKK_C_KEYS } from '$lib/uttrykk-c-stats';
 import { GRAMMAR_RULES } from '$lib/grammar/rules';
 import { GRAMMAR_SETS, setsFor } from '$lib/grammar/sets';
-import type { CardProgress, GrammarQuestion, GrammarTopic, VocabEntry } from '$lib/types';
+import type {
+  CardProgress,
+  CEFRLevel,
+  GrammarQuestion,
+  GrammarTopic,
+  VocabEntry
+} from '$lib/types';
 import grammarData from '$lib/data/grammar.json';
 import vocabA1 from '$lib/data/vocab-a1.json';
 import vocabB1 from '$lib/data/vocab-b1.json';
 import uttrykkA1 from '$lib/data/uttrykk-a1.json';
+import { categoryCount } from '$lib/content-index';
+import { vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
 
 // Phase 2 (permanent-structural-fix.md) made every stats.ts function resolve
 // a progress key's level/category/theme *live* via content-lookup.ts's
@@ -135,6 +143,65 @@ describe('progressBucket via vocabCategoryStatsForLevel (learning/review/relearn
     expect(greetings.review).toBe(1);
     expect(greetings.learning).toBe(0);
     expect(greetings.relearning).toBe(0);
+  });
+});
+
+describe('vocabCategoryStatsForLevel: practice sets', () => {
+  const LEVELS: CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C'];
+  const CATEGORY = 'household-items'; // A1, over 40 cards, free for everyone
+
+  it('gives a category with sets one child per set, adding up to the parent', () => {
+    const row = vocabCategoryStatsForLevel('A1', {}).find((r) => r.key === CATEGORY)!;
+    const defs = vocabSetsFor('A1', CATEGORY);
+    expect(row.children?.map((c) => c.key)).toEqual(defs.map((d) => `${CATEGORY}:${d.id}`));
+    expect(row.children?.map((c) => c.label)).toEqual(defs.map((d) => d.label));
+    expect(row.total).toBe(categoryCount('A1', 'vocab', CATEGORY));
+    expect(row.children!.reduce((sum, c) => sum + c.total, 0)).toBe(row.total);
+    for (const [i, child] of row.children!.entries()) {
+      expect(child.href).toBe(`/a1/${CATEGORY}?set=${defs[i].id}`);
+      expect(child.total).toBe(defs[i].size);
+      expect(child.seen).toBe(0);
+      expect(child.due).toBe(0);
+      expect(child.children).toBeUndefined();
+    }
+  });
+
+  it('gives children to every category over 40 cards and to none other, at every level', () => {
+    for (const level of LEVELS) {
+      for (const row of vocabCategoryStatsForLevel(level, {})) {
+        if (row.total > 40) {
+          expect(row.children, `${level} ${row.key}`).toBeDefined();
+          expect(
+            row.children!.reduce((sum, c) => sum + c.total, 0),
+            `${level} ${row.key}`
+          ).toBe(row.total);
+        } else {
+          expect(row.children, `${level} ${row.key}`).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('counts a seen card in the parent and in its own set only', () => {
+    const defs = vocabSetsFor('A1', CATEGORY);
+    const id = vocabSetIds('A1', CATEGORY, defs[1].id)![0];
+    const rows = vocabCategoryStatsForLevel('A1', { [id]: fakeCard({ category: CATEGORY }) });
+    const row = rows.find((r) => r.key === CATEGORY)!;
+    expect(row.seen).toBe(1);
+    expect(row.due).toBe(1);
+    const own = row.children!.find((c) => c.key === `${CATEGORY}:${defs[1].id}`)!;
+    expect(own.seen).toBe(1);
+    expect(own.review).toBe(1);
+    expect(own.due).toBe(1);
+    expect(row.children!.reduce((sum, c) => sum + c.seen, 0)).toBe(1);
+  });
+
+  it('leaves the parent counts as they were without sets', () => {
+    const greeting = fakeCard({ category: 'greetings' });
+    const rows = vocabCategoryStatsForLevel('A1', { [A1_GREETINGS_ENTRY.id]: greeting });
+    const row = rows.find((r) => r.key === 'greetings')!;
+    expect(row.seen).toBe(1);
+    expect(row.children).toBeUndefined();
   });
 });
 

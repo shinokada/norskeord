@@ -50,8 +50,8 @@ const addedText = new Map(); // normalised text of entries accepted in this run 
 
 // Fields log-v2-moves.mjs rewrites when it builds the uttrykk entry (norsk is checked separately)...
 const REWRITTEN = new Set(['id', 'norsk', 'lemma', 'part', 'kind', 'category', 'definition']);
-// ...and fields it removes on purpose.
-const DROPPED = new Set(['verb_type', 'sense', 'kind', 'theme']);
+// ...and fields it removes on purpose (`set` belongs to the vocab category it was assigned in).
+const DROPPED = new Set(['verb_type', 'sense', 'set', 'kind', 'theme']);
 
 for (const d of decisions) {
   const id = d.source?.id;
@@ -225,5 +225,5 @@ if (lost.length || uFinal.length + vocabVerify.length !== expectedTotal) {
   process.exit(1);
 }
 console.log(
-  `Silent-loss check OK: every id is in exactly one file, vocab + uttrykk total as expected (${expectedTotal}). Next: pnpm content:index, status.mjs, pnpm check:data.`
+  `Silent-loss check OK: every id is in exactly one file, vocab + uttrykk total as expected (${expectedTotal}). Next: pnpm content:index, status.mjs, pnpm check:data. The vocab categories lost entries: if one fell to 40 or fewer, or a set shrank, run node scripts/assign-vocab-sets.mjs --apply (it removes stray sets; check-vocab.ts reports them).`
 );
