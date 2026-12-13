@@ -19,6 +19,7 @@
     loadProgressMapFromSupabase,
     previewIntervals,
     restoreProgressToLocalStorage,
+    restoreProgressToSupabase,
     vocabKey,
     getFsrs
   } from '$lib/progress';
@@ -73,7 +74,6 @@
   interface UndoSnapshot {
     entry: VocabEntry;
     previousProgress: CardProgress | null; // null = card had never been rated
-    previousMap: Record<string, CardProgress>;
     previousIndex: number;
     timer: ReturnType<typeof setInterval>;
     countdown: number;
@@ -554,8 +554,10 @@
 
   async function undo() {
     if (!undoSnapshot) return;
-    const { entry, previousProgress, previousMap, previousIndex } = undoSnapshot;
+    const { entry, previousProgress, previousIndex } = undoSnapshot;
     clearUndo();
+    // The rating is undone, so a new rating of this card in this visit must be saved again.
+    ratedThisVisit.delete(vocabKey(entry));
 
     if (isPlus && page.data.user?.id) {
       // Plus: restore via Supabase
@@ -571,25 +573,16 @@
           console.error('undo: delete failed', error);
         }
       } else {
-        // Re-upsert with the previous state. The returned map is built from the snapshot taken when
-        // the card was rated and can lack a result still being saved then, so it is not used:
-        // only this card is restored below.
-        await saveProgress(
-          entry,
-          previousProgress.lastRating ?? 'good',
-          previousMap,
-          userId,
-          fsrsRetention
-        );
+        // Write the previous state back as it was. Not saveProgress: that would run FSRS again and
+        // count another review, so a reload would show an advanced card.
+        await restoreProgressToSupabase(userId, entry, previousProgress);
       }
     } else {
       // Guest / free: restore via localStorage
       restoreProgressToLocalStorage(entry, previousProgress);
     }
 
-    // Restore only this card. previousMap is a snapshot from when the card was rated and can lack a
-    // result that was still being saved at that moment, so putting the whole snapshot back could
-    // lose it.
+    // Restore only this card, so ratings of other cards (possibly still being saved) stay.
     const restoredMap = { ...progressMap };
     if (previousProgress === null) delete restoredMap[vocabKey(entry)];
     else restoredMap[vocabKey(entry)] = previousProgress;
@@ -721,7 +714,6 @@
     }
 
     const previousProgress = progressMap[key] ?? null;
-    const previousMap = { ...progressMap };
     const previousIndex = currentIndex;
 
     // Track new cards for 2-B session cap
@@ -732,7 +724,7 @@
     const userId = isPlus ? (page.data.user?.id ?? null) : null;
 
     // Arm undo before the await so the snapshot is taken at the right moment
-    startUndoTimer({ entry, previousProgress, previousMap, previousIndex });
+    startUndoTimer({ entry, previousProgress, previousIndex });
 
     // 2-B: requeue "again" cards in due mode (before await so deck updates immediately)
     if (rating === 'again' && effectiveDeckMode === 'due') {
