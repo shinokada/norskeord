@@ -165,6 +165,9 @@
   // Counts deck builds. An undo that finishes after Restart must not apply its old position to the
   // new deck or arm a snapshot for it.
   let deckGeneration = 0;
+  // Counts armed undo snapshots, i.e. ratings that took over the undo control. A failed restore
+  // re-arms its own snapshot only if no newer rating did, so it cannot wipe that rating's undo.
+  let undoEpoch = 0;
 
   // localStorage fallback — read synchronously at init (browser only), kept reactive for storage events
   let localSessionLimit = $state<number | null>(browser ? getSessionLimit(localStorage) : 20);
@@ -561,6 +564,7 @@
       undoCountdown = seconds;
       if (seconds <= 0) clearUndo();
     }, 1000);
+    undoEpoch++;
     undoSnapshot = { ...snapshot, timer, countdown: seconds };
   }
 
@@ -572,6 +576,8 @@
     if (undoingKeys.has(key)) return;
     const generation = deckGeneration;
     clearUndo();
+    // Taken after clearUndo, which arms nothing, so only a newer rating can change it.
+    const epoch = undoEpoch;
     undoingKeys.add(key);
     try {
       // The card's own save may still be running; let it finish so the restore is written last.
@@ -611,8 +617,9 @@
       if (!restored) {
         // Supabase still holds the rating. Leave the screen as it is, so it matches the database,
         // and arm undo again so the person can retry — unless Restart built a new deck meanwhile:
-        // the old position means nothing there.
-        if (generation === deckGeneration) {
+        // the old position means nothing there. Also not if a newer rating has taken over the undo
+        // control since: its countdown must survive.
+        if (generation === deckGeneration && epoch === undoEpoch) {
           startUndoTimer({ entry, previousProgress, previousIndex });
         }
         return;
