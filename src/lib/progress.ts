@@ -450,19 +450,22 @@ async function saveProgressToSupabase(
 /**
  * Writes `progress` back exactly as it was: the undo of a rating for a Plus user. It does not run
  * FSRS and does not touch `seenCount` (saveProgress would schedule the card again and count a
- * second review). A failed write is logged, like saveProgressToSupabase.
+ * second review). Returns false when the write failed (it is logged), so undo() can keep the card
+ * as it is on screen and offer a retry.
  */
 export async function restoreProgressToSupabase(
   userId: string,
   entry: VocabEntry,
   progress: CardProgress
-): Promise<void> {
+): Promise<boolean> {
   const { error } = await supabase
     .from('card_progress')
     .upsert({ user_id: userId, ...toRow(entry, progress) }, { onConflict: 'user_id,vocab_id' });
   if (error) {
     console.error('restoreProgressToSupabase: upsert failed', error);
+    return false;
   }
+  return true;
 }
 
 /**
