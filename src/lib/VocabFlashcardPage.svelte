@@ -571,8 +571,10 @@
           console.error('undo: delete failed', error);
         }
       } else {
-        // Re-upsert with the previous state
-        progressMap = await saveProgress(
+        // Re-upsert with the previous state. The returned map is built from the snapshot taken when
+        // the card was rated and can lack a result still being saved then, so it is not used:
+        // only this card is restored below.
+        await saveProgress(
           entry,
           previousProgress.lastRating ?? 'good',
           previousMap,
@@ -709,8 +711,11 @@
     // Fix 1: repeat encounter of a card already rated this visit (deck looped
     // after Restart) — practice-only. Same interaction, but skip saveProgress
     // so FSRS scheduling/undo aren't touched by a non-genuine second rating.
-    if (effectiveDeckMode === 'due' && ratedThisVisit.has(key)) {
-      if (rating === 'again') requeueCard(current);
+    // The practice deck of a Plus user ("Practise anyway", or finishing a set) follows the same
+    // rule: its filler cards were just rated in the due session.
+    const repeatGuard = effectiveDeckMode === 'due' || practiceAll;
+    if (repeatGuard && ratedThisVisit.has(key)) {
+      if (rating === 'again' && effectiveDeckMode === 'due') requeueCard(current);
       next();
       return;
     }
@@ -743,7 +748,7 @@
     const savedProgress = saved[key];
     progressMap = savedProgress ? { ...progressMap, [key]: savedProgress } : saved;
     dueCount = countDueForPlan(progressMap, isPlus);
-    if (effectiveDeckMode === 'due') {
+    if (repeatGuard) {
       ratedThisVisit.add(key);
     }
   }
