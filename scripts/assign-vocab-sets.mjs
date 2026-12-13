@@ -115,6 +115,11 @@ export function planCategory(entries, { rebalance = false } = {}) {
       }
     }
     if (best === null) best = Math.max(...sizes.keys()) + 1;
+    if (best > MAX_SET_NUMBER) {
+      throw new Error(
+        `every set up to del-${MAX_SET_NUMBER} is full, so a new one would be del-${best} (above the cap)`
+      );
+    }
     sizes.set(best, (sizes.get(best) ?? 0) + 1);
     wanted[i] = `del-${best}`;
   });
@@ -133,10 +138,15 @@ export function planFile(entries, { rebalance = false, category = null } = {}) {
   const wanted = new Map(); // entry index -> set id or null
   const categories = [];
   for (const [cat, indices] of [...byCategory].sort((a, b) => a[0].localeCompare(b[0]))) {
-    const plan = planCategory(
-      indices.map((i) => entries[i]),
-      { rebalance }
-    );
+    let plan;
+    try {
+      plan = planCategory(
+        indices.map((i) => entries[i]),
+        { rebalance }
+      );
+    } catch (err) {
+      throw new Error(`category ${cat}: ${err.message}`, { cause: err });
+    }
     indices.forEach((entryIndex, k) => wanted.set(entryIndex, plan[k]));
     const sizes = new Map();
     for (const s of plan) if (s !== null) sizes.set(s, (sizes.get(s) ?? 0) + 1);
@@ -335,10 +345,15 @@ function main() {
       continue;
     }
 
-    const { wanted, categories } = planFile(entries, {
-      rebalance: opts.rebalance,
-      category: opts.category
-    });
+    let planned;
+    try {
+      planned = planFile(entries, { rebalance: opts.rebalance, category: opts.category });
+    } catch (err) {
+      console.error(`${level.toUpperCase()}: cannot plan sets, nothing written: ${err.message}`);
+      failed = true;
+      continue;
+    }
+    const { wanted, categories } = planned;
     const { after, counts } = applyPlan(entries, wanted);
     results.push({ level, categories, counts });
 

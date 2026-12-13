@@ -205,6 +205,17 @@ describe('assign-vocab-sets.mjs', { timeout: 30_000 }, () => {
     expect(readFileSync(tree.file, 'utf8')).toBe(compact);
   });
 
+  it('refuses to open a set above the cap (del-99) and writes nothing', () => {
+    const entries = many('big', 41, (i) => (i < 30 ? { set: 'del-99' } : {}));
+    const tree = makeTree(entries);
+    const before = readFileSync(tree.file, 'utf8');
+    const r = run(tree, ['--apply']);
+    expect(r.status).toBe(1);
+    expect(r.out).toContain('category big');
+    expect(r.out).toContain('every set up to del-99 is full');
+    expect(readFileSync(tree.file, 'utf8')).toBe(before);
+  });
+
   it('exits 2 on a usage error', () => {
     const tree = makeTree(many('big', 41));
     const badLevel = spawnSync(process.execPath, [SCRIPT, 'zz', `--data-dir=${tree.dataDir}`], {
