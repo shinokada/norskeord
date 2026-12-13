@@ -26,7 +26,7 @@
   import { countDueForPlan } from '$lib/due-count';
   import { checkCelebration } from '$lib/celebrations.svelte';
   import { State } from 'ts-fsrs';
-  import { SvelteSet } from 'svelte/reactivity';
+  import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import * as m from '$lib/paraglide/messages.js';
   import PlusUpsell from '$lib/components/PlusUpsell.svelte';
   import TrialModal from '$lib/components/TrialModal.svelte';
@@ -154,6 +154,12 @@
   // 2-D: undo state
   let undoSnapshot = $state<UndoSnapshot | null>(null);
   let undoCountdown = $state(0);
+  // Saves still running, by card. undo() waits for its card's save, so the restore is written
+  // after it instead of being overwritten by it (a Plus save is a network round trip).
+  const savesInFlight = new SvelteMap<string, Promise<void>>();
+  // True while an undo restores a card: ratings and a second undo wait, so a replacement rating
+  // cannot be scheduled from the state that is being discarded.
+  let undoing = $state(false);
 
   // localStorage fallback — read synchronously at init (browser only), kept reactive for storage events
   let localSessionLimit = $state<number | null>(browser ? getSessionLimit(localStorage) : 20);
@@ -553,44 +559,62 @@
   }
 
   async function undo() {
-    if (!undoSnapshot) return;
-    const { entry, previousProgress, previousIndex } = undoSnapshot;
+    if (!undoSnapshot || undoing) return;
+    const snapshot = undoSnapshot;
+    const { entry, previousProgress, previousIndex } = snapshot;
+    const key = vocabKey(entry);
     clearUndo();
-    // The rating is undone, so a new rating of this card in this visit must be saved again.
-    ratedThisVisit.delete(vocabKey(entry));
+    undoing = true;
+    try {
+      // The card's own save may still be running; let it finish so the restore is written last.
+      await savesInFlight.get(key)?.catch(() => {});
 
-    if (isPlus && page.data.user?.id) {
-      // Plus: restore via Supabase
-      const userId = page.data.user.id;
-      if (previousProgress === null) {
-        // Card had never been rated — delete the row
-        const { error } = await supabase
-          .from('card_progress')
-          .delete()
-          .eq('user_id', userId)
-          .eq('vocab_id', vocabKey(entry));
-        if (error) {
-          console.error('undo: delete failed', error);
+      let restored = true;
+      if (isPlus && page.data.user?.id) {
+        // Plus: restore via Supabase
+        const userId = page.data.user.id;
+        if (previousProgress === null) {
+          // Card had never been rated — delete the row
+          const { error } = await supabase
+            .from('card_progress')
+            .delete()
+            .eq('user_id', userId)
+            .eq('vocab_id', key);
+          if (error) {
+            console.error('undo: delete failed', error);
+            restored = false;
+          }
+        } else {
+          // Write the previous state back as it was. Not saveProgress: that would run FSRS again and
+          // count another review, so a reload would show an advanced card.
+          restored = await restoreProgressToSupabase(userId, entry, previousProgress);
         }
       } else {
-        // Write the previous state back as it was. Not saveProgress: that would run FSRS again and
-        // count another review, so a reload would show an advanced card.
-        await restoreProgressToSupabase(userId, entry, previousProgress);
+        // Guest / free: restore via localStorage
+        restoreProgressToLocalStorage(entry, previousProgress);
       }
-    } else {
-      // Guest / free: restore via localStorage
-      restoreProgressToLocalStorage(entry, previousProgress);
-    }
 
-    // Restore only this card, so ratings of other cards (possibly still being saved) stay.
-    const restoredMap = { ...progressMap };
-    if (previousProgress === null) delete restoredMap[vocabKey(entry)];
-    else restoredMap[vocabKey(entry)] = previousProgress;
-    progressMap = restoredMap;
-    dueCount = countDueForPlan(restoredMap, isPlus);
-    currentIndex = previousIndex;
-    resetCardState();
-    completed = false;
+      if (!restored) {
+        // Supabase still holds the rating. Leave the screen as it is, so it matches the database,
+        // and arm undo again so the person can retry.
+        startUndoTimer({ entry, previousProgress, previousIndex });
+        return;
+      }
+
+      // The rating is undone: this card may be rated and saved again in this visit.
+      ratedThisVisit.delete(key);
+      // Restore only this card, so ratings of other cards (possibly still being saved) stay.
+      const restoredMap = { ...progressMap };
+      if (previousProgress === null) delete restoredMap[key];
+      else restoredMap[key] = previousProgress;
+      progressMap = restoredMap;
+      dueCount = countDueForPlan(restoredMap, isPlus);
+      currentIndex = previousIndex;
+      resetCardState();
+      completed = false;
+    } finally {
+      undoing = false;
+    }
   }
 
   // ── Rebuild deck when entries / mode / cardType / deckMode changes ───────────
@@ -696,7 +720,7 @@
   // ── Rating ───────────────────────────────────────────────────────────────────
 
   async function rate(rating: FSRSRating) {
-    if (!current) return;
+    if (!current || undoing) return;
 
     const entry = current.entry;
     const key = vocabKey(entry);
@@ -733,15 +757,24 @@
 
     next();
 
-    const saved = await saveProgress(entry, rating, progressMap, userId, fsrsRetention);
-    // Merge only this card's result. `saved` was built from the map as it was when this save started,
-    // so replacing progressMap with it would drop the result of a save that finished in between
-    // (two quick ratings), and "Continue with Del N" would stay hidden.
-    const savedProgress = saved[key];
-    progressMap = savedProgress ? { ...progressMap, [key]: savedProgress } : saved;
-    dueCount = countDueForPlan(progressMap, isPlus);
-    if (repeatGuard) {
-      ratedThisVisit.add(key);
+    // Kept in savesInFlight until it settles, so an immediate undo can wait for it.
+    const save = (async () => {
+      const saved = await saveProgress(entry, rating, progressMap, userId, fsrsRetention);
+      // Merge only this card's result. `saved` was built from the map as it was when this save
+      // started, so replacing progressMap with it would drop the result of a save that finished in
+      // between (two quick ratings), and "Continue with Del N" would stay hidden.
+      const savedProgress = saved[key];
+      progressMap = savedProgress ? { ...progressMap, [key]: savedProgress } : saved;
+      dueCount = countDueForPlan(progressMap, isPlus);
+      if (repeatGuard) {
+        ratedThisVisit.add(key);
+      }
+    })();
+    savesInFlight.set(key, save);
+    try {
+      await save;
+    } finally {
+      if (savesInFlight.get(key) === save) savesInFlight.delete(key);
     }
   }
 
