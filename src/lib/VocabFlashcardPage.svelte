@@ -20,6 +20,7 @@
     previewIntervals,
     restoreProgressToLocalStorage,
     restoreProgressToSupabase,
+    PROGRESS_WRITE_TIMEOUT_MS,
     vocabKey,
     getFsrs
   } from '$lib/progress';
@@ -157,9 +158,13 @@
   // Saves still running, by card. undo() waits for its card's save, so the restore is written
   // after it instead of being overwritten by it (a Plus save is a network round trip).
   const savesInFlight = new SvelteMap<string, Promise<void>>();
-  // True while an undo restores a card: ratings and a second undo wait, so a replacement rating
-  // cannot be scheduled from the state that is being discarded.
-  let undoing = $state(false);
+  // Cards whose undo is restoring right now. Ratings of those cards wait, so a replacement rating
+  // cannot be scheduled from the state being discarded; every other card stays rateable, so a
+  // stalled write (it has a deadline, see PROGRESS_WRITE_TIMEOUT_MS) cannot block the page.
+  const undoingKeys = new SvelteSet<string>();
+  // Counts deck builds. An undo that finishes after Restart must not apply its old position to the
+  // new deck or arm a snapshot for it.
+  let deckGeneration = 0;
 
   // localStorage fallback — read synchronously at init (browser only), kept reactive for storage events
   let localSessionLimit = $state<number | null>(browser ? getSessionLimit(localStorage) : 20);
@@ -373,6 +378,7 @@
       );
     }
 
+    deckGeneration++;
     deck = items;
     currentIndex = 0;
     completed = false;
@@ -559,12 +565,14 @@
   }
 
   async function undo() {
-    if (!undoSnapshot || undoing) return;
+    if (!undoSnapshot) return;
     const snapshot = undoSnapshot;
     const { entry, previousProgress, previousIndex } = snapshot;
     const key = vocabKey(entry);
+    if (undoingKeys.has(key)) return;
+    const generation = deckGeneration;
     clearUndo();
-    undoing = true;
+    undoingKeys.add(key);
     try {
       // The card's own save may still be running; let it finish so the restore is written last.
       await savesInFlight.get(key)?.catch(() => {});
@@ -573,21 +581,27 @@
       if (isPlus && page.data.user?.id) {
         // Plus: restore via Supabase
         const userId = page.data.user.id;
-        if (previousProgress === null) {
-          // Card had never been rated — delete the row
-          const { error } = await supabase
-            .from('card_progress')
-            .delete()
-            .eq('user_id', userId)
-            .eq('vocab_id', key);
-          if (error) {
-            console.error('undo: delete failed', error);
-            restored = false;
+        try {
+          if (previousProgress === null) {
+            // Card had never been rated — delete the row
+            const { error } = await supabase
+              .from('card_progress')
+              .delete()
+              .eq('user_id', userId)
+              .eq('vocab_id', key)
+              .abortSignal(AbortSignal.timeout(PROGRESS_WRITE_TIMEOUT_MS));
+            if (error) {
+              console.error('undo: delete failed', error);
+              restored = false;
+            }
+          } else {
+            // Write the previous state back as it was. Not saveProgress: that would run FSRS again and
+            // count another review, so a reload would show an advanced card.
+            restored = await restoreProgressToSupabase(userId, entry, previousProgress);
           }
-        } else {
-          // Write the previous state back as it was. Not saveProgress: that would run FSRS again and
-          // count another review, so a reload would show an advanced card.
-          restored = await restoreProgressToSupabase(userId, entry, previousProgress);
+        } catch (error) {
+          console.error('undo: restore threw', error);
+          restored = false;
         }
       } else {
         // Guest / free: restore via localStorage
@@ -596,8 +610,11 @@
 
       if (!restored) {
         // Supabase still holds the rating. Leave the screen as it is, so it matches the database,
-        // and arm undo again so the person can retry.
-        startUndoTimer({ entry, previousProgress, previousIndex });
+        // and arm undo again so the person can retry — unless Restart built a new deck meanwhile:
+        // the old position means nothing there.
+        if (generation === deckGeneration) {
+          startUndoTimer({ entry, previousProgress, previousIndex });
+        }
         return;
       }
 
@@ -609,11 +626,14 @@
       else restoredMap[key] = previousProgress;
       progressMap = restoredMap;
       dueCount = countDueForPlan(restoredMap, isPlus);
-      currentIndex = previousIndex;
-      resetCardState();
-      completed = false;
+      // Going back to the card only makes sense in the deck it was rated in.
+      if (generation === deckGeneration) {
+        currentIndex = previousIndex;
+        resetCardState();
+        completed = false;
+      }
     } finally {
-      undoing = false;
+      undoingKeys.delete(key);
     }
   }
 
@@ -641,6 +661,7 @@
     const target: DeckTarget = { id: targetId, word: targetWord };
     untrack(() => {
       if (e.length === 0) {
+        deckGeneration++;
         deck = [];
         currentIndex = 0;
         completed = false;
@@ -720,7 +741,7 @@
   // ── Rating ───────────────────────────────────────────────────────────────────
 
   async function rate(rating: FSRSRating) {
-    if (!current || undoing) return;
+    if (!current || undoingKeys.has(vocabKey(current.entry))) return;
 
     const entry = current.entry;
     const key = vocabKey(entry);
