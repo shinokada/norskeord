@@ -51,6 +51,16 @@ const uttrykkLoaders: Record<string, () => Promise<{ default: VocabEntry[] }>> =
 const uttrykkCLoader = () =>
   import('$lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
 
+// Old C uttrykk category URLs that no longer exist after the split
+// (ai-docs/implementation/uttrykk-category-splits.md). Each was uttrykk-only,
+// so the slug is gone from CATEGORIES_BY_LEVEL.C and would render an empty
+// deck. 301 to the nearest new category (a 404 would lose old links).
+const C_RENAMED_CATEGORIES: Record<string, string> = {
+  'success-and-failure': 'smooth-going-and-success',
+  'reprimand-and-insult': 'scolding-and-punishment',
+  'power-and-confrontation': 'power-control-and-rivalry'
+};
+
 // ---------------------------------------------------------------------------
 // Server load — runs on every request; HTML is pre-rendered for Google.
 // locals.plan is set by hooks.server.ts before this runs.
@@ -63,6 +73,11 @@ export const load: PageServerLoad = async ({ params, locals, url, setHeaders }) 
   // Redirect old c1/c2 category URLs to the combined /c/ route
   if (level === 'c1' || level === 'c2') {
     redirect(301, `/c/${category}`);
+  }
+
+  // Old C uttrykk categories removed by the split (see C_RENAMED_CATEGORIES).
+  if (level.toLowerCase() === 'c' && Object.hasOwn(C_RENAMED_CATEGORIES, category)) {
+    redirect(301, `/c/${C_RENAMED_CATEGORIES[category]}`);
   }
 
   // Phase 3 (ai-docs/implementation/uttrykk-gate.md): the old flat 10-item

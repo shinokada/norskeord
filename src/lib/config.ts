@@ -212,9 +212,6 @@ export const CATEGORIES_BY_LEVEL = {
     // (conflict x2, abstract-action-idioms, behavioral-idioms) and the 27
     // non-ordtak `proverbs` entries were split into. All Plus-only via the
     // generated PLUS_CATEGORIES.
-    'success-and-failure',
-    'reprimand-and-insult',
-    'power-and-confrontation',
     'character-and-attitude',
     'deception-and-secrets',
     'judgement-and-understanding',
@@ -223,7 +220,23 @@ export const CATEGORIES_BY_LEVEL = {
     'timing-and-change',
     'composure-and-temper',
     'wisdom-and-lessons',
-    'boasting-and-pride'
+    'boasting-and-pride',
+    // Added by scripts/split-c-uttrykk-large-groups-3.mjs — uttrykk-only slugs
+    // (no vocab-c.json content) that the C uttrykk groups success-and-failure,
+    // embodied-emotion-idiomatic-expressions, reprimand-and-insult and
+    // power-and-confrontation were split into. The three emptied slugs
+    // (success-and-failure, reprimand-and-insult, power-and-confrontation) are
+    // removed; embodied-emotion-idiomatic-expressions stays above because of its
+    // vocab-c.json entries. All Plus-only via the generated PLUS_CATEGORIES.
+    'smooth-going-and-success',
+    'failure-and-collapse',
+    'trouble-and-predicaments',
+    'fear-shock-and-freezing',
+    'mood-body-and-behaviour',
+    'scolding-and-punishment',
+    'insults-mockery-and-anger',
+    'power-control-and-rivalry',
+    'confrontation-and-going-too-far'
   ]
 } as const satisfies Record<CEFRLevel, readonly string[]>;
 

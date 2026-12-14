@@ -80,13 +80,16 @@ async function generateBlog() {
 async function generateDecks() {
   console.log('\n🃏 Flashcard decks');
 
-  // Import CATEGORIES_BY_LEVEL and PLUS_CATEGORIES directly from the source
-  // using a small inline parse — avoids needing ts-node or a build step.
-  const typesRaw = readFileSync(resolve(__dirname, '../src/lib/types.ts'), 'utf-8');
+  // Import CATEGORIES_BY_LEVEL directly from the source using a small inline
+  // parse — avoids needing ts-node or a build step. The list lives in
+  // src/lib/config.ts (types.ts only re-imports it).
+  const configRaw = readFileSync(resolve(__dirname, '../src/lib/config.ts'), 'utf-8');
 
-  // Extract the CATEGORIES_BY_LEVEL object via regex
-  const match = typesRaw.match(/CATEGORIES_BY_LEVEL\s*=\s*(\{[\s\S]*?\n\})/);
-  if (!match) throw new Error('Could not parse CATEGORIES_BY_LEVEL from types.ts');
+  // Extract the CATEGORIES_BY_LEVEL object via regex (ends at `} as const`)
+  const match = configRaw.match(
+    /export const CATEGORIES_BY_LEVEL\s*=\s*(\{[\s\S]*?\n\})\s*as const/
+  );
+  if (!match) throw new Error('Could not parse CATEGORIES_BY_LEVEL from config.ts');
 
   // Safely evaluate it as a JS object literal
   const obj = eval('(' + match[1] + ')');
