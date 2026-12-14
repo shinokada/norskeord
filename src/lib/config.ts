@@ -257,24 +257,34 @@ export const UTTRYKK_FUNCTIONAL_THEMES = [
   'opinion-formulas',
   'necessity-formulas',
   'fixed-prepositional-phrases',
-  // Added by b2-uttrykk-idioms-split.md — B2's 326 'idioms' entries were
-  // split across these 4 new slugs by grammatical/functional shape.
-  // 'idioms' itself stays above (A2 still uses it, free there).
-  'state-idioms',
-  'light-verb-idioms',
-  'general-fixed-expressions',
-  // Added by scripts/split-b2-figurative-idioms.mjs — B2's 339 former
-  // 'figurative-idioms' entries were split into these 9 groups (imagery for
-  // animals/body, meaning for the rest).
-  'animal-idioms',
+  // Added by b2-uttrykk-idioms-split.md and scripts/split-b2-figurative-idioms.mjs
+  // — splits of B2's former 'idioms' and 'figurative-idioms'. The largest of
+  // those groups were later split again (see the next block). 'idioms' itself
+  // stays above (A2 still uses it, free there).
   'body-idioms',
   'money-and-cost',
-  'success-and-failure',
   'effort-and-work',
-  'communication-and-thinking',
   'emotions-and-attitudes',
-  'social-and-conflict',
-  'timing-and-change'
+  'timing-and-change',
+  // Added by scripts/split-b2-uttrykk-large-groups.mjs — seven of B2's
+  // largest groups were split into these 17.
+  'people-and-similes',
+  'situation-and-position',
+  'attitude-and-energy',
+  'phrases-and-exclamations',
+  'degree-time-and-quantity',
+  'colourful-expressions',
+  'luck-and-progress',
+  'setbacks-and-mistakes',
+  'endings-and-giving-up',
+  'farm-animals-and-pets',
+  'wild-animals-birds-and-fish',
+  'have-and-get',
+  'take-hold-put-and-more',
+  'cooperation-and-support',
+  'conflict-and-criticism',
+  'thinking-and-understanding',
+  'speaking-and-conversation'
 ] as const;
 
 /** Catch-all for entries that don't cleanly fit a topical or functional theme. */
