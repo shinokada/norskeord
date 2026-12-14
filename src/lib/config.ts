@@ -297,7 +297,11 @@ export const UTTRYKK_FUNCTIONAL_THEMES = [
   'cooperation-and-support',
   'conflict-and-criticism',
   'thinking-and-understanding',
-  'speaking-and-conversation'
+  'speaking-and-conversation',
+  // Added by scripts/split-b1-uttrykk-idioms.mjs — B1's former 'idioms' (49)
+  // was split into these 2. 'idioms' itself stays above (A2 still uses it).
+  'animal-similes',
+  'everyday-idioms-and-phrases'
 ] as const;
 
 /** Catch-all for entries that don't cleanly fit a topical or functional theme. */
