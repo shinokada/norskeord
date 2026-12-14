@@ -76,8 +76,12 @@ export const load: PageServerLoad = async ({ params, locals, url, setHeaders }) 
   }
 
   // Old C uttrykk categories removed by the split (see C_RENAMED_CATEGORIES).
+  // Keep the Uttrykk navigation marker so an old `?from=uttrykk` link still gets
+  // the Uttrykk prev/next order and the "Back to Uttrykk" link; unmarked visits
+  // redirect without a query.
   if (level.toLowerCase() === 'c' && Object.hasOwn(C_RENAMED_CATEGORIES, category)) {
-    redirect(301, `/c/${C_RENAMED_CATEGORIES[category]}`);
+    const from = url.searchParams.get('from') === 'uttrykk' ? '?from=uttrykk' : '';
+    redirect(301, `/c/${C_RENAMED_CATEGORIES[category]}${from}`);
   }
 
   // Phase 3 (ai-docs/implementation/uttrykk-gate.md): the old flat 10-item
