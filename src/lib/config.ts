@@ -212,9 +212,6 @@ export const CATEGORIES_BY_LEVEL = {
     // (conflict x2, abstract-action-idioms, behavioral-idioms) and the 27
     // non-ordtak `proverbs` entries were split into. All Plus-only via the
     // generated PLUS_CATEGORIES.
-    'success-and-failure',
-    'reprimand-and-insult',
-    'power-and-confrontation',
     'character-and-attitude',
     'deception-and-secrets',
     'judgement-and-understanding',
@@ -223,7 +220,23 @@ export const CATEGORIES_BY_LEVEL = {
     'timing-and-change',
     'composure-and-temper',
     'wisdom-and-lessons',
-    'boasting-and-pride'
+    'boasting-and-pride',
+    // Added by scripts/split-c-uttrykk-large-groups-3.mjs — uttrykk-only slugs
+    // (no vocab-c.json content) that the C uttrykk groups success-and-failure,
+    // embodied-emotion-idiomatic-expressions, reprimand-and-insult and
+    // power-and-confrontation were split into. The three emptied slugs
+    // (success-and-failure, reprimand-and-insult, power-and-confrontation) are
+    // removed; embodied-emotion-idiomatic-expressions stays above because of its
+    // vocab-c.json entries. All Plus-only via the generated PLUS_CATEGORIES.
+    'smooth-going-and-success',
+    'failure-and-collapse',
+    'trouble-and-predicaments',
+    'fear-shock-and-freezing',
+    'mood-body-and-behaviour',
+    'scolding-and-punishment',
+    'insults-mockery-and-anger',
+    'power-control-and-rivalry',
+    'confrontation-and-going-too-far'
   ]
 } as const satisfies Record<CEFRLevel, readonly string[]>;
 
@@ -257,24 +270,38 @@ export const UTTRYKK_FUNCTIONAL_THEMES = [
   'opinion-formulas',
   'necessity-formulas',
   'fixed-prepositional-phrases',
-  // Added by b2-uttrykk-idioms-split.md — B2's 326 'idioms' entries were
-  // split across these 4 new slugs by grammatical/functional shape.
-  // 'idioms' itself stays above (A2 still uses it, free there).
-  'state-idioms',
-  'light-verb-idioms',
-  'general-fixed-expressions',
-  // Added by scripts/split-b2-figurative-idioms.mjs — B2's 339 former
-  // 'figurative-idioms' entries were split into these 9 groups (imagery for
-  // animals/body, meaning for the rest).
-  'animal-idioms',
+  // Added by b2-uttrykk-idioms-split.md and scripts/split-b2-figurative-idioms.mjs
+  // — splits of B2's former 'idioms' and 'figurative-idioms'. The largest of
+  // those groups were later split again (see the next block). 'idioms' itself
+  // stays above (A2 still uses it, free there).
   'body-idioms',
   'money-and-cost',
-  'success-and-failure',
   'effort-and-work',
-  'communication-and-thinking',
   'emotions-and-attitudes',
-  'social-and-conflict',
-  'timing-and-change'
+  'timing-and-change',
+  // Added by scripts/split-b2-uttrykk-large-groups.mjs — seven of B2's
+  // largest groups were split into these 17.
+  'people-and-similes',
+  'situation-and-position',
+  'attitude-and-energy',
+  'phrases-and-exclamations',
+  'degree-time-and-quantity',
+  'colourful-expressions',
+  'luck-and-progress',
+  'setbacks-and-mistakes',
+  'endings-and-giving-up',
+  'farm-animals-and-pets',
+  'wild-animals-birds-and-fish',
+  'have-and-get',
+  'take-hold-put-and-more',
+  'cooperation-and-support',
+  'conflict-and-criticism',
+  'thinking-and-understanding',
+  'speaking-and-conversation',
+  // Added by scripts/split-b1-uttrykk-idioms.mjs — B1's former 'idioms' (49)
+  // was split into these 2. 'idioms' itself stays above (A2 still uses it).
+  'animal-similes',
+  'everyday-idioms-and-phrases'
 ] as const;
 
 /** Catch-all for entries that don't cleanly fit a topical or functional theme. */
