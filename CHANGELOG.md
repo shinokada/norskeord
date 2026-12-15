@@ -1,5 +1,15 @@
 # norske-flashcard
 
+## 2.128.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added more specific B1, B2, and C-level expression categories, including animal comparisons, everyday phrases, emotions, conflict, and outcomes.
+    - Category labels are available in English, German, Spanish, Norwegian, and Ukrainian.
+  - **Improvements**
+    - Redirected links to three former C-level categories to their corresponding replacement categories, preserving the source query when applicable.
+
 ## 2.127.0
 
 ### Minor Changes
