@@ -32,7 +32,9 @@
   let ruleText = $derived(rule ? rule.explanationNb : '');
 
   const LETTERS = ['A', 'B', 'C', 'D'];
-  const BLANK = /_{2,}/;
+  // One blank is a run of underscores. Runs separated only by spaces (a multi-word
+  // answer such as "vil nok ikke" over three slots) count as a single blank.
+  const BLANK = /_{2,}(?:\s+_{2,})*/;
   const same = (a: string, b: string) => a.trim() === b.trim();
 
   // Option questions are answered by picking, so the options list carries the
@@ -87,6 +89,14 @@
     if (question.type !== 'fill' || !question.sentence) return null;
     const parts = question.sentence.split(BLANK);
     return parts.length > 1 ? parts : null;
+  });
+
+  // What goes in each blank. Several separate blanks take the answer's " / " pieces
+  // in order ("ny / nytt"); otherwise every blank shows the whole answer.
+  let fillAnswers = $derived.by((): string[] => {
+    const blanks = (filledParts?.length ?? 1) - 1;
+    const pieces = question.answer.split(' / ').map((p) => p.trim());
+    return blanks > 1 && pieces.length === blanks ? pieces : Array(blanks).fill(question.answer);
   });
 
   // Other accepted wordings, shown under the answer after right and wrong answers.
@@ -205,7 +215,7 @@
         {#if filledParts}
           <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
             {#each filledParts as part, i (i)}{#if i > 0}<strong
-                  class="font-bold text-green-700 dark:text-green-300">{question.answer}</strong
+                  class="font-bold text-green-700 dark:text-green-300">{fillAnswers[i - 1]}</strong
                 >{/if}{part}{/each}
           </p>
         {/if}
