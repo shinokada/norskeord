@@ -42,17 +42,17 @@ function sanitizeText(val: string): string {
 }
 
 export const PATCH: RequestHandler = async ({ request, locals }) => {
-  if (!locals.user) error(401, { message: 'Unauthorized' });
+  if (!locals.user) error(401, 'Unauthorized');
 
   let raw: unknown;
   try {
     raw = await request.json();
   } catch {
-    error(400, { message: 'Invalid JSON.' });
+    error(400, 'Invalid JSON.');
   }
 
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
-    error(400, { message: 'Invalid request body.' });
+    error(400, 'Invalid request body.');
   }
 
   const body = raw as Record<string, unknown>;
@@ -63,21 +63,21 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
   if ('display_name' in body) {
     const rawName = (body.display_name as string | null) ?? null;
     const name = rawName ? sanitizeText(rawName) : null;
-    if (name && name.length > 40) error(422, { message: 'Display name too long.' });
+    if (name && name.length > 40) error(422, 'Display name too long.');
     update.display_name = name || null;
   }
 
   if ('flashcard_language' in body) {
     const lang = body.flashcard_language as string | null;
     if (lang && !VALID_FLASHCARD_LANGUAGES.has(lang)) {
-      error(422, { message: 'Invalid flashcard language.' });
+      error(422, 'Invalid flashcard language.');
     }
     update.flashcard_language = lang || 'english';
   }
 
   if ('current_level' in body) {
     const level = body.current_level as string | null;
-    if (level && !VALID_LEVELS.includes(level)) error(422, { message: 'Invalid level.' });
+    if (level && !VALID_LEVELS.includes(level)) error(422, 'Invalid level.');
     update.current_level = level || null;
   }
 
@@ -88,7 +88,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
   if ('onboarding_snoozed_at' in body) {
     const snoozedAt = body.onboarding_snoozed_at;
     if (snoozedAt !== null && typeof snoozedAt !== 'string') {
-      error(422, { message: 'onboarding_snoozed_at must be a string or null.' });
+      error(422, 'onboarding_snoozed_at must be a string or null.');
     }
     update.onboarding_snoozed_at = snoozedAt ?? null;
   }
@@ -109,7 +109,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 
   if (dbError) {
     console.error('[onboarding] upsert error:', dbError.message);
-    error(500, { message: 'Failed to save. Please try again.' });
+    error(500, 'Failed to save. Please try again.');
   }
 
   return json({ ok: true });

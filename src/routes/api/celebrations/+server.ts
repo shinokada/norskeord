@@ -37,29 +37,29 @@ function none() {
 }
 
 export const POST: RequestHandler = async ({ request, locals }) => {
-  if (!locals.user) error(401, { message: 'Unauthorized' });
+  if (!locals.user) error(401, 'Unauthorized');
 
   let raw: unknown;
   try {
     raw = await request.json();
   } catch {
-    error(400, { message: 'Invalid JSON.' });
+    error(400, 'Invalid JSON.');
   }
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
-    error(400, { message: 'Invalid request body.' });
+    error(400, 'Invalid request body.');
   }
   const body = raw as Record<string, unknown>;
 
   const trigger = body.trigger;
   if (trigger !== 'session-complete' && trigger !== 'my-progress') {
-    error(422, { message: 'Invalid trigger.' });
+    error(422, 'Invalid trigger.');
   }
 
   let streak: number | null = null;
   if (trigger === 'session-complete') {
     const value = body.streak;
     if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > MAX_STREAK) {
-      error(422, { message: 'Invalid streak.' });
+      error(422, 'Invalid streak.');
     }
     streak = value;
   } else if (locals.plan !== 'plus') {

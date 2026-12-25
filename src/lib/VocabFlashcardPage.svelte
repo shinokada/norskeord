@@ -1027,8 +1027,7 @@
     class={[
       'flip-box relative mt-2 min-h-96 w-full bg-transparent md:w-1/2',
       {
-        wiggle:
-          !hasFlipped && currentIndex === 0 && !showCardBack && !completed && deck.length > 0
+        wiggle: !hasFlipped && currentIndex === 0 && !showCardBack && !completed && deck.length > 0
       }
     ]}
   >
