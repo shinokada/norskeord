@@ -66,7 +66,9 @@
   );
 
   // Persist last-visited page on in-app navigations only.
-  afterNavigate(({ from, to }) => {
+  afterNavigate(({ from, to, shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     if (from !== null && to?.url.pathname && validFlashcardPathPattern.test(to.url.pathname)) {
       localStorage.setItem('last-flashcard-path', to.url.pathname);
     }

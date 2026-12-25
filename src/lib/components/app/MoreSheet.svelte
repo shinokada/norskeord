@@ -17,7 +17,9 @@
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     open = false;
   });
 </script>
@@ -37,6 +39,7 @@
     >
       {m.nav_log_in()}
     </a>
+
     <MoreMenu onnavigate={() => (open = false)} />
   </div>
 </Drawer>

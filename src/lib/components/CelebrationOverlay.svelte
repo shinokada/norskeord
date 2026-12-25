@@ -78,7 +78,8 @@
 
   // A celebration belongs to the screen where it started. `enter` is the first page load, where
   // a check that finished early must not be dismissed.
-  afterNavigate(({ type }) => {
+  afterNavigate(({ type, shallow }) => {
+    if (shallow && type === 'goto') return;
     if (type !== 'enter') dismissCelebration();
   });
 

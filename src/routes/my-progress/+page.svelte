@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import {
     loadProgressMap,
     loadProgressMapFromSupabaseOrNull,
@@ -281,7 +281,7 @@
       url.searchParams.set('tab', tab);
       // url is built from page.url (already base-aware), so resolve() is not needed.
       // eslint-disable-next-line svelte/no-navigation-without-resolve
-      replaceState(url, page.state);
+      goto(url, { shallow: true, replace: true, state: page.state });
     } catch {
       /* ignore */
     }
@@ -1037,6 +1037,7 @@
       <p class="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">
         {m.stats_activity_heading()}
       </p>
+
       <ActivityChart cells={activityCells} {streak} loading={activityLoading} {isPlus} />
     </div>
 
