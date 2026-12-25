@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import type { GrammarQuestion } from '#lib/types.ts';
   import { autosize } from '#lib/actions/autosize.ts';
   import { shuffleTokens } from '#lib/grammar/session.ts';
@@ -56,7 +57,7 @@
     enterkeyhint="go"
     aria-labelledby="order-{question.id}-instr order-{question.id}-prompt order-{question.id}-words-label order-{question.id}-words"
     bind:value
-    use:autosize={value}
+    {@attach fromAction(autosize, () => value)}
     placeholder="Skriv svaret ditt…"
     onkeydown={(e) => {
       if (e.key === 'Enter') {

@@ -382,9 +382,10 @@
 
     {#if publishMessage}
       <p
-        class="mt-2 text-sm"
-        class:text-green-600={publishMessage.startsWith('Published')}
-        class:text-red-600={!publishMessage.startsWith('Published')}
+        class={[
+          'mt-2 text-sm',
+          publishMessage.startsWith('Published') ? 'text-green-600' : 'text-red-600'
+        ]}
       >
         {publishMessage}
       </p>

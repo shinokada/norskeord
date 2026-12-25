@@ -724,7 +724,7 @@
   "guide_faq_sync_a": "El progreso se sincroniza entre dispositivos para los miembros Plus. Las cuentas gratuitas solo guardan el progreso en el dispositivo actual.",
   "guide_faq_sync_cta": "Pasarse a Plus →",
   "guide_faq_offline_q": "¿Puedo usar Norskeord sin conexión?",
-  "guide_faq_offline_a": "Sí. Instálala como app (Compartir → Añadir a pantalla de inicio en iPhone, o el aviso de instalación en Chrome) y los mazos de tarjetas que hayas abierto antes funcionarán sin conexión a internet. Las respuestas se guardan localmente y se sincronizan cuando vuelves a conectarte.",
+  "guide_faq_offline_a": "Todavía no. Norskeord necesita conexión a internet. Aun así, puedes instalarla como app (Compartir → Añadir a pantalla de inicio en iPhone, o el aviso de instalación en Chrome) para abrirla directamente desde la pantalla de inicio.",
   "guide_faq_freeplus_q": "¿Cuál es la diferencia entre Free y Plus?",
   "guide_faq_freeplus_cta": "Ver la comparación completa →",
   "guide_faq_prefs_q": "¿Cómo cambio mis preferencias de tarjetas?",

@@ -726,7 +726,7 @@
   "guide_faq_sync_a": "Progress syncs across devices for Plus members. Free accounts store progress on the current device only.",
   "guide_faq_sync_cta": "Upgrade to Plus →",
   "guide_faq_offline_q": "Can I use Norskeord offline?",
-  "guide_faq_offline_a": "Yes. Install it as an app (Share → Add to Home Screen on iPhone, or the install prompt in Chrome) and flashcard decks you have opened before will work without an internet connection. Ratings are saved locally and sync when you reconnect.",
+  "guide_faq_offline_a": "Not yet. Norskeord needs an internet connection. You can still install it as an app (Share → Add to Home Screen on iPhone, or the install prompt in Chrome) to open it straight from your home screen.",
   "guide_faq_freeplus_q": "What is the difference between Free and Plus?",
   "guide_faq_freeplus_cta": "See the full comparison →",
   "guide_faq_prefs_q": "How do I change my flashcard preferences?",
