@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { createSupabaseServerClient } from '#lib/server/supabase.ts';
 import { verifyTurnstileToken } from '#lib/server/turnstile.ts';
 import { safeNext } from '#lib/safe-next.ts';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import type { Actions, PageServerLoad } from './$types';
 
 const PENDING_COOKIE = 'login_pending_email';
@@ -49,7 +50,8 @@ export const actions: Actions = {
       return fail(500, { error: 'login_error_generic', next });
     }
 
-    throw redirect(303, oauth.url);
+    // The provider URL is on Supabase, so this external redirect must be allowed explicitly.
+    throw redirect(303, oauth.url, { external: [new URL(PUBLIC_SUPABASE_URL).origin] });
   },
 
   clearPending: async ({ cookies }) => {

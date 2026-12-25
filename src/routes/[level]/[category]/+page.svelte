@@ -165,7 +165,7 @@
       {:else}
         <a
           href={setHref(id)}
-          data-sveltekit-noscroll
+          data-sveltekit-reset="false"
           class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:bg-indigo-900/40 dark:text-gray-200 dark:hover:bg-indigo-900/60"
         >
           {label}

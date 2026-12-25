@@ -1115,7 +1115,7 @@
         {#if nextSet && setStudied}
           <a
             href={nextSet.href}
-            data-sveltekit-noscroll
+            data-sveltekit-reset="false"
             class="rounded-lg bg-white px-6 py-3 text-lg font-medium text-blue-700 hover:bg-white/90 focus:ring-4 focus:ring-blue-300 focus:outline-none"
           >
             {m.grammar_summary_next_set({ set: nextSet.label })}
