@@ -9,6 +9,11 @@ import type { RequestHandler } from './$types';
  */
 export const POST: RequestHandler = async ({ cookies }) => {
   const supabase = createSupabaseServerClient(cookies);
-  await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    // A failed global sign-out keeps the session, so clear it on this device at least.
+    console.error('Global sign-out failed:', error.message);
+    await supabase.auth.signOut({ scope: 'local' });
+  }
   throw redirect(303, '/');
 };
