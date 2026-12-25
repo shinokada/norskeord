@@ -70,9 +70,9 @@
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
     <p class={frontPCls}>{@html limitCharacters(front, 200)}</p>
     {#if frontTag}
-      <span class="rounded-full bg-white/20 px-3 py-0.5 text-sm font-medium text-white"
-        >{frontTag}</span
-      >
+      <span class="rounded-full bg-white/20 px-3 py-0.5 text-sm font-medium text-white">
+        {frontTag}
+      </span>
     {/if}
     {#if hint}
       <span

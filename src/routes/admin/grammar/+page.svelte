@@ -493,22 +493,24 @@
                 {#if q._status === 'added'}
                   <span
                     class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700 dark:bg-green-900 dark:text-green-300"
-                    >+ new</span
                   >
+                    + new
+                  </span>
                 {:else if q._status === 'edited'}
                   <span
                     class="rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-700 dark:bg-amber-900 dark:text-amber-300"
-                    >edited</span
                   >
+                    edited
+                  </span>
                 {/if}
               </td>
               <td class="py-2 pr-3 text-right whitespace-nowrap">
-                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(q)}
-                  >✏</button
-                >
-                <button class="text-red-600 hover:underline" onclick={() => removeQuestion(q)}
-                  >🗑</button
-                >
+                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(q)}>
+                  ✏
+                </button>
+                <button class="text-red-600 hover:underline" onclick={() => removeQuestion(q)}>
+                  🗑
+                </button>
               </td>
             </tr>
           {/each}
@@ -525,13 +527,14 @@
               <td class="py-2 pr-3">
                 <span
                   class="rounded bg-red-100 px-2 py-0.5 text-xs text-red-700 dark:bg-red-900 dark:text-red-300"
-                  >deleted</span
                 >
+                  deleted
+                </span>
               </td>
               <td class="py-2 pr-3 text-right">
-                <button class="text-blue-600 hover:underline" onclick={() => undelete(q)}
-                  >Undo</button
-                >
+                <button class="text-blue-600 hover:underline" onclick={() => undelete(q)}>
+                  Undo
+                </button>
               </td>
             </tr>
           {/each}
@@ -564,9 +567,9 @@
           </label>
         {:else}
           <label class="col-span-2 text-sm">
-            <span class="block font-medium dark:text-gray-200"
-              >ID (leave blank to auto-generate)</span
-            >
+            <span class="block font-medium dark:text-gray-200">
+              ID (leave blank to auto-generate)
+            </span>
             <input
               type="text"
               bind:value={modal.question.id}
@@ -632,9 +635,9 @@
 
         {#if fieldVisible(modal.question.type, 'sentence')}
           <label class="col-span-2 text-sm">
-            <span class="block font-medium dark:text-gray-200"
-              >Sentence (use ___ for the blank)</span
-            >
+            <span class="block font-medium dark:text-gray-200">
+              Sentence (use ___ for the blank)
+            </span>
             <input
               type="text"
               bind:value={modal.question.sentence}
@@ -663,9 +666,9 @@
                   class="flex items-center gap-1 rounded bg-gray-200 px-2 py-0.5 text-xs dark:bg-gray-700 dark:text-white"
                 >
                   {word}
-                  <button type="button" class="text-red-600" onclick={() => removeChip('words', i)}
-                    >×</button
-                  >
+                  <button type="button" class="text-red-600" onclick={() => removeChip('words', i)}>
+                    ×
+                  </button>
                 </span>
               {/each}
             </div>
@@ -716,10 +719,10 @@
 
         {#if fieldVisible(modal.question.type, 'options')}
           <div class="col-span-2 text-sm">
-            <span class="block font-medium dark:text-gray-200"
-              >Options ({modal.question.type === 'punctuation' ? 'exactly 3' : '3 or 4'} — answer must
-              match one exactly)</span
-            >
+            <span class="block font-medium dark:text-gray-200">
+              Options ({modal.question.type === 'punctuation' ? 'exactly 3' : '3 or 4'} — answer must
+              match one exactly)
+            </span>
             <div class="mt-1 flex flex-wrap gap-1">
               {#each modal.question.options ?? [] as option, i (i)}
                 <span
@@ -729,8 +732,10 @@
                   <button
                     type="button"
                     class="text-red-600"
-                    onclick={() => removeChip('options', i)}>×</button
+                    onclick={() => removeChip('options', i)}
                   >
+                    ×
+                  </button>
                 </span>
               {/each}
             </div>
@@ -771,9 +776,13 @@
                   class="flex items-center gap-1 rounded bg-gray-200 px-2 py-0.5 text-xs dark:bg-gray-700 dark:text-white"
                 >
                   {token}
-                  <button type="button" class="text-red-600" onclick={() => removeChip('tokens', i)}
-                    >×</button
+                  <button
+                    type="button"
+                    class="text-red-600"
+                    onclick={() => removeChip('tokens', i)}
                   >
+                    ×
+                  </button>
                 </span>
               {/each}
             </div>
@@ -803,8 +812,10 @@
                 <button
                   type="button"
                   class="text-red-600"
-                  onclick={() => removeChip('alternates', i)}>×</button
+                  onclick={() => removeChip('alternates', i)}
                 >
+                  ×
+                </button>
               </span>
             {/each}
           </div>

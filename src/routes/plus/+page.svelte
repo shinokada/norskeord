@@ -289,16 +289,16 @@
             {/if}
           </span>
           <span class="flex-1">
-            <span class="block text-base font-semibold text-gray-800 dark:text-gray-100"
-              >{m.plus_interval_monthly_label()}</span
-            >
-            <span class="block text-sm text-gray-600 dark:text-gray-300"
-              >{m.plus_interval_monthly_sub()}</span
-            >
+            <span class="block text-base font-semibold text-gray-800 dark:text-gray-100">
+              {m.plus_interval_monthly_label()}
+            </span>
+            <span class="block text-sm text-gray-600 dark:text-gray-300">
+              {m.plus_interval_monthly_sub()}
+            </span>
           </span>
-          <span class="text-base font-semibold text-gray-800 dark:text-gray-100"
-            >{m.plus_interval_monthly_price()}</span
-          >
+          <span class="text-base font-semibold text-gray-800 dark:text-gray-100">
+            {m.plus_interval_monthly_price()}
+          </span>
         </button>
 
         <button
@@ -328,16 +328,17 @@
               {m.plus_interval_annual_label()}
               <span
                 class="ml-1.5 inline-block rounded-full bg-green-100 px-2 py-0.5 text-sm font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-400"
-                >{m.plus_interval_annual_save()}</span
               >
+                {m.plus_interval_annual_save()}
+              </span>
             </span>
-            <span class="block text-sm text-gray-600 dark:text-gray-300"
-              >{m.plus_interval_annual_sub()}</span
-            >
+            <span class="block text-sm text-gray-600 dark:text-gray-300">
+              {m.plus_interval_annual_sub()}
+            </span>
           </span>
-          <span class="text-base font-semibold text-gray-800 dark:text-gray-100"
-            >{m.plus_interval_annual_price()}</span
-          >
+          <span class="text-base font-semibold text-gray-800 dark:text-gray-100">
+            {m.plus_interval_annual_price()}
+          </span>
         </button>
       </div>
 
@@ -453,8 +454,9 @@
               {:else if row.pro.soon}
                 <span
                   class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-                  >{row.pro.value}</span
                 >
+                  {row.pro.value}
+                </span>
               {:else}
                 <span class="text-gray-600 dark:text-gray-300">{row.pro.value}</span>
               {/if}

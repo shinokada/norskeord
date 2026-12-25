@@ -172,29 +172,33 @@
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 inline-block rounded-full bg-gray-200 px-3 py-0.5 text-xs font-semibold text-gray-600 dark:bg-gray-700 dark:text-gray-300"
-          >{m.guide_state_new_label()}</span
         >
+          {m.guide_state_new_label()}
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_state_new_desc()}</p>
       </div>
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 inline-block rounded-full bg-yellow-100 px-3 py-0.5 text-xs font-semibold text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300"
-          >{m.guide_state_learning_label()}</span
         >
+          {m.guide_state_learning_label()}
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_state_learning_desc()}</p>
       </div>
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 inline-block rounded-full bg-green-100 px-3 py-0.5 text-xs font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300"
-          >{m.guide_state_memorized_label()}</span
         >
+          {m.guide_state_memorized_label()}
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_state_memorized_desc()}</p>
       </div>
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 inline-block rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-700 dark:bg-orange-900/40 dark:text-orange-300"
-          >{m.guide_state_forgotten_label()}</span
         >
+          {m.guide_state_forgotten_label()}
+        </span>
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         <p class="text-gray-700 dark:text-gray-300">{@html m.guide_state_forgotten_desc()}</p>
       </div>
@@ -226,22 +230,25 @@
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 shrink-0 rounded-lg bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"
-          >MC</span
         >
+          MC
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_quiz_mc()}</p>
       </div>
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 shrink-0 rounded-lg bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"
-          >{m.guide_quiz_fill_label()}</span
         >
+          {m.guide_quiz_fill_label()}
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_quiz_fill()}</p>
       </div>
       <div class="flex items-start gap-3">
         <span
           class="mt-0.5 shrink-0 rounded-lg bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"
-          >{m.guide_quiz_type_label()}</span
         >
+          {m.guide_quiz_type_label()}
+        </span>
         <p class="text-gray-700 dark:text-gray-300">{m.guide_quiz_type()}</p>
       </div>
     </div>
@@ -254,9 +261,9 @@
       <p class="text-sm text-gray-600 dark:text-gray-400">
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html m.guide_quiz_access()}
-        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400"
-          >{m.guide_quiz_access_cta()}</a
-        >
+        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          {m.guide_quiz_access_cta()}
+        </a>
       </p>
     </div>
   </section>
@@ -289,9 +296,9 @@
       <p class="text-sm text-gray-600 dark:text-gray-400">
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html m.guide_grammar_access()}
-        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400"
-          >{m.guide_grammar_access_cta()}</a
-        >
+        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          {m.guide_grammar_access_cta()}
+        </a>
       </p>
     </div>
   </section>
@@ -323,9 +330,9 @@
       <p class="text-sm text-gray-600 dark:text-gray-400">
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html m.guide_norskproven_access()}
-        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400"
-          >{m.guide_norskproven_access_cta()}</a
-        >
+        <a href="/plus" class="font-semibold text-indigo-600 underline dark:text-indigo-400">
+          {m.guide_norskproven_access_cta()}
+        </a>
       </p>
     </div>
   </section>
@@ -333,9 +340,9 @@
   <div class="mt-4 border-t border-gray-200 pt-8 dark:border-gray-700">
     <p class="mb-2 text-base text-gray-600 dark:text-gray-300">
       {m.guide_questions_footer()}
-      <a href="/faq" class="font-medium text-indigo-600 underline dark:text-indigo-400"
-        >{m.guide_faq_link()}</a
-      >
+      <a href="/faq" class="font-medium text-indigo-600 underline dark:text-indigo-400">
+        {m.guide_faq_link()}
+      </a>
     </p>
   </div>
 </div>

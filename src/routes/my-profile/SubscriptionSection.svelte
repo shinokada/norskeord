@@ -268,8 +268,9 @@
               target="_blank"
               rel="noopener noreferrer"
               class="underline hover:text-gray-600 dark:hover:text-gray-300"
-              >{m.profile_sub_timezone_link()}</a
             >
+              {m.profile_sub_timezone_link()}
+            </a>
           </p>
           {#if reminderError}
             <p class="mt-1 text-xs text-red-500">{reminderError}</p>
@@ -296,8 +297,9 @@
             target="_blank"
             rel="noopener noreferrer"
             class="underline hover:text-gray-600 dark:hover:text-gray-300"
-            >{m.profile_sub_timezone_link()}</a
           >
+            {m.profile_sub_timezone_link()}
+          </a>
         </p>
         {#if emailReminderError}
           <p class="mt-1 text-xs text-red-500">{emailReminderError}</p>

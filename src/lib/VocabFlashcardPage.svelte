@@ -1244,8 +1244,9 @@
       <p class="mt-3 text-xs text-gray-700 dark:text-gray-300">
         Last: <span
           class="inline-block rounded-full px-2 py-0.5 text-xs font-medium {colorMap[lastRating]}"
-          >{labelMap[lastRating]}</span
         >
+          {labelMap[lastRating]}
+        </span>
       </p>
     {/if}
     <div class="mx-auto mt-4 grid w-full grid-cols-2 gap-2 md:w-1/2 md:grid-cols-4">
@@ -1255,16 +1256,18 @@
         onclick={() => rate('again')}
         class="flex w-full flex-col items-center justify-between rounded-lg bg-red-600 px-4 py-3 text-sm font-medium text-white hover:bg-red-700 focus:ring-4 focus:ring-red-300 focus:outline-none dark:bg-red-500 dark:hover:bg-red-600"
       >
-        <span
-          >{m.flashcard_again()}
+        <span>
+          {m.flashcard_again()}
           <kbd
             aria-hidden="true"
-            class="ml-1 hidden rounded bg-red-800 px-1 text-xs opacity-70 min-[892px]:inline">1</kbd
+            class="ml-1 hidden rounded bg-red-800 px-1 text-xs opacity-70 min-[892px]:inline"
           >
+            1
+          </kbd>
         </span>
-        {#if intervals}<span class="mt-auto text-sm opacity-75"
-            >{intervalLabel(intervals.again, 'again')}</span
-          >{/if}
+        {#if intervals}<span class="mt-auto text-sm opacity-75">
+            {intervalLabel(intervals.again, 'again')}
+          </span>{/if}
       </button>
 
       <!-- Hard -->
@@ -1273,17 +1276,18 @@
         onclick={() => rate('hard')}
         class="flex w-full flex-col items-center justify-between rounded-lg bg-orange-500 px-4 py-3 text-sm font-medium text-white hover:bg-orange-600 focus:ring-4 focus:ring-orange-300 focus:outline-none dark:bg-orange-400 dark:hover:bg-orange-500"
       >
-        <span
-          >{m.flashcard_hard()}
+        <span>
+          {m.flashcard_hard()}
           <kbd
             aria-hidden="true"
             class="ml-1 hidden rounded bg-orange-700 px-1 text-xs opacity-70 min-[892px]:inline"
-            >2</kbd
           >
+            2
+          </kbd>
         </span>
-        {#if intervals}<span class="mt-auto text-sm opacity-75"
-            >{intervalLabel(intervals.hard, 'hard')}</span
-          >{/if}
+        {#if intervals}<span class="mt-auto text-sm opacity-75">
+            {intervalLabel(intervals.hard, 'hard')}
+          </span>{/if}
       </button>
 
       <!-- Good -->
@@ -1292,17 +1296,18 @@
         onclick={() => rate('good')}
         class="flex w-full flex-col items-center justify-between rounded-lg bg-green-600 px-4 py-3 text-sm font-medium text-white hover:bg-green-700 focus:ring-4 focus:ring-green-300 focus:outline-none dark:bg-green-500 dark:hover:bg-green-600"
       >
-        <span
-          >{m.flashcard_good()}
+        <span>
+          {m.flashcard_good()}
           <kbd
             aria-hidden="true"
             class="ml-1 hidden rounded bg-green-800 px-1 text-xs opacity-70 min-[892px]:inline"
-            >3</kbd
           >
+            3
+          </kbd>
         </span>
-        {#if intervals}<span class="mt-auto text-sm opacity-75"
-            >{intervalLabel(intervals.good, 'good')}</span
-          >{/if}
+        {#if intervals}<span class="mt-auto text-sm opacity-75">
+            {intervalLabel(intervals.good, 'good')}
+          </span>{/if}
       </button>
 
       <!-- Easy -->
@@ -1311,17 +1316,18 @@
         onclick={() => rate('easy')}
         class="flex w-full flex-col items-center justify-between rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 focus:outline-none dark:bg-blue-500 dark:hover:bg-blue-600"
       >
-        <span
-          >{m.flashcard_easy()}
+        <span>
+          {m.flashcard_easy()}
           <kbd
             aria-hidden="true"
             class="ml-1 hidden rounded bg-blue-800 px-1 text-xs opacity-70 min-[892px]:inline"
-            >4</kbd
           >
+            4
+          </kbd>
         </span>
-        {#if intervals}<span class="mt-auto text-sm opacity-75"
-            >{intervalLabel(intervals.easy, 'easy')}</span
-          >{/if}
+        {#if intervals}<span class="mt-auto text-sm opacity-75">
+            {intervalLabel(intervals.easy, 'easy')}
+          </span>{/if}
       </button>
     </div>
   {/if}

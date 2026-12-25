@@ -461,8 +461,10 @@
                   class={[
                     'text-lg leading-none',
                     isReviewed ? 'text-green-500' : 'opacity-10'
-                  ].join(' ')}>✓</span
+                  ].join(' ')}
                 >
+                  ✓
+                </span>
               </td>
               <td class="max-w-xs truncate py-2 pr-3 font-medium dark:text-white" title={e.norsk}>
                 {e.norsk}
@@ -479,22 +481,24 @@
                 {#if e._status === 'added'}
                   <span
                     class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700 dark:bg-green-900 dark:text-green-300"
-                    >+ new</span
                   >
+                    + new
+                  </span>
                 {:else if e._status === 'edited'}
                   <span
                     class="rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-700 dark:bg-amber-900 dark:text-amber-300"
-                    >edited</span
                   >
+                    edited
+                  </span>
                 {/if}
               </td>
               <td class="py-2 pr-3 text-right whitespace-nowrap">
-                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(e)}
-                  >✏</button
-                >
-                <button class="text-red-600 hover:underline" onclick={() => removeEntry(e)}
-                  >🗑</button
-                >
+                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(e)}>
+                  ✏
+                </button>
+                <button class="text-red-600 hover:underline" onclick={() => removeEntry(e)}>
+                  🗑
+                </button>
               </td>
             </tr>
           {/each}
@@ -509,13 +513,14 @@
               <td class="py-2 pr-3">
                 <span
                   class="rounded bg-red-100 px-2 py-0.5 text-xs text-red-700 dark:bg-red-900 dark:text-red-300"
-                  >deleted</span
                 >
+                  deleted
+                </span>
               </td>
               <td class="py-2 pr-3 text-right">
-                <button class="text-blue-600 hover:underline" onclick={() => undelete(e)}
-                  >Undo</button
-                >
+                <button class="text-blue-600 hover:underline" onclick={() => undelete(e)}>
+                  Undo
+                </button>
               </td>
             </tr>
           {/each}
@@ -537,9 +542,9 @@
 
       <div class="mt-4 grid grid-cols-2 gap-3">
         <label class="col-span-2 text-sm">
-          <span class="block font-medium dark:text-gray-200"
-            >Norsk <span class="text-red-500">*</span></span
-          >
+          <span class="block font-medium dark:text-gray-200">
+            Norsk <span class="text-red-500">*</span>
+          </span>
           <input
             type="text"
             bind:value={modal.entry.norsk}
@@ -558,9 +563,9 @@
         </label>
 
         <label class="col-span-2 text-sm">
-          <span class="block font-medium dark:text-gray-200"
-            >English <span class="text-red-500">*</span></span
-          >
+          <span class="block font-medium dark:text-gray-200">
+            English <span class="text-red-500">*</span>
+          </span>
           <input
             type="text"
             bind:value={modal.entry.english}
@@ -596,9 +601,9 @@
         </label>
 
         <label class="text-sm">
-          <span class="block font-medium dark:text-gray-200"
-            >Level <span class="text-red-500">*</span></span
-          >
+          <span class="block font-medium dark:text-gray-200">
+            Level <span class="text-red-500">*</span>
+          </span>
           <select
             bind:value={modal.entry.level}
             class="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"
@@ -610,9 +615,9 @@
         </label>
 
         <label class="text-sm">
-          <span class="block font-medium dark:text-gray-200"
-            >Part of speech <span class="text-red-500">*</span></span
-          >
+          <span class="block font-medium dark:text-gray-200">
+            Part of speech <span class="text-red-500">*</span>
+          </span>
           <select
             bind:value={modal.entry.part}
             class="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"
@@ -624,9 +629,9 @@
         </label>
 
         <label class="col-span-2 text-sm">
-          <span class="block font-medium dark:text-gray-200"
-            >Category <span class="text-red-500">*</span></span
-          >
+          <span class="block font-medium dark:text-gray-200">
+            Category <span class="text-red-500">*</span>
+          </span>
           <select
             bind:value={modal.entry.category}
             class="mt-1 w-full rounded border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white"

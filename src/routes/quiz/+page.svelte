@@ -803,9 +803,9 @@
             class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
           >
             {m.quiz_label_category()}
-            {#if isPlus}<span class="font-normal text-gray-400"
-                >{m.quiz_label_category_optional()}</span
-              >{/if}
+            {#if isPlus}<span class="font-normal text-gray-400">
+                {m.quiz_label_category_optional()}
+              </span>{/if}
           </label>
           {#if isPlus}
             <!-- Plus: full category select -->
@@ -1198,8 +1198,9 @@
         {#if current.entry.sense}
           <span
             class="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-700 dark:text-gray-300"
-            >{current.entry.sense}</span
           >
+            {current.entry.sense}
+          </span>
         {/if}
         <SpeakButton word={current.entry.norsk} label={m.speak_pronounce_word()} />
         <span class="text-xs text-gray-600 dark:text-gray-300">
@@ -1214,8 +1215,9 @@
             {current.before}<mark
               data-testid="cloze-highlight"
               class="rounded bg-indigo-100 px-1 font-semibold text-indigo-900 not-italic dark:bg-indigo-800/50 dark:text-indigo-100"
-              >{current.answer}</mark
-            >{current.after}
+            >
+              {current.answer}
+            </mark>{current.after}
           {:else}
             {current.entry.example}
           {/if}
@@ -1280,9 +1282,9 @@
               <p class="font-medium text-gray-800 dark:text-gray-100">
                 {result.question.entry.norsk}
                 {#if result.question.entry.sense}
-                  <span class="text-xs font-normal text-gray-500 dark:text-gray-400"
-                    >({result.question.entry.sense})</span
-                  >
+                  <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
+                    ({result.question.entry.sense})
+                  </span>
                 {/if}
                 <span class="ml-1 font-normal text-gray-600 dark:text-gray-300">
                   — {entryIsMonolingual(result.question.entry)
@@ -1347,9 +1349,9 @@
             class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
           >
             {m.quiz_label_category()}
-            {#if isPlus}<span class="font-normal text-gray-400"
-                >{m.quiz_label_category_optional()}</span
-              >{/if}
+            {#if isPlus}<span class="font-normal text-gray-400">
+                {m.quiz_label_category_optional()}
+              </span>{/if}
           </label>
           {#if isPlus}
             <select

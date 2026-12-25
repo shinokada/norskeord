@@ -23,8 +23,10 @@
           </span>
           {#if nav.prev.sectionId}<span
               class="text-gray-500 tabular-nums dark:text-gray-400"
-              data-testid="topic-prev-section">{nav.prev.sectionId}</span
-            >{/if}
+              data-testid="topic-prev-section"
+            >
+              {nav.prev.sectionId}
+            </span>{/if}
           {nav.prev.title}
         </a>
       {:else}
@@ -41,8 +43,10 @@
           </span>
           {#if nav.next.sectionId}<span
               class="text-gray-500 tabular-nums dark:text-gray-400"
-              data-testid="topic-next-section">{nav.next.sectionId}</span
-            >{/if}
+              data-testid="topic-next-section"
+            >
+              {nav.next.sectionId}
+            </span>{/if}
           {nav.next.title}
         </a>
       {/if}

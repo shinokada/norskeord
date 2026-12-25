@@ -245,9 +245,9 @@
                 {row.sectionId ?? ''}
               </span>
             {/if}
-            <span aria-hidden="true" class="pointer-events-none relative z-[1] shrink-0 text-xs"
-              >🔒</span
-            >
+            <span aria-hidden="true" class="pointer-events-none relative z-[1] shrink-0 text-xs">
+              🔒
+            </span>
             <span
               class="pointer-events-none relative z-[1] min-w-0 flex-1 truncate text-xs font-medium text-gray-700 group-hover:text-blue-600 dark:text-gray-300 dark:group-hover:text-blue-400"
               title={row.label}

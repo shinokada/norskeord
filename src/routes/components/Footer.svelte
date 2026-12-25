@@ -41,8 +41,9 @@
         <a
           href="/"
           class="font-norse text-xl font-bold text-gray-900 visited:text-gray-900 dark:font-normal dark:text-white dark:visited:text-white"
-          >{m.norskeord()}</a
         >
+          {m.norskeord()}
+        </a>
         <p class="mt-1 text-xs text-gray-800 dark:text-gray-300">
           {m.footer_tagline()}
         </p>
@@ -62,8 +63,9 @@
               <a
                 href={page.link}
                 class="text-sm text-gray-800 visited:text-gray-800 hover:text-gray-900 dark:text-gray-200 dark:visited:text-gray-200 dark:hover:text-white"
-                >{page.name}</a
               >
+                {page.name}
+              </a>
             </li>
           {/each}
         </ul>
@@ -82,8 +84,9 @@
               <a
                 href={page.link}
                 class="text-sm text-gray-800 visited:text-gray-800 hover:text-gray-900 dark:text-gray-200 dark:visited:text-gray-200 dark:hover:text-white"
-                >{page.name()}</a
               >
+                {page.name()}
+              </a>
             </li>
           {/each}
         </ul>
@@ -102,8 +105,9 @@
               <a
                 href={page.link}
                 class="text-sm text-gray-800 visited:text-gray-800 hover:text-gray-900 dark:text-gray-200 dark:visited:text-gray-200 dark:hover:text-white"
-                >{page.name()}</a
               >
+                {page.name()}
+              </a>
             </li>
           {/each}
         </ul>
@@ -122,8 +126,9 @@
               <a
                 href={page.link}
                 class="text-sm text-gray-800 visited:text-gray-800 hover:text-gray-900 dark:text-gray-200 dark:visited:text-gray-200 dark:hover:text-white"
-                >{page.name()}</a
               >
+                {page.name()}
+              </a>
             </li>
           {/each}
         </ul>

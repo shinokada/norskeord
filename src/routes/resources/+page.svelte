@@ -158,9 +158,9 @@
             >
               {resource.name}
             </p>
-            <span class="ml-3 shrink-0 text-gray-700 group-hover:text-blue-400 dark:text-gray-300"
-              >↗</span
-            >
+            <span class="ml-3 shrink-0 text-gray-700 group-hover:text-blue-400 dark:text-gray-300">
+              ↗
+            </span>
           </a>
         {/each}
       </div>
@@ -176,8 +176,9 @@
       <a
         href="/contact"
         class="text-blue-500 underline hover:text-blue-700 dark:hover:text-blue-300"
-        >{m.resources_footer_contact_link()}</a
       >
+        {m.resources_footer_contact_link()}
+      </a>
       {m.resources_footer_text_suffix()}
     </p>
   </div>

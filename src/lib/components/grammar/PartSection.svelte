@@ -33,8 +33,10 @@
     </h2>
     <span
       aria-hidden="true"
-      class="text-gray-600 transition-transform group-open:rotate-180 dark:text-gray-300">▾</span
+      class="text-gray-600 transition-transform group-open:rotate-180 dark:text-gray-300"
     >
+      ▾
+    </span>
   </summary>
   <div class="mt-3 grid gap-4 sm:grid-cols-2">
     {@render children()}

@@ -712,8 +712,9 @@
           <a
             href="/plus"
             class="ml-1 font-semibold underline underline-offset-2 hover:text-indigo-800 dark:hover:text-indigo-200"
-            >{m.stats_sync_upsell_cta()}</a
           >
+            {m.stats_sync_upsell_cta()}
+          </a>
         </p>
       {/if}
     </div>
@@ -778,8 +779,10 @@
         <span
           class="font-semibold {totalDueToday > 0
             ? 'text-red-600 dark:text-red-400'
-            : 'text-gray-500 dark:text-gray-400'}">{totalDueToday}</span
+            : 'text-gray-500 dark:text-gray-400'}"
         >
+          {totalDueToday}
+        </span>
       </p>
       <div
         class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-4"
@@ -899,15 +902,17 @@
             <a
               href="/my-progress/grammar"
               class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-              >{m.stats_all_grammar_topics()}</a
             >
+              {m.stats_all_grammar_topics()}
+            </a>
           {/if}
           {#if activeTabDue > dueByLevel[activeLevel]}
             <a
               href={activeReviewAllHref}
               class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-              >{m.stats_study_all_due({ count: activeTabDue })}</a
             >
+              {m.stats_study_all_due({ count: activeTabDue })}
+            </a>
           {/if}
           {#if dueByLevel[activeLevel] > 0}
             <a
