@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Profile } from '$lib/server/profile';
-  import * as m from '$lib/paraglide/messages.js';
-  import { toast } from '$lib/stores/toast.svelte';
+  import type { Profile } from '#lib/server/profile.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import { toast } from '#lib/stores/toast.svelte.ts';
 
   let {
     profile,

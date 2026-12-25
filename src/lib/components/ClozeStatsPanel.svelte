@@ -12,9 +12,13 @@
   Accuracy shows "–" until QUIZ_MIN_ANSWERS_FOR_ACCURACY answers, the same rule as Words.
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import { quizAccuracy, QUIZ_MIN_ANSWERS_FOR_ACCURACY, type QuizSummary } from '$lib/quiz-stats';
-  import type { ClozeLevelRows, ClozeStatRow } from '$lib/cloze-stats';
+  import * as m from '#lib/paraglide/messages.js';
+  import {
+    quizAccuracy,
+    QUIZ_MIN_ANSWERS_FOR_ACCURACY,
+    type QuizSummary
+  } from '#lib/quiz-stats.ts';
+  import type { ClozeLevelRows, ClozeStatRow } from '#lib/cloze-stats.ts';
 
   interface Props {
     /** Sentences stats for the selected level. */

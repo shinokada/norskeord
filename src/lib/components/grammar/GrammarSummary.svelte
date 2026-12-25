@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import type { GrammarQuestion } from '$lib/types';
-  import * as m from '$lib/paraglide/messages';
-  import { optionOrder } from '$lib/grammar/option-order';
-  import { checkCelebration } from '$lib/celebrations.svelte';
+  import type { GrammarQuestion } from '#lib/types.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import { optionOrder } from '#lib/grammar/option-order.ts';
+  import { checkCelebration } from '#lib/celebrations.svelte.ts';
 
   interface GrammarResult {
     question: GrammarQuestion;

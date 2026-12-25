@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Badge } from 'flowbite-svelte';
   import type { PageData } from './$types';
-  import * as m from '$lib/paraglide/messages.js';
-  import { cefrLevels, cefrColors } from '$lib/blog';
+  import * as m from '#lib/paraglide/messages.js';
+  import { cefrLevels, cefrColors } from '#lib/blog.ts';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -22,7 +22,7 @@
   const searchTerm = $derived(searchQuery.trim().toLowerCase());
 
   function updateParam(key: string, value: string | null) {
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     if (value) {
       url.searchParams.set(key, value);
     } else {
@@ -30,9 +30,8 @@
     }
     const query = url.searchParams.toString();
     goto(resolve(query ? `/blog?${query}` : '/blog'), {
-      replaceState: true,
-      keepFocus: true,
-      noScroll: true
+      replace: true,
+      reset: false
     });
   }
 
@@ -113,7 +112,7 @@
 
   function clearFilters() {
     searchQuery = '';
-    goto(resolve('/blog'), { replaceState: true, keepFocus: true, noScroll: true });
+    goto(resolve('/blog'), { replace: true, reset: false });
     visibleCount = PAGE_SIZE;
   }
 

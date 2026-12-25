@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { buildLocalStudyDays, getStreakFromStudyDays, todayLocalDate } from './progress';
-import type { CardProgress } from '$lib/types';
+import type { CardProgress } from '#lib/types.ts';
 
 // progress.ts imports the Supabase client; these tests never touch it.
-vi.mock('$lib/supabase', () => ({ supabase: {} }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: {} }));
 
 // Free/guest users have no study_days table: their streak and activity chart are derived from
 // lastSeen (vocab + grammar) and lastAttempt (quiz stats). A multiple-choice quiz answer on a

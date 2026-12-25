@@ -15,10 +15,10 @@
  */
 
 import type { RequestHandler } from './$types';
-import type { CEFRLevel, GrammarQuestion } from '$lib/types';
-import { grammarLevelLoaders } from '$lib/grammar/level-loader';
-import { questionsForPlan } from '$lib/grammar/gated-questions';
-import { recordContentUsage, shouldBlock, rateLimitedResponse } from '$lib/server/content-usage';
+import type { CEFRLevel, GrammarQuestion } from '#lib/types.ts';
+import { grammarLevelLoaders } from '#lib/grammar/level-loader.ts';
+import { questionsForPlan } from '#lib/grammar/gated-questions.ts';
+import { recordContentUsage, shouldBlock, rateLimitedResponse } from '#lib/server/content-usage.ts';
 
 // A chapter has a handful of topics; this only guards against abuse.
 const MAX_TOPICS = 100;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GrammarTopic } from '$lib/types';
+import type { GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_TAXONOMY, chapterBySlug } from './taxonomy';
 import { chapterScope, dueInScope } from './review-scope';
 

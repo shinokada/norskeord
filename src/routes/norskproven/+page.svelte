@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { removeHyphensAndCapitalize } from '$lib/utils';
-  import * as m from '$lib/paraglide/messages.js';
+  import { removeHyphensAndCapitalize } from '#lib/utils.ts';
+  import * as m from '#lib/paraglide/messages.js';
   import { page } from '$app/state';
-  import { isFreeTest, isPlusCategory } from '$lib/access';
+  import { isFreeTest, isPlusCategory } from '#lib/access.ts';
   import { Tooltip } from 'flowbite-svelte';
-  import TrialModal from '$lib/components/TrialModal.svelte';
+  import TrialModal from '#lib/components/TrialModal.svelte';
 
   const plan = $derived(page.data.plan);
   let isPlus = $derived(plan === 'plus');

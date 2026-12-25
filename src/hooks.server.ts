@@ -1,13 +1,12 @@
 import { sequence } from '@sveltejs/kit/hooks';
-import { getTextDirection } from '$lib/paraglide/runtime';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import { createSupabaseServerClient } from '$lib/server/supabase';
-import { isCacheExcluded } from '$lib/server/edge-cache';
-import { hasSupabaseSession } from '$lib/server/supabase-session';
-import { deriveTrialFlags } from '$lib/trial';
-import { legacyGrammarRedirect } from '$lib/grammar/legacy-redirects';
-import type { Handle } from '@sveltejs/kit';
-// hooks.server.ts
+import { getTextDirection } from '#lib/paraglide/runtime.js';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { createSupabaseServerClient } from '#lib/server/supabase.ts';
+import { isCacheExcluded } from '#lib/server/edge-cache.ts';
+import { hasSupabaseSession } from '#lib/server/supabase-session.ts';
+import { deriveTrialFlags } from '#lib/trial.ts';
+import { legacyGrammarRedirect } from '#lib/grammar/legacy-redirects.ts';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 
 // Derives "sb-<project-ref>-auth-token" from the Supabase URL.
@@ -179,9 +178,7 @@ const originalHandle: Handle = async ({ event, resolve }) => {
 };
 
 const handleParaglide: Handle = ({ event, resolve }) =>
-  paraglideMiddleware(event.request, ({ request, locale }) => {
-    event.request = request;
-
+  paraglideMiddleware(event.request, ({ locale }) => {
     return resolve(event, {
       transformPageChunk: ({ html }) =>
         html

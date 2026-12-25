@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { applyAction, deserialize } from '$app/forms';
   import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
   import type { PageData, ActionData } from './$types';
 
   let { data, form }: { data: PageData; form: ActionData } = $props();

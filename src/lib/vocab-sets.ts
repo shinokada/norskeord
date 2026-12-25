@@ -13,8 +13,8 @@
 //
 // Unlike grammar (grammar/sets.ts), set names are not stored: every set is "Del N", the same
 // in every language, so there are no message keys.
-import type { CEFRLevel } from '$lib/types';
-import vocabSetIndex from '$lib/data/vocab-set-index.json';
+import type { CEFRLevel } from '#lib/types.ts';
+import vocabSetIndex from '#lib/data/vocab-set-index.json';
 
 /** level -> category -> set number -> ids, in source-file order. Only categories with sets. */
 export type VocabSetIndex = Record<CEFRLevel, Record<string, Record<string, string[]>>>;

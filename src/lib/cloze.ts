@@ -8,17 +8,17 @@
 // functions. The existing Words quiz (`quiz.ts`) is not changed; this file only imports
 // helpers from it.
 
-import type { VocabEntry, CardProgress, FlashcardLanguage, FSRSRating } from '$lib/types';
-import { getTranslation, getExampleTranslation } from '$lib/vocab-helpers';
-import { vocabKey } from '$lib/progress';
-import { spaceSiblings } from '$lib/sibling-spacing';
+import type { VocabEntry, CardProgress, FlashcardLanguage, FSRSRating } from '#lib/types.ts';
+import { getTranslation, getExampleTranslation } from '#lib/vocab-helpers.ts';
+import { vocabKey } from '#lib/progress.ts';
+import { spaceSiblings } from '#lib/sibling-spacing.ts';
 import {
   bareLemma,
   isB1MonolingualEligible,
   isMonolingualLevel,
   isQuizable,
   siblingKey
-} from '$lib/quiz';
+} from '#lib/quiz.ts';
 
 // ── Data ─────────────────────────────────────────────────────────────────────────────────
 

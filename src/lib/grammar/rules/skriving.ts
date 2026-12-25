@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/skriving.ts
 // Rules for chapter 21 · Skriving (Part 4). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const SKRIVING_RULES: Record<string, GrammarRule> = {
   kommaregler: {

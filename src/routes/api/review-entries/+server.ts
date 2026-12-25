@@ -30,10 +30,10 @@
  */
 
 import type { RequestHandler } from './$types';
-import type { VocabEntry, CEFRLevel } from '$lib/types';
-import { resolveEntry } from '$lib/content-lookup';
-import { isPlusOnlyEntry } from '$lib/access';
-import { recordContentUsage, shouldBlock, rateLimitedResponse } from '$lib/server/content-usage';
+import type { VocabEntry, CEFRLevel } from '#lib/types.ts';
+import { resolveEntry } from '#lib/content-lookup.ts';
+import { isPlusOnlyEntry } from '#lib/access.ts';
+import { recordContentUsage, shouldBlock, rateLimitedResponse } from '#lib/server/content-usage.ts';
 
 interface ReviewEntriesRequest {
   ids: string[];
@@ -54,24 +54,24 @@ interface ReviewEntriesRequest {
 // import() keeps these out of the client bundle; only the files a given
 // request's levels actually touch get loaded.
 const vocabLoaders: Record<CEFRLevel, () => Promise<{ default: VocabEntry[] }>> = {
-  A1: () => import('$lib/data/vocab-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  A2: () => import('$lib/data/vocab-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B1: () => import('$lib/data/vocab-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B2: () => import('$lib/data/vocab-b2.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  C: () => import('$lib/data/vocab-c.json') as unknown as Promise<{ default: VocabEntry[] }>
+  A1: () => import('#lib/data/vocab-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  A2: () => import('#lib/data/vocab-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B1: () => import('#lib/data/vocab-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B2: () => import('#lib/data/vocab-b2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  C: () => import('#lib/data/vocab-c.json') as unknown as Promise<{ default: VocabEntry[] }>
 };
 
 // A1–B2 uttrykk decks. C has no separate uttrykk file keyed by level — see
 // uttrykkCLoader below.
 const uttrykkLoaders: Partial<Record<CEFRLevel, () => Promise<{ default: VocabEntry[] }>>> = {
-  A1: () => import('$lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  A2: () => import('$lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B1: () => import('$lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B2: () => import('$lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
+  A1: () => import('#lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  A2: () => import('#lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B1: () => import('#lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B2: () => import('#lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
 };
 
 const uttrykkCLoader = () =>
-  import('$lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
+  import('#lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
 
 // Two separate bounds:
 // - MAX_RAW_IDS guards against a pathological payload before any filtering

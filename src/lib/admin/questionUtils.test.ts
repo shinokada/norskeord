@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { generateId, validateQuestion, blankQuestion } from './questionUtils';
-import type { GrammarQuestion, GrammarTopic } from '$lib/types';
+import type { GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────
 

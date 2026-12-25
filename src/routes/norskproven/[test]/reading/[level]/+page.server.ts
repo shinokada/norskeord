@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { loadNorskprovenPage } from '$lib/server/norskproven-sources';
+import { loadNorskprovenPage } from '#lib/server/norskproven-sources.ts';
 
 export const ssr = false;
 

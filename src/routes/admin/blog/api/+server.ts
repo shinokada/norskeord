@@ -1,15 +1,15 @@
 import { json, error } from '@sveltejs/kit';
 import { BLOG_POSTS_DIR, ADMIN_EMAIL } from '$app/env/private';
-import { listDirectory, readTextFile } from '$lib/admin/github';
-import { commitFiles, type FileChange } from '$lib/admin/githubTree';
+import { listDirectory, readTextFile } from '#lib/admin/github.ts';
+import { commitFiles, type FileChange } from '#lib/admin/githubTree.ts';
 import {
   parsePostFile,
   serializePostFile,
   validatePost,
   filenameForSlug
-} from '$lib/admin/blogUtils';
+} from '#lib/admin/blogUtils.ts';
 import type { RequestHandler } from './$types';
-import type { PostMeta } from '$lib/blog';
+import type { PostMeta } from '#lib/blog.ts';
 
 const POSTS_DIR = BLOG_POSTS_DIR ?? 'src/lib/posts';
 

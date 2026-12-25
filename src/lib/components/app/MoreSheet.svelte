@@ -13,7 +13,7 @@
   import { Drawer } from 'flowbite-svelte';
   import { afterNavigate } from '$app/navigation';
   import MoreMenu from './MoreMenu.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 

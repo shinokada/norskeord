@@ -22,8 +22,8 @@
 // server only: by the time a component calls them, the entries have already been
 // downloaded. `quizPoolSize` works on counts, not content, so the page uses it too.
 
-import type { CEFRLevel, VocabEntry } from '$lib/types';
-import { isFreeQuizCategory, isPlusOnlyEntry } from '$lib/access';
+import type { CEFRLevel, VocabEntry } from '#lib/types.ts';
+import { isFreeQuizCategory, isPlusOnlyEntry } from '#lib/access.ts';
 
 export type QuizEntryType = 'vocab' | 'uttrykk';
 
@@ -77,9 +77,9 @@ export interface QuizPayload {
 const LEVEL_ORDER: readonly CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C'];
 
 /**
- * Same rule as `isQuizable` in `$lib/quiz`: B2 and C questions are monolingual, so an
+ * Same rule as `isQuizable` in `#lib/quiz.ts`: B2 and C questions are monolingual, so an
  * entry there needs a `definition`. Repeated here so server code does not have to
- * import `$lib/quiz` (which pulls in the Supabase client); `quiz-gate.test.ts` checks
+ * import `#lib/quiz.ts` (which pulls in the Supabase client); `quiz-gate.test.ts` checks
  * the two agree on every real entry.
  */
 export function isQuizableEntry(entry: Pick<VocabEntry, 'level' | 'definition'>): boolean {
@@ -165,8 +165,8 @@ export function selectQuizEntries(
 
 // ── Sentences (typed cloze) payload ────────────────────────────────────────────────────────────
 // ai-docs/implementation/cloze-quiz.md, Phase 2. Declared here, not imported from
-// `$lib/cloze`, for the same reason `isQuizableEntry` is repeated above: `$lib/cloze`
-// imports `$lib/quiz`, which pulls in the Supabase client.
+// `#lib/cloze.ts`, for the same reason `isQuizableEntry` is repeated above: `#lib/cloze.ts`
+// imports `#lib/quiz.ts`, which pulls in the Supabase client.
 
 /** One sidecar item: `before + answer + after` is the entry's `example`. */
 export interface ClozeItemData {

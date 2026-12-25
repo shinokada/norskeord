@@ -16,10 +16,10 @@
    * Callers decide whether to show it (`trialOffered` in $lib/trial).
    */
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { syncLocalProgressToPlus } from '$lib/plus-sync';
-  import { TRIAL_START_EVENT, trackEvent } from '$lib/analytics';
-  import { authStore } from '$lib/stores/auth.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { syncLocalProgressToPlus } from '#lib/plus-sync.ts';
+  import { TRIAL_START_EVENT, trackEvent } from '#lib/analytics.ts';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
 
   interface Props {
     /** Same-origin path to load after the trial starts. Default: the current page. */

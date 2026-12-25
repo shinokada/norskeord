@@ -1,11 +1,11 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { setLocale } from '$lib/paraglide/runtime';
-  import * as m from '$lib/paraglide/messages.js';
-  import { syncLocalProgressToPlus } from '$lib/plus-sync';
-  import { adoptLiveProgress } from '$lib/parked-progress';
-  import { validFlashcardPathPattern } from '$lib/utils';
+  import { setLocale } from '#lib/paraglide/runtime.js';
+  import * as m from '#lib/paraglide/messages.js';
+  import { syncLocalProgressToPlus } from '#lib/plus-sync.ts';
+  import { adoptLiveProgress } from '#lib/parked-progress.ts';
+  import { validFlashcardPathPattern } from '#lib/utils.ts';
 
   onMount(async () => {
     // Clear any pending login state from the login page

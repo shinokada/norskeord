@@ -2,10 +2,10 @@
 // Access-control predicates — determines what's free vs Plus-gated.
 // All functions are pure and side-effect free.
 
-import type { CEFRLevel, GrammarTopic, GrammarQuestion } from '$lib/types';
-import { PLUS_CATEGORIES, FREE_QUIZ_CATEGORIES, FREE_GRAMMAR_TOPICS } from '$lib/config';
-import type { UttrykkThemeLevel } from '$lib/config';
-import { isFreeUttrykkTheme } from '$lib/uttrykk-gating';
+import type { CEFRLevel, GrammarTopic, GrammarQuestion } from '#lib/types.ts';
+import { PLUS_CATEGORIES, FREE_QUIZ_CATEGORIES, FREE_GRAMMAR_TOPICS } from '#lib/config.ts';
+import type { UttrykkThemeLevel } from '#lib/config.ts';
+import { isFreeUttrykkTheme } from '#lib/uttrykk-gating.ts';
 
 export function isPlusCategory(level: string, category: string): boolean {
   return PLUS_CATEGORIES.has(`${level.toLowerCase()}/${category}`);

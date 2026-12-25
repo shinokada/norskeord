@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SpeakButton from '$lib/SpeakButton.svelte';
+  import SpeakButton from '#lib/SpeakButton.svelte';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();

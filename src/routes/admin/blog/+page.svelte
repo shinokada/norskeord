@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { PostMeta, DeckLink } from '$lib/blog';
+  import type { PostMeta, DeckLink } from '#lib/blog.ts';
   import {
     validatePost,
     blankPost,
     isValidSlug,
     CANONICAL_TAGS,
     type CanonicalTag
-  } from '$lib/admin/blogUtils';
-  import type { ReviewState } from '$lib/admin/reviewState';
+  } from '#lib/admin/blogUtils.ts';
+  import type { ReviewState } from '#lib/admin/reviewState.ts';
 
   interface AdminPost {
     filename: string;

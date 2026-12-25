@@ -5,7 +5,7 @@
   /my-progress. Renders nothing when the count is 0 or missing.
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     count?: number;

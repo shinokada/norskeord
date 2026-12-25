@@ -4,19 +4,19 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isQuizableEntry } from '$lib/quiz-gate';
-import type { CEFRLevel } from '$lib/types';
+import { isQuizableEntry } from '#lib/quiz-gate.ts';
+import type { CEFRLevel } from '#lib/types.ts';
 
-import vocabA1 from '$lib/data/vocab-a1.json';
-import vocabA2 from '$lib/data/vocab-a2.json';
-import vocabB1 from '$lib/data/vocab-b1.json';
-import vocabB2 from '$lib/data/vocab-b2.json';
-import vocabC from '$lib/data/vocab-c.json';
-import uttrykkA1 from '$lib/data/uttrykk-a1.json';
-import uttrykkA2 from '$lib/data/uttrykk-a2.json';
-import uttrykkB1 from '$lib/data/uttrykk-b1.json';
-import uttrykkB2 from '$lib/data/uttrykk-b2.json';
-import uttrykkC from '$lib/data/uttrykk-c.json';
+import vocabA1 from '#lib/data/vocab-a1.json';
+import vocabA2 from '#lib/data/vocab-a2.json';
+import vocabB1 from '#lib/data/vocab-b1.json';
+import vocabB2 from '#lib/data/vocab-b2.json';
+import vocabC from '#lib/data/vocab-c.json';
+import uttrykkA1 from '#lib/data/uttrykk-a1.json';
+import uttrykkA2 from '#lib/data/uttrykk-a2.json';
+import uttrykkB1 from '#lib/data/uttrykk-b1.json';
+import uttrykkB2 from '#lib/data/uttrykk-b2.json';
+import uttrykkC from '#lib/data/uttrykk-c.json';
 
 // scripts/build-cloze-sidecars.mjs writes the cloze-*.json sidecars
 // (ai-docs/implementation/cloze-quiz.md, Phase 0). These tests fail when a sidecar is

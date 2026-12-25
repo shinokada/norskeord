@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { VocabEntry, PartOfSpeech } from '$lib/types';
-  import type { ReviewState } from '$lib/admin/reviewState';
+  import type { VocabEntry, PartOfSpeech } from '#lib/types.ts';
+  import type { ReviewState } from '#lib/admin/reviewState.ts';
 
   type DraftEntry = VocabEntry & { _status?: 'added' | 'edited' | 'deleted'; _key: string };
 

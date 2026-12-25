@@ -4,15 +4,15 @@ import { flushSync } from 'svelte';
 
 // `celebrations.svelte.ts` imports the browser Supabase client and the progress loaders. The
 // overlay only needs its state, so they are replaced here.
-vi.mock('$lib/supabase', () => ({ supabase: {} }));
-vi.mock('$lib/progress', () => ({
+vi.mock('#lib/supabase.ts', () => ({ supabase: {} }));
+vi.mock('#lib/progress.ts', () => ({
   buildLocalStudyDays: vi.fn(),
   getStreakFromStudyDays: vi.fn(),
   loadGrammarProgressMap: vi.fn(),
   loadProgressMap: vi.fn(),
   todayLocalDate: vi.fn()
 }));
-vi.mock('$lib/quiz-stats', () => ({ loadQuizStatsOrNull: vi.fn() }));
+vi.mock('#lib/quiz-stats.ts', () => ({ loadQuizStatsOrNull: vi.fn() }));
 
 // `afterNavigate` is captured so a test can call it the way SvelteKit would.
 const nav = vi.hoisted(() => ({
@@ -24,7 +24,7 @@ vi.mock('$app/navigation', () => ({
   }
 }));
 
-vi.mock('$lib/paraglide/messages.js', () => ({
+vi.mock('#lib/paraglide/messages.js', () => ({
   celebration_streak_title: () => 'Congratulations!',
   celebration_streak_body: ({ count }: { count: number }) => `${count} days in a row.`,
   celebration_plus_title: () => 'Thank you!',
@@ -32,7 +32,7 @@ vi.mock('$lib/paraglide/messages.js', () => ({
   celebration_dismiss: () => 'Close'
 }));
 
-const { celebrationState, dismissCelebration } = await import('$lib/celebrations.svelte');
+const { celebrationState, dismissCelebration } = await import('#lib/celebrations.svelte.ts');
 const { default: CelebrationOverlay } = await import('./CelebrationOverlay.svelte');
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';

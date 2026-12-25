@@ -30,7 +30,7 @@ import {
   subscriptionValidUntil,
   type LemonSqueezyWebhookPayload,
   type SubscriptionStatus
-} from '$lib/server/lemonsqueezy';
+} from '#lib/server/lemonsqueezy.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

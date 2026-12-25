@@ -32,27 +32,27 @@
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import type { CardProgress, CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+  import type { CardProgress, CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
   import {
     loadGrammarProgressMap,
     loadGrammarProgressFromSupabase,
     saveGrammarProgress,
     getDueGrammarItems,
     countDueToday
-  } from '$lib/progress';
-  import { gradeGrammarAnswer } from '$lib/grammar/session';
-  import { resolveGrammarQuestion } from '$lib/grammar/id-index';
-  import { chapterScope, dueInScope } from '$lib/grammar/review-scope';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
-  import * as m from '$lib/paraglide/messages';
-  import FillQuestion from '$lib/components/grammar/FillQuestion.svelte';
-  import OrderQuestion from '$lib/components/grammar/OrderQuestion.svelte';
-  import TransformQuestion from '$lib/components/grammar/TransformQuestion.svelte';
-  import MinimalPairQuestion from '$lib/components/grammar/MinimalPairQuestion.svelte';
-  import MultipleChoiceQuestion from '$lib/components/grammar/MultipleChoiceQuestion.svelte';
-  import PunctuationQuestion from '$lib/components/grammar/PunctuationQuestion.svelte';
-  import AnswerReveal from '$lib/components/grammar/AnswerReveal.svelte';
-  import GrammarSummary from '$lib/components/grammar/GrammarSummary.svelte';
+  } from '#lib/progress.ts';
+  import { gradeGrammarAnswer } from '#lib/grammar/session.ts';
+  import { resolveGrammarQuestion } from '#lib/grammar/id-index.ts';
+  import { chapterScope, dueInScope } from '#lib/grammar/review-scope.ts';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import FillQuestion from '#lib/components/grammar/FillQuestion.svelte';
+  import OrderQuestion from '#lib/components/grammar/OrderQuestion.svelte';
+  import TransformQuestion from '#lib/components/grammar/TransformQuestion.svelte';
+  import MinimalPairQuestion from '#lib/components/grammar/MinimalPairQuestion.svelte';
+  import MultipleChoiceQuestion from '#lib/components/grammar/MultipleChoiceQuestion.svelte';
+  import PunctuationQuestion from '#lib/components/grammar/PunctuationQuestion.svelte';
+  import AnswerReveal from '#lib/components/grammar/AnswerReveal.svelte';
+  import GrammarSummary from '#lib/components/grammar/GrammarSummary.svelte';
 
   const LEVELS: readonly CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C'];
 

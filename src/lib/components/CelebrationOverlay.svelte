@@ -14,8 +14,8 @@
    * - Closes on tap, on Escape, after about 6 seconds, and on the next client-side navigation.
    */
   import { afterNavigate } from '$app/navigation';
-  import { celebrationState, dismissCelebration } from '$lib/celebrations.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import { celebrationState, dismissCelebration } from '#lib/celebrations.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   type ConfettiComponent = typeof import('svelte-confetti').Confetti;
 

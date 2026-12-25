@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/setningsledd.ts
 // Rules for chapter 1 · Setningsledd (Part 1). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const SETNINGSLEDD_RULES: Record<string, GrammarRule> = {
   'sammensatt-verbtid': {

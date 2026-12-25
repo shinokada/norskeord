@@ -11,7 +11,7 @@
  * In development / testing, pass the always-pass test secret:
  *   TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
  *
- * The secret is read through `$env/dynamic/private`, not `process.env`: SvelteKit loads
+ * The secret is read through `$app/env/private`, not `process.env`: SvelteKit loads
  * `.env` / `.env.local` into it under `vite dev` and `vite preview`, while a bare
  * `process.env` read is empty there (so preview, which runs with NODE_ENV=production,
  * rejected every login with "Bot check failed"). On Vercel both read the same variables.

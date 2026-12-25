@@ -19,7 +19,7 @@ function makeCookies() {
 
 const mockInsert = vi.fn();
 
-vi.mock('$lib/server/supabase', () => ({
+vi.mock('#lib/server/supabase.ts', () => ({
   createSupabaseServerClient: () => ({
     from: () => ({ insert: mockInsert })
   })

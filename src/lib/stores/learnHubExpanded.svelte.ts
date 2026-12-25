@@ -18,7 +18,7 @@
  * expand state.
  *
  * Usage:
- *   import { learnHubExpanded } from '$lib/stores/learnHubExpanded.svelte';
+ *   import { learnHubExpanded } from '#lib/stores/learnHubExpanded.svelte.ts';
  *
  *   let uttrykkExpanded = $derived(learnHubExpanded.get('uttrykk', data.level));
  *   // ...

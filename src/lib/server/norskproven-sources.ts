@@ -1,6 +1,6 @@
 // src/lib/server/norskproven-sources.ts
 // Loads a Norskprøven practice test on the server only
-// (ai-docs/implementation/norskproven-server-gating.md). `$lib/server` modules cannot
+// (ai-docs/implementation/norskproven-server-gating.md). `#lib/server` modules cannot
 // be imported by browser code, so none of this content can end up in a client chunk.
 //
 // The three practice pages (reading, writing, oral) used to import these files in the
@@ -12,8 +12,8 @@
 // cache keeps it after that.
 
 import { redirect } from '@sveltejs/kit';
-import { isFreeTest } from '$lib/access';
-import type { NorskprovenData } from '$lib/types';
+import { isFreeTest } from '#lib/access.ts';
+import type { NorskprovenData } from '#lib/types.ts';
 
 export type NorskprovenLevel = 'A2' | 'B1';
 export type NorskprovenTest = '1' | '2' | '3';
@@ -22,14 +22,14 @@ type Loader = () => Promise<{ default: unknown }>;
 
 const LOADERS: Record<NorskprovenLevel, Record<NorskprovenTest, Loader>> = {
   A2: {
-    '1': () => import('$lib/data/norskproven-a2-1.json'),
-    '2': () => import('$lib/data/norskproven-a2-2.json'),
-    '3': () => import('$lib/data/norskproven-a2-3.json')
+    '1': () => import('#lib/data/norskproven-a2-1.json'),
+    '2': () => import('#lib/data/norskproven-a2-2.json'),
+    '3': () => import('#lib/data/norskproven-a2-3.json')
   },
   B1: {
-    '1': () => import('$lib/data/norskproven-b1-1.json'),
-    '2': () => import('$lib/data/norskproven-b1-2.json'),
-    '3': () => import('$lib/data/norskproven-b1-3.json')
+    '1': () => import('#lib/data/norskproven-b1-1.json'),
+    '2': () => import('#lib/data/norskproven-b1-2.json'),
+    '3': () => import('#lib/data/norskproven-b1-3.json')
   }
 };
 

@@ -1,4 +1,4 @@
-import { parsePosts, type RawPostModule } from '$lib/blog';
+import { parsePosts, type RawPostModule } from '#lib/blog.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async () => {

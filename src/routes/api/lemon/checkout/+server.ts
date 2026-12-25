@@ -20,7 +20,7 @@ import {
   LEMONSQUEEZY_VARIANT_ID_ANNUAL
 } from '$app/env/private';
 import type { RequestHandler } from './$types';
-import { successRedirectUrl } from '$lib/post-payment';
+import { successRedirectUrl } from '#lib/post-payment.ts';
 
 export const POST: RequestHandler = async ({ request, locals, url }) => {
   // 1. Require auth

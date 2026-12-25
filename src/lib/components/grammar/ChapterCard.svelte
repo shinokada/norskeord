@@ -7,11 +7,11 @@
 -->
 <script lang="ts">
   import { Badge } from 'flowbite-svelte';
-  import { cefrColors } from '$lib/blog';
-  import DueBadge from '$lib/components/DueBadge.svelte';
-  import { chapterHref, type ChapterEntry } from '$lib/grammar/overview';
-  import type { CEFRLevel } from '$lib/types';
-  import * as m from '$lib/paraglide/messages';
+  import { cefrColors } from '#lib/blog.ts';
+  import DueBadge from '#lib/components/DueBadge.svelte';
+  import { chapterHref, type ChapterEntry } from '#lib/grammar/overview.ts';
+  import type { CEFRLevel } from '#lib/types.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     entry: ChapterEntry;

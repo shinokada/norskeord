@@ -1,6 +1,6 @@
 // src/lib/grammar/topic-page.test.ts
 import { describe, expect, it } from 'vitest';
-import type { CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
+import type { CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
 import {
   MAX_RELATED,
   TEASER_MAX,

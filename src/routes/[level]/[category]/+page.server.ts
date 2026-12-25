@@ -1,17 +1,17 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { VocabEntry } from '$lib/types';
-import { CATEGORIES_BY_LEVEL } from '$lib/config';
-import { isPlusCategory } from '$lib/access';
-import { isFreeUttrykkTheme } from '$lib/uttrykk-gating';
-import { uttrykkCCategoryCounts } from '$lib/uttrykk-c-stats';
-import type { CEFRLevel } from '$lib/types';
-import type { UttrykkThemeLevel } from '$lib/config';
+import type { VocabEntry } from '#lib/types.ts';
+import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+import { isPlusCategory } from '#lib/access.ts';
+import { isFreeUttrykkTheme } from '#lib/uttrykk-gating.ts';
+import { uttrykkCCategoryCounts } from '#lib/uttrykk-c-stats.ts';
+import type { CEFRLevel } from '#lib/types.ts';
+import type { UttrykkThemeLevel } from '#lib/config.ts';
 import type { MetaProps } from 'runes-meta-tags';
-import { removeHyphensAndCapitalize } from '$lib/utils';
-import { partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
-import { buildTeaser } from '$lib/teaser';
-import { findVocabSet, vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
+import { removeHyphensAndCapitalize } from '#lib/utils.ts';
+import { partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '#lib/vocab-helpers.ts';
+import { buildTeaser } from '#lib/teaser.ts';
+import { findVocabSet, vocabSetIds, vocabSetsFor } from '#lib/vocab-sets.ts';
 
 // ---------------------------------------------------------------------------
 // Vocab loaders — imported server-side so the JSON is never bundled into the
@@ -19,12 +19,12 @@ import { findVocabSet, vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
 // ---------------------------------------------------------------------------
 
 const vocabLoaders: Record<string, () => Promise<{ default: VocabEntry[] }>> = {
-  a1: () => import('$lib/data/vocab-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  a2: () => import('$lib/data/vocab-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  b1: () => import('$lib/data/vocab-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  b2: () => import('$lib/data/vocab-b2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  a1: () => import('#lib/data/vocab-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  a2: () => import('#lib/data/vocab-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  b1: () => import('#lib/data/vocab-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  b2: () => import('#lib/data/vocab-b2.json') as unknown as Promise<{ default: VocabEntry[] }>,
   // C1/C2 were merged into a single combined deck — see vocab-c.json
-  c: () => import('$lib/data/vocab-c.json') as unknown as Promise<{ default: VocabEntry[] }>
+  c: () => import('#lib/data/vocab-c.json') as unknown as Promise<{ default: VocabEntry[] }>
 };
 
 // Full uttrykk decks — gated per-theme (see $lib/uttrykk-gating), not
@@ -33,13 +33,13 @@ const vocabLoaders: Record<string, () => Promise<{ default: VocabEntry[] }>> = {
 // (see the gating check right after groupByTheme() is called, below).
 const uttrykkLoaders: Record<string, () => Promise<{ default: VocabEntry[] }>> = {
   'a1/uttrykk': () =>
-    import('$lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+    import('#lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
   'a2/uttrykk': () =>
-    import('$lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+    import('#lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
   'b1/uttrykk': () =>
-    import('$lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+    import('#lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
   'b2/uttrykk': () =>
-    import('$lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
+    import('#lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
 };
 
 // C-level uttrykk — fixed expressions/idioms, each tagged with a real C
@@ -49,7 +49,7 @@ const uttrykkLoaders: Record<string, () => Promise<{ default: VocabEntry[] }>> =
 // than being folded into vocab-c.json itself (that would misclassify
 // idioms as vocab lemmas — see data-rules/vocab-and-uttrykk-v2.md).
 const uttrykkCLoader = () =>
-  import('$lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
+  import('#lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
 
 // Old C uttrykk category URLs that no longer exist after the split
 // (ai-docs/implementation/uttrykk-category-splits.md). Each was uttrykk-only,

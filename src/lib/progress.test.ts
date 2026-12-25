@@ -12,7 +12,7 @@ import {
   QUIZ_LS_PREFIX,
   clearUserProgress
 } from './progress';
-import type { VocabEntry, GrammarQuestion } from '$lib/types';
+import type { VocabEntry, GrammarQuestion } from '#lib/types.ts';
 
 // ── localStorage mock ─────────────────────────────────────────────────────────
 

@@ -1,5 +1,5 @@
-import { getProfile } from '$lib/server/profile';
-import { postLoginDestination } from '$lib/post-login';
+import { getProfile } from '#lib/server/profile.ts';
+import { postLoginDestination } from '#lib/post-login.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

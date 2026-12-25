@@ -7,11 +7,11 @@
    * is static fake markup, never real data: the blur is cosmetic.
    */
   import { page } from '$app/state';
-  import { Flashcard } from '$lib';
-  import PlusCtas from '$lib/components/PlusCtas.svelte';
-  import { trackEvent, LOCKED_LOGIN_CLICK_EVENT } from '$lib/analytics';
-  import { trialOffered } from '$lib/trial';
-  import * as m from '$lib/paraglide/messages.js';
+  import { Flashcard } from '#lib';
+  import PlusCtas from '#lib/components/PlusCtas.svelte';
+  import { trackEvent, LOCKED_LOGIN_CLICK_EVENT } from '#lib/analytics.ts';
+  import { trialOffered } from '#lib/trial.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     level: string;

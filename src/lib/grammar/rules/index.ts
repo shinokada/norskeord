@@ -1,8 +1,8 @@
 // src/lib/grammar/rules/index.ts
 // Merged grammar rules. One file per taxonomy chapter (see taxonomy.ts); this file
-// re-exports them so `import { GRAMMAR_RULES } from '$lib/grammar/rules'` keeps working.
+// re-exports them so `import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts'` keeps working.
 // Keys must stay unique across chapters: a duplicate would silently override another rule.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 import { SETNINGSLEDD_RULES } from './setningsledd';
 import { HELSETNINGER_RULES } from './helsetninger';
 import { SVAR_RULES } from './svar';

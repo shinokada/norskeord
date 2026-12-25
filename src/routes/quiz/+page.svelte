@@ -2,8 +2,8 @@
   import { onMount, tick, untrack } from 'svelte';
   import { browser } from '$app/env';
   import { page } from '$app/state';
-  import SpeakButton from '$lib/SpeakButton.svelte';
-  import TrialModal from '$lib/components/TrialModal.svelte';
+  import SpeakButton from '#lib/SpeakButton.svelte';
+  import TrialModal from '#lib/components/TrialModal.svelte';
   import {
     buildQuizSession,
     levenshtein,
@@ -15,7 +15,7 @@
     type MultipleChoiceQuestion,
     type FillBlankQuestion,
     type TypeAnswerQuestion
-  } from '$lib/quiz';
+  } from '#lib/quiz.ts';
   import {
     buildClozeSession,
     clozeCountsAsCorrect,
@@ -23,35 +23,35 @@
     gradeClozeAnswer,
     type ClozeOutcome,
     type ClozeQuestion
-  } from '$lib/cloze';
+  } from '#lib/cloze.ts';
   import {
     loadProgressMap,
     loadProgressMapFromSupabase,
     saveProgress,
     recordStudyDay,
     vocabKey
-  } from '$lib/progress';
+  } from '#lib/progress.ts';
   import {
     loadClozeStatsOrNull,
     loadQuizStatsOrNull,
     recordClozeAnswer,
     recordQuizAnswer,
     type QuizStatsMap
-  } from '$lib/quiz-stats';
-  import type { FSRSRating, CardProgress, FlashcardLanguage, VocabEntry } from '$lib/types';
-  import { isFreeQuizCategory } from '$lib/access';
+  } from '#lib/quiz-stats.ts';
+  import type { FSRSRating, CardProgress, FlashcardLanguage, VocabEntry } from '#lib/types.ts';
+  import { isFreeQuizCategory } from '#lib/access.ts';
   import {
     quizPoolSize,
     type ClozePayload,
     type QuizCategoryCount,
     type QuizPayload
-  } from '$lib/quiz-gate';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { shellSession } from '$lib/stores/shellSession.svelte';
-  import { sessionHeader } from '$lib/stores/sessionHeader.svelte';
-  import { getTranslation, getExampleTranslation, categoryLabel } from '$lib/vocab-helpers';
-  import { checkCelebration } from '$lib/celebrations.svelte';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/quiz-gate.ts';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import { shellSession } from '#lib/stores/shellSession.svelte.ts';
+  import { sessionHeader } from '#lib/stores/sessionHeader.svelte.ts';
+  import { getTranslation, getExampleTranslation, categoryLabel } from '#lib/vocab-helpers.ts';
+  import { checkCelebration } from '#lib/celebrations.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { data } = $props();
 
@@ -251,7 +251,7 @@
   // whether a B1 entry is quizzed monolingually (see isB1MonolingualEligible).
   let categoryHasDefinitions = $derived(pool.some((e) => !!e.definition));
 
-  function entryIsMonolingual(entry: import('$lib/types').VocabEntry): boolean {
+  function entryIsMonolingual(entry: import('#lib/types.ts').VocabEntry): boolean {
     return (
       isMonolingualLevel(entry.level) || isB1MonolingualEligible(entry, categoryHasDefinitions)
     );

@@ -13,8 +13,8 @@ import {
   type ClozeItem,
   type ClozeMap
 } from './cloze';
-import type { CardProgress, VocabEntry } from '$lib/types';
-import { vocabKey } from '$lib/progress';
+import type { CardProgress, VocabEntry } from '#lib/types.ts';
+import { vocabKey } from '#lib/progress.ts';
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────────────────
 

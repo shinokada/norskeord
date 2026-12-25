@@ -12,9 +12,9 @@
 // Pure functions only (no I/O), so everything is unit-testable. Not to be
 // confused with $lib/progress.ts (FSRS scheduling + persistence).
 
-import type { CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
-import { progressBucket } from '$lib/stats';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
+import type { CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import { progressBucket } from '#lib/stats.ts';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
 import { resolveGrammarQuestion } from './id-index';
 import {
   GRAMMAR_TAXONOMY,

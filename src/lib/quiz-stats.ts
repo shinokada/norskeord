@@ -1,11 +1,11 @@
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import {
   CLOZE_LS_PREFIX,
   PROGRESS_REQUEST_TIMEOUT_MS,
   QUIZ_LS_PREFIX,
   vocabKey
-} from '$lib/progress';
-import type { CEFRLevel, VocabEntry } from '$lib/types';
+} from '#lib/progress.ts';
+import type { CEFRLevel, VocabEntry } from '#lib/types.ts';
 
 // Lightweight per-word quiz statistics (ai-docs/implementation/quiz-progress.md, Phase 2).
 // Counts only: there is no schedule here. The quiz's FSRS writes still go through
@@ -373,7 +373,7 @@ function emptySummary(): QuizSummary {
 
 /**
  * Totals and a per-level breakdown of a quiz stats map. `resolveLevel` maps a vocab id
- * to its CURRENT level (normally via `resolveEntry` from `$lib/content-lookup`), so
+ * to its CURRENT level (normally via `resolveEntry` from `#lib/content-lookup.ts`), so
  * entries that moved level stay correct. Ids it cannot resolve (entry removed) are
  * left out of every number. Injected, not imported, so the quiz route does not bundle
  * the id-to-location map.

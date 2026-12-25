@@ -5,7 +5,7 @@
 //
 // Pure functions only, so everything is unit-testable.
 
-import type { GrammarTopic } from '$lib/types';
+import type { GrammarTopic } from '#lib/types.ts';
 import { chapterBySlug } from './taxonomy';
 
 /**

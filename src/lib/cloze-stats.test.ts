@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { FREE_QUIZ_CATEGORIES } from '$lib/config';
-import type { CEFRLevel } from '$lib/types';
-import type { ResolvedLocation } from '$lib/free-progress';
-import type { QuizCategoryCount } from '$lib/quiz-gate';
-import type { QuizStat, QuizStatsMap } from '$lib/quiz-stats';
+import { FREE_QUIZ_CATEGORIES } from '#lib/config.ts';
+import type { CEFRLevel } from '#lib/types.ts';
+import type { ResolvedLocation } from '#lib/free-progress.ts';
+import type { QuizCategoryCount } from '#lib/quiz-gate.ts';
+import type { QuizStat, QuizStatsMap } from '#lib/quiz-stats.ts';
 import {
   CLOZE_MASTERED_MIN_ACCURACY,
   CLOZE_MASTERED_MIN_CORRECT,

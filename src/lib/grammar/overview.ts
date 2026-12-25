@@ -15,9 +15,13 @@
 //
 // Pure functions only, so everything is unit-testable.
 
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import { freeGrammarQuestionIds, groupTopicLevelsByAccess, isFreeGrammarTopic } from '$lib/access';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import {
+  freeGrammarQuestionIds,
+  groupTopicLevelsByAccess,
+  isFreeGrammarTopic
+} from '#lib/access.ts';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_RULES } from './rules';
 import { plainSummary } from './summary';
 import {

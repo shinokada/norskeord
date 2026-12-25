@@ -13,8 +13,8 @@
 // server only. Do NOT import it into a component to "gate" client-side: by then
 // the questions have already been downloaded.
 
-import type { GrammarQuestion } from '$lib/types';
-import { freeGrammarQuestionIds } from '$lib/access';
+import type { GrammarQuestion } from '#lib/types.ts';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
 
 /**
  * The questions a visitor with this plan may receive.

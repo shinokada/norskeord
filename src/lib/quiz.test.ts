@@ -9,8 +9,8 @@ import {
   bareLemma,
   fsrsRatingToWrite
 } from './quiz';
-import type { VocabEntry, CardProgress } from '$lib/types';
-import { vocabKey } from '$lib/progress';
+import type { VocabEntry, CardProgress } from '#lib/types.ts';
+import { vocabKey } from '#lib/progress.ts';
 import { createEmptyCard } from 'ts-fsrs';
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────

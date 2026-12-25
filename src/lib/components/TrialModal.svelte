@@ -6,8 +6,8 @@
    * After the start the user stays on the page they were on (TrialButton defaults `next` to it).
    */
   import { Modal } from 'flowbite-svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import TrialButton from '$lib/components/TrialButton.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import TrialButton from '#lib/components/TrialButton.svelte';
 
   interface Props {
     open: boolean;

@@ -5,8 +5,8 @@
    * every state is written out ("Done", "Next", "n of m practised"), so
    * nothing depends on colour alone.
    */
-  import type { StartStep } from '$lib/grammar/start-path';
-  import * as m from '$lib/paraglide/messages';
+  import type { StartStep } from '#lib/grammar/start-path.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     steps: StartStep[];

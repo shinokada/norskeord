@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { safeNext } from '$lib/safe-next';
-  import { getLocale } from '$lib/paraglide/runtime';
-  import TrialButton from '$lib/components/TrialButton.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { safeNext } from '#lib/safe-next.ts';
+  import { getLocale } from '#lib/paraglide/runtime.js';
+  import TrialButton from '#lib/components/TrialButton.svelte';
 
   // Server-provided auth/plan state
   let {

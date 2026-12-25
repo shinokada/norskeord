@@ -23,8 +23,8 @@ import { json } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import { SUPABASE_SERVICE_ROLE_KEY, TRIAL_CLAIM_SECRET } from '$app/env/private';
-import { TRIAL_DAYS } from '$lib/trial';
-import { isDisposableEmail, trialEmailKey } from '$lib/server/trial-email';
+import { TRIAL_DAYS } from '#lib/trial.ts';
+import { isDisposableEmail, trialEmailKey } from '#lib/server/trial-email.ts';
 import type { RequestHandler } from './$types';
 
 const notAvailable = () => json({ error: 'trial_not_available' }, { status: 409 });

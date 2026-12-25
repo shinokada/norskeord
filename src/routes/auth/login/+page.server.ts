@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createSupabaseServerClient } from '$lib/server/supabase';
-import { verifyTurnstileToken } from '$lib/server/turnstile';
-import { safeNext } from '$lib/safe-next';
+import { createSupabaseServerClient } from '#lib/server/supabase.ts';
+import { verifyTurnstileToken } from '#lib/server/turnstile.ts';
+import { safeNext } from '#lib/safe-next.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const PENDING_COOKIE = 'login_pending_email';

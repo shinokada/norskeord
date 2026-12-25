@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import { QUIZ_LS_PREFIX } from './progress';
 import { mockQuizSelect } from './test-utils/quiz-select';
 import { loadQuizStatsOrNull } from './quiz-stats';

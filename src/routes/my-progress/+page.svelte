@@ -13,23 +13,23 @@
     buildActivityGrid,
     resetProgressInSupabase,
     clearUserProgress
-  } from '$lib/progress';
-  import type { ActivityCell } from '$lib/progress';
-  import { getLiveOwner, purgeParkedProgress } from '$lib/parked-progress';
-  import { CATEGORIES_BY_LEVEL } from '$lib/config';
-  import { resolveEntry, type ResolvedEntry } from '$lib/content-lookup';
-  import { filterProgressForPlan, freeGrammarRows, freeStatRows } from '$lib/free-progress';
-  import { isFreeGrammarTopic } from '$lib/access';
-  import type { CardProgress, CEFRLevel } from '$lib/types';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  } from '#lib/progress.ts';
+  import type { ActivityCell } from '#lib/progress.ts';
+  import { getLiveOwner, purgeParkedProgress } from '#lib/parked-progress.ts';
+  import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+  import { resolveEntry, type ResolvedEntry } from '#lib/content-lookup.ts';
+  import { filterProgressForPlan, freeGrammarRows, freeStatRows } from '#lib/free-progress.ts';
+  import { isFreeGrammarTopic } from '#lib/access.ts';
+  import type { CardProgress, CEFRLevel } from '#lib/types.ts';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
   import {
     vocabCategoryStatsForLevel,
     uttrykkThemeStatsForLevel,
     grammarTopicStatsForLevel,
     progressBucket
-  } from '$lib/stats';
-  import { buildGrammarProgress } from '$lib/grammar/progress';
+  } from '#lib/stats.ts';
+  import { buildGrammarProgress } from '#lib/grammar/progress.ts';
   import {
     loadClozeStatsOrNull,
     loadQuizStatsOrNull,
@@ -37,21 +37,21 @@
     summariseQuizStats,
     quizAccuracy,
     type QuizStatsMap
-  } from '$lib/quiz-stats';
-  import { clozeStatRowsForLevel } from '$lib/cloze-stats';
-  import { checkCelebration } from '$lib/celebrations.svelte';
-  import type { QuizCategoryCount } from '$lib/quiz-gate';
+  } from '#lib/quiz-stats.ts';
+  import { clozeStatRowsForLevel } from '#lib/cloze-stats.ts';
+  import { checkCelebration } from '#lib/celebrations.svelte.ts';
+  import type { QuizCategoryCount } from '#lib/quiz-gate.ts';
   // Counts only (level, category, vocab, uttrykk), no content, so it is safe in the client.
-  import clozeCounts from '$lib/data/cloze-counts.json';
-  import LevelStatRows from '$lib/components/LevelStatRows.svelte';
-  import ClozeStatsPanel from '$lib/components/ClozeStatsPanel.svelte';
-  import ContentTypeSummary from '$lib/components/ContentTypeSummary.svelte';
-  import ProgressHubCard from '$lib/components/ProgressHubCard.svelte';
-  import QuizStatsPanel from '$lib/components/QuizStatsPanel.svelte';
-  import ActivityChart from '$lib/components/ActivityChart.svelte';
-  import DueBadge from '$lib/components/DueBadge.svelte';
-  import TrialEndedNotice from '$lib/components/TrialEndedNotice.svelte';
-  import PlusUpsell from '$lib/components/PlusUpsell.svelte';
+  import clozeCounts from '#lib/data/cloze-counts.json';
+  import LevelStatRows from '#lib/components/LevelStatRows.svelte';
+  import ClozeStatsPanel from '#lib/components/ClozeStatsPanel.svelte';
+  import ContentTypeSummary from '#lib/components/ContentTypeSummary.svelte';
+  import ProgressHubCard from '#lib/components/ProgressHubCard.svelte';
+  import QuizStatsPanel from '#lib/components/QuizStatsPanel.svelte';
+  import ActivityChart from '#lib/components/ActivityChart.svelte';
+  import DueBadge from '#lib/components/DueBadge.svelte';
+  import TrialEndedNotice from '#lib/components/TrialEndedNotice.svelte';
+  import PlusUpsell from '#lib/components/PlusUpsell.svelte';
 
   // ── State ────────────────────────────────────────────────────────────────────
   let progressMap = $state<Record<string, CardProgress>>({});
@@ -277,7 +277,7 @@
     }
     // Keep the tab in the URL (no new history entry) so refresh/share keeps it.
     try {
-      const url = new URL(page.url);
+      const url = new URL(page.url.href);
       url.searchParams.set('tab', tab);
       // url is built from page.url (already base-aware), so resolve() is not needed.
       // eslint-disable-next-line svelte/no-navigation-without-resolve

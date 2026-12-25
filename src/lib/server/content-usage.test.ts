@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
+vi.mock('$app/env/private', () => ({ SUPABASE_SERVICE_ROLE_KEY: '' }));
+vi.mock('$app/env/public', () => ({ PUBLIC_SUPABASE_URL: '' }));
 
 import {
   CONTENT_LIMITS,

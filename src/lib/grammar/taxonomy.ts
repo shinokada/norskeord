@@ -21,7 +21,7 @@
 // into `uttrykk` (20.1). The GrammarTopic union and FREE_GRAMMAR_TOPICS were updated
 // in the same change.
 
-import type { GrammarTopic } from '$lib/types';
+import type { GrammarTopic } from '#lib/types.ts';
 
 export type BookLevel = 'base' | 'B1' | 'B2';
 

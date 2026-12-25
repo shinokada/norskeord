@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/sammenbinding-av-setninger.ts
 // Rules for chapter 17 · Sammenbinding av setninger (Part 3). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const SAMMENBINDING_AV_SETNINGER_RULES: Record<string, GrammarRule> = {
   'tillegg-setninger': {

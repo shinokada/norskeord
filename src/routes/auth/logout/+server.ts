@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { createSupabaseServerClient } from '$lib/server/supabase';
+import { createSupabaseServerClient } from '#lib/server/supabase.ts';
 import type { RequestHandler } from './$types';
 
 /**

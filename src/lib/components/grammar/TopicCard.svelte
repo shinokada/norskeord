@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Badge } from 'flowbite-svelte';
-  import type { CEFRLevel, GrammarRule, GrammarTopic } from '$lib/types';
-  import { cefrColors } from '$lib/blog';
-  import * as m from '$lib/paraglide/messages';
+  import type { CEFRLevel, GrammarRule, GrammarTopic } from '#lib/types.ts';
+  import { cefrColors } from '#lib/blog.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let {
     topic,

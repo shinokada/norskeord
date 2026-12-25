@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { resolveEntry } from './content-lookup';
-import vocabA1 from '$lib/data/vocab-a1.json';
-import uttrykkA1 from '$lib/data/uttrykk-a1.json';
-import uttrykkC from '$lib/data/uttrykk-c.json';
+import vocabA1 from '#lib/data/vocab-a1.json';
+import uttrykkA1 from '#lib/data/uttrykk-a1.json';
+import uttrykkC from '#lib/data/uttrykk-c.json';
 
 describe('resolveEntry', () => {
   it('resolves a vocab entry to its current level/category with type "vocab"', () => {

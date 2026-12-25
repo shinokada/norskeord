@@ -10,9 +10,9 @@
 
 import type { RequestHandler } from './$types';
 import { State } from 'ts-fsrs';
-import { CATEGORIES_BY_LEVEL } from '$lib/config';
-import { categoryLabel } from '$lib/vocab-helpers';
-import type { CardProgress, CEFRLevel } from '$lib/types';
+import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+import { categoryLabel } from '#lib/vocab-helpers.ts';
+import type { CardProgress, CEFRLevel } from '#lib/types.ts';
 
 const LEVELS: CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C'];
 
@@ -188,7 +188,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
   const stats = computeStats(progressMap);
   const displayName =
     (
-      await import('$lib/server/profile').then((m) =>
+      await import('#lib/server/profile.ts').then((m) =>
         m.getProfile(locals.supabase, locals.user!.id)
       )
     )?.display_name ?? null;

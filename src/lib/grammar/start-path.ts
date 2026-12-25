@@ -12,7 +12,7 @@
 //
 // Pure functions only (no I/O), so everything is unit-testable.
 
-import type { CardProgress, GrammarTopic } from '$lib/types';
+import type { CardProgress, GrammarTopic } from '#lib/types.ts';
 import { resolveGrammarQuestion } from './id-index';
 import { GRAMMAR_RULES } from './rules';
 

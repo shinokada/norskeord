@@ -8,9 +8,9 @@
  */
 import { browser } from '$app/env';
 import { page } from '$app/state';
-import * as m from '$lib/paraglide/messages.js';
-import { authStore } from '$lib/stores/auth.svelte';
-import { trialDaysLeft, trialState, type Plan, type TrialState } from '$lib/trial';
+import * as m from '#lib/paraglide/messages.js';
+import { authStore } from '#lib/stores/auth.svelte.ts';
+import { trialDaysLeft, trialState, type Plan, type TrialState } from '#lib/trial.ts';
 
 // The browser clock as a timestamp (a number, not a Date: a Date inside $state is not reactive).
 // It is null on the server on purpose: a module-level value would stay frozen at the time the

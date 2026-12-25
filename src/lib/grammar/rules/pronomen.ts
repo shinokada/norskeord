@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/pronomen.ts
 // Rules for chapter 8 · Pronomen (Part 2). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const PRONOMEN_RULES: Record<string, GrammarRule> = {
   'personlige-pronomen': {

@@ -6,9 +6,9 @@
 
 import { describe, it, expect } from 'vitest';
 import { createEmptyCard, State } from 'ts-fsrs';
-import grammarData from '$lib/data/grammar.json';
-import type { CardProgress, GrammarQuestion } from '$lib/types';
-import { getDueGrammarItems } from '$lib/progress';
+import grammarData from '#lib/data/grammar.json';
+import type { CardProgress, GrammarQuestion } from '#lib/types.ts';
+import { getDueGrammarItems } from '#lib/progress.ts';
 import { resolveGrammarQuestion } from './id-index';
 
 const questions = grammarData as GrammarQuestion[];

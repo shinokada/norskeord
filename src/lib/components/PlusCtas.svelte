@@ -14,9 +14,9 @@
    * add its own extra buttons (the teaser's login link).
    */
   import { page } from '$app/state';
-  import TrialButton from '$lib/components/TrialButton.svelte';
-  import { trialOffered } from '$lib/trial';
-  import * as m from '$lib/paraglide/messages.js';
+  import TrialButton from '#lib/components/TrialButton.svelte';
+  import { trialOffered } from '#lib/trial.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     /** Where "Get Plus" goes, usually `/plus?ref=…`. */

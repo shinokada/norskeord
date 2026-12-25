@@ -6,19 +6,19 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const recordContentUsage = vi.fn();
 
-vi.mock('$lib/server/content-usage', () => ({
+vi.mock('#lib/server/content-usage.ts', () => ({
   recordContentUsage: (...args: unknown[]) => recordContentUsage(...args),
   shouldBlock: () => false,
   rateLimitedResponse: () => new Response('rate limited', { status: 429 })
 }));
 
 import { POST } from './+server';
-import uttrykkA2 from '$lib/data/uttrykk-a2.json';
-import uttrykkB1 from '$lib/data/uttrykk-b1.json';
-import uttrykkB2 from '$lib/data/uttrykk-b2.json';
-import clozeCountsJson from '$lib/data/cloze-counts.json';
-import { quizPoolSize, type ClozeItemData, type QuizCategoryCount } from '$lib/quiz-gate';
-import type { VocabEntry } from '$lib/types';
+import uttrykkA2 from '#lib/data/uttrykk-a2.json';
+import uttrykkB1 from '#lib/data/uttrykk-b1.json';
+import uttrykkB2 from '#lib/data/uttrykk-b2.json';
+import clozeCountsJson from '#lib/data/cloze-counts.json';
+import { quizPoolSize, type ClozeItemData, type QuizCategoryCount } from '#lib/quiz-gate.ts';
+import type { VocabEntry } from '#lib/types.ts';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

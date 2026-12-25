@@ -1,4 +1,4 @@
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import type { User } from '@supabase/supabase-js';
 
 let clientUser = $state<User | null>(null);

@@ -104,5 +104,9 @@
     "resend": "^6.51.2",
     "svelte-confetti": "^2.3.2",
     "ts-fsrs": "^5.4.2"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

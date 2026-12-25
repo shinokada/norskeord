@@ -2,7 +2,7 @@
 // Previous / next level lookup for the /learn/[level] hub pages.
 // See ai-docs/implementation/level-navigation.md.
 
-import { LEVEL_ORDER, type LevelSlug } from '$lib/config';
+import { LEVEL_ORDER, type LevelSlug } from '#lib/config.ts';
 
 export type AdjacentLevels = { prev: LevelSlug | null; next: LevelSlug | null };
 

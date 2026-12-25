@@ -15,19 +15,19 @@
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '$lib/progress';
-  import type { CardProgress, CEFRLevel } from '$lib/types';
-  import { isFreeGrammarTopic } from '$lib/access';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
+  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '#lib/progress.ts';
+  import type { CardProgress, CEFRLevel } from '#lib/types.ts';
+  import { isFreeGrammarTopic } from '#lib/access.ts';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
   import {
     LEVEL_MASTERED_SHARE,
     LEVEL_MIN_SEEN,
     buildGrammarProgress,
     estimateGrammarLevel,
     weakSpots
-  } from '$lib/grammar/progress';
-  import { dueByChapter, percent, visiblePartsWithLocked } from '$lib/grammar/progress-view';
-  import * as m from '$lib/paraglide/messages.js';
+  } from '#lib/grammar/progress.ts';
+  import { dueByChapter, percent, visiblePartsWithLocked } from '#lib/grammar/progress-view.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let grammarMap = $state<Record<string, CardProgress>>({});
   let mounted = $state(false);

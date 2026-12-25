@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
-import { chapterEntryBySlug } from '$lib/grammar/overview';
+import { chapterEntryBySlug } from '#lib/grammar/overview.ts';
 
 // Client-rendered like /grammar and /grammar/[topic]: progress comes from
 // localStorage / Supabase on mount. See grammar-update.md, Phase 5.

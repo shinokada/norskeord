@@ -4,8 +4,8 @@
   import SubscriptionSection from './SubscriptionSection.svelte';
   import DangerZone from './DangerZone.svelte';
   import OnboardingBanner from './OnboardingBanner.svelte';
-  import MoreMenu from '$lib/components/app/MoreMenu.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import MoreMenu from '#lib/components/app/MoreMenu.svelte';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { data } = $props();
 

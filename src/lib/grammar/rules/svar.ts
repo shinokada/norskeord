@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/svar.ts
 // Rules for chapter 3 · Svar (Part 1). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const SVAR_RULES: Record<string, GrammarRule> = {
   'ja-jo': {

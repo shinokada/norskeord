@@ -5,9 +5,9 @@
 // the index doesn't follow) fails here instead of showing wrong numbers on the page.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import { freeGrammarQuestionIds, isFreeGrammarTopic } from '$lib/access';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import { freeGrammarQuestionIds, isFreeGrammarTopic } from '#lib/access.ts';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import { freeGrammarTotal } from './free-access';
 import { buildGrammarProgress } from './progress';
 

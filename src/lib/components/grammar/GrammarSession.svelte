@@ -2,18 +2,18 @@
   import { onMount, tick } from 'svelte';
   import { browser } from '$app/env';
   import { page } from '$app/state';
-  import type { CardProgress, GrammarQuestion, GrammarRule } from '$lib/types';
+  import type { CardProgress, GrammarQuestion, GrammarRule } from '#lib/types.ts';
   import {
     loadGrammarProgressMap,
     loadGrammarProgressFromSupabase,
     saveGrammarProgress,
     countDueToday
-  } from '$lib/progress';
-  import { buildGrammarSession, gradeGrammarAnswer } from '$lib/grammar/session';
-  import { resolveGrammarLimit } from '$lib/grammar/grammar-limit';
-  import { pickProgress } from '$lib/grammar/topic-page';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/progress.ts';
+  import { buildGrammarSession, gradeGrammarAnswer } from '#lib/grammar/session.ts';
+  import { resolveGrammarLimit } from '#lib/grammar/grammar-limit.ts';
+  import { pickProgress } from '#lib/grammar/topic-page.ts';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+  import * as m from '#lib/paraglide/messages.js';
   import FillQuestion from './FillQuestion.svelte';
   import OrderQuestion from './OrderQuestion.svelte';
   import TransformQuestion from './TransformQuestion.svelte';

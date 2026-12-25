@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import { ADMIN_EMAIL } from '$app/env/private';
-import { readJsonFile, writeJsonFile } from '$lib/admin/github';
+import { readJsonFile, writeJsonFile } from '#lib/admin/github.ts';
 import type { RequestHandler } from './$types';
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 
 const LEVEL_FILE: Record<string, string> = {
   A1: 'src/lib/data/uttrykk-a1.json',

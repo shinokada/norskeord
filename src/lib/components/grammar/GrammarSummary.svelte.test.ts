@@ -7,7 +7,7 @@ const mockPage = vi.hoisted(() => ({ data: {} as Record<string, unknown> }));
 vi.mock('$app/state', () => ({ page: mockPage }));
 
 const check = vi.hoisted(() => vi.fn());
-vi.mock('$lib/celebrations.svelte', () => ({ checkCelebration: check }));
+vi.mock('#lib/celebrations.svelte.ts', () => ({ checkCelebration: check }));
 
 const messages = vi.hoisted(() => ({
   grammar_summary_done: () => 'Done',
@@ -20,8 +20,8 @@ const messages = vi.hoisted(() => ({
   grammar_level_scope_see_all: () => 'See all',
   flashcard_view_stats: () => 'View stats'
 }));
-vi.mock('$lib/paraglide/messages', () => messages);
-vi.mock('$lib/paraglide/messages.js', () => messages);
+vi.mock('#lib/paraglide/messages.js', () => messages);
+vi.mock('#lib/paraglide/messages.js', () => messages);
 
 const { default: GrammarSummary } = await import('./GrammarSummary.svelte');
 

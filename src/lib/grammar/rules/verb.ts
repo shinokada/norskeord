@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/verb.ts
 // Rules for chapter 11 · Verb (Part 2). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const VERB_RULES: Record<string, GrammarRule> = {
   'sterke-verb-c': {

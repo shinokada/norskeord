@@ -1,9 +1,9 @@
 // src/lib/grammar/start-path.test.ts
 import { describe, it, expect } from 'vitest';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import idIndexJson from '$lib/data/grammar-id-index.json';
-import { isFreeGrammarTopic } from '$lib/access';
-import type { CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import idIndexJson from '#lib/data/grammar-id-index.json';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import type { CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
 import { placementOf } from './taxonomy';
 import { GRAMMAR_RULES } from './rules';
 import { START_HERE_A1, START_HERE_MIN_A1_QUESTIONS, startHere } from './start-path';

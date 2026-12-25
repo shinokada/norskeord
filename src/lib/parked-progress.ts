@@ -4,7 +4,7 @@ import {
   LS_PREFIX,
   QUIZ_LS_PREFIX,
   clearUserProgress
-} from '$lib/progress';
+} from '#lib/progress.ts';
 
 // Parked progress (ai-docs/implementation/logout-progress-parking.md).
 //

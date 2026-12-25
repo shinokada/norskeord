@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { CardProgress, VocabEntry } from '$lib/types';
+import type { CardProgress, VocabEntry } from '#lib/types.ts';
 
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import { restoreProgressToSupabase } from './progress';
 
 // Undo for a Plus user must put the card back exactly as it was. Going through saveProgress would

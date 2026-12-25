@@ -1,7 +1,6 @@
 {
   "extends": "$app/tsconfig",
   "compilerOptions": {
-    "rewriteRelativeImportExtensions": true,
     "sourceMap": true,
     "strict": true,
     "types": ["$app/types", "vite-plugin-pwa/client", "node"]
@@ -9,9 +8,4 @@
   "include": ["src", "vite.config.ts", "playwright.config.ts"],
   // The service worker has its own tsconfig in src/service-worker
   "exclude": ["src/service-worker"]
-  // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
-  // except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
-  //
-  // If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-  // from the referenced tsconfig.json - TypeScript does not merge them in
 }

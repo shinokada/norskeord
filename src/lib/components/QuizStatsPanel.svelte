@@ -9,8 +9,12 @@
   read as 100%.
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import { quizAccuracy, QUIZ_MIN_ANSWERS_FOR_ACCURACY, type QuizSummary } from '$lib/quiz-stats';
+  import * as m from '#lib/paraglide/messages.js';
+  import {
+    quizAccuracy,
+    QUIZ_MIN_ANSWERS_FOR_ACCURACY,
+    type QuizSummary
+  } from '#lib/quiz-stats.ts';
 
   interface Props {
     /** Stats for the selected level. */

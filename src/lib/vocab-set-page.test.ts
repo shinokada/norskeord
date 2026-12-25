@@ -3,10 +3,10 @@
 
 import { describe, expect, it } from 'vitest';
 import { load } from '../routes/[level]/[category]/+page.server';
-import { isPlusCategory } from '$lib/access';
-import { categoryCount } from '$lib/content-index';
-import { vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
-import type { VocabEntry } from '$lib/types';
+import { isPlusCategory } from '#lib/access.ts';
+import { categoryCount } from '#lib/content-index.ts';
+import { vocabSetIds, vocabSetsFor } from '#lib/vocab-sets.ts';
+import type { VocabEntry } from '#lib/types.ts';
 
 interface Result {
   entries: VocabEntry[];

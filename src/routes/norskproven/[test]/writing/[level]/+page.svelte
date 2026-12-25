@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import type { WritingPrompt } from '$lib/types';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { WritingPrompt } from '#lib/types.ts';
 
   let { data } = $props();
 

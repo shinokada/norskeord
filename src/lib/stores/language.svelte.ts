@@ -1,5 +1,5 @@
-import { FLASHCARD_LANGUAGES } from '$lib/config';
-import { type FlashcardLanguage } from '$lib/types';
+import { FLASHCARD_LANGUAGES } from '#lib/config.ts';
+import { type FlashcardLanguage } from '#lib/types.ts';
 
 const STORAGE_KEY = 'norskeord-language';
 

@@ -1,10 +1,14 @@
 <script lang="ts">
-  import { VocabFlashcardPage } from '$lib';
+  import { VocabFlashcardPage } from '#lib';
   import { page } from '$app/state';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { categoryLabel, partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
-  import * as m from '$lib/paraglide/messages.js';
-  import LockedTeaser from '$lib/components/LockedTeaser.svelte';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import {
+    categoryLabel,
+    partitionUttrykkThemes,
+    UTTRYKK_OTHERS_THEME
+  } from '#lib/vocab-helpers.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import LockedTeaser from '#lib/components/LockedTeaser.svelte';
 
   let { data } = $props();
 

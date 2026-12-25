@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import type { ReadingPassage, ReadingOption } from '$lib/types';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { ReadingPassage, ReadingOption } from '#lib/types.ts';
 
   let { data } = $props();
 

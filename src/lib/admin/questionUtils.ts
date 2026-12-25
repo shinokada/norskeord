@@ -1,4 +1,4 @@
-import type { GrammarQuestion } from '$lib/types';
+import type { GrammarQuestion } from '#lib/types.ts';
 
 /** Auto-generate the next id for a topic, e.g. gq-ikke-013 */
 export function generateId(topic: string, existing: GrammarQuestion[]): string {

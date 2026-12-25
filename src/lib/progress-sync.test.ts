@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import { mockPagedSelect } from './test-utils/paged-select';
 import {
   GRAMMAR_LS_PREFIX,

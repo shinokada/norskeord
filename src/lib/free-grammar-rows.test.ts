@@ -3,12 +3,12 @@
 // (ai-docs/implementation/free-tier-simplification.md, Phase 6).
 
 import { describe, it, expect } from 'vitest';
-import type { StatRow } from '$lib/stats';
-import type { CEFRLevel, GrammarTopic } from '$lib/types';
-import { FREE_GRAMMAR_TOPICS } from '$lib/config';
-import { isFreeGrammarTopic } from '$lib/access';
-import { GRAMMAR_SETS } from '$lib/grammar/sets';
-import { freeGrammarRows } from '$lib/free-progress';
+import type { StatRow } from '#lib/stats.ts';
+import type { CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import { FREE_GRAMMAR_TOPICS } from '#lib/config.ts';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import { GRAMMAR_SETS } from '#lib/grammar/sets.ts';
+import { freeGrammarRows } from '#lib/free-progress.ts';
 
 function row(key: string, overrides: Partial<StatRow> = {}): StatRow {
   return {

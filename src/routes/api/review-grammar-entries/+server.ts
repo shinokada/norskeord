@@ -16,10 +16,10 @@
  */
 
 import type { RequestHandler } from './$types';
-import type { CEFRLevel, GrammarQuestion } from '$lib/types';
-import { grammarLevelLoaders } from '$lib/grammar/level-loader';
-import { isFreeGrammarTopic } from '$lib/access';
-import { recordContentUsage, shouldBlock, rateLimitedResponse } from '$lib/server/content-usage';
+import type { CEFRLevel, GrammarQuestion } from '#lib/types.ts';
+import { grammarLevelLoaders } from '#lib/grammar/level-loader.ts';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import { recordContentUsage, shouldBlock, rateLimitedResponse } from '#lib/server/content-usage.ts';
 
 interface ReviewGrammarEntryRequest {
   id: string;

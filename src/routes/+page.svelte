@@ -1,8 +1,8 @@
 <script lang="ts">
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import stats from '$lib/data/stats.json';
+  import * as m from '#lib/paraglide/messages.js';
+  import stats from '#lib/data/stats.json';
 
   // Only auto-redirect on direct/fresh page loads (from === null),
   // not when the user explicitly navigates home via an in-app link.
@@ -24,7 +24,7 @@
     await complete;
   });
 
-  import { validFlashcardPathPattern } from '$lib/utils';
+  import { validFlashcardPathPattern } from '#lib/utils.ts';
 
   let user = $derived(page.data.user);
 

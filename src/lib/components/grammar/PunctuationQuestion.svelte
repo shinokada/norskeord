@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { GrammarQuestion } from '$lib/types';
+  import type { GrammarQuestion } from '#lib/types.ts';
 
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();

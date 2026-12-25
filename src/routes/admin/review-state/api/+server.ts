@@ -9,9 +9,9 @@
 
 import { json, error } from '@sveltejs/kit';
 import { REVIEW_STATE_FILE_PATH, ADMIN_EMAIL } from '$app/env/private';
-import { readJsonFile, writeJsonFile } from '$lib/admin/github';
-import { emptyReviewState } from '$lib/admin/reviewState';
-import type { ReviewState } from '$lib/admin/reviewState';
+import { readJsonFile, writeJsonFile } from '#lib/admin/github.ts';
+import { emptyReviewState } from '#lib/admin/reviewState.ts';
+import type { ReviewState } from '#lib/admin/reviewState.ts';
 import type { RequestHandler } from './$types';
 
 const FILE_PATH = REVIEW_STATE_FILE_PATH ?? 'src/lib/admin/review-state.json';

@@ -19,13 +19,13 @@ const NORSK_KEY_SELECTORS = [
   {
     selector: "MemberExpression[computed=true] > MemberExpression.property[property.name='norsk']",
     message:
-      'Do not key by `.norsk` (sibling senses share it). Use vocabKey(entry) from $lib/progress.'
+      'Do not key by `.norsk` (sibling senses share it). Use vocabKey(entry) from #lib/progress.'
   },
   {
     selector:
       "MemberExpression[computed=true] > ChainExpression.property > MemberExpression[property.name='norsk']",
     message:
-      'Do not key by `.norsk` (sibling senses share it). Use vocabKey(entry) from $lib/progress.'
+      'Do not key by `.norsk` (sibling senses share it). Use vocabKey(entry) from #lib/progress.'
   }
 ];
 
@@ -62,7 +62,7 @@ export default ts.config(
         {
           selector: 'ImportExpression[source.value=/data.(vocab|uttrykk|norskproven)-/]',
           message:
-            'Do not dynamically import vocab/uttrykk/norskproven content in client-reachable code (it ships to every visitor). Load it on the server ($lib/server, +page.server.ts, +server.ts) behind the plan gate.'
+            'Do not dynamically import vocab/uttrykk/norskproven content in client-reachable code (it ships to every visitor). Load it on the server (#lib/server, +page.server.ts, +server.ts) behind the plan gate.'
         }
       ]
     }
@@ -70,7 +70,7 @@ export default ts.config(
   {
     // Client-reachable code must not import the vocab/uttrykk/norskproven content files:
     // Vite bundles every import into the chunk, which once shipped ~8 MB of Plus content
-    // to every visitor. Use the ids-only $lib/content-index (or fetch entries from the
+    // to every visitor. Use the ids-only #lib/content-index (or fetch entries from the
     // gated server API). See ai-docs/implementation/stats-content-gating.md and
     // norskproven-server-gating.md. This rule covers static imports; dynamic import() is
     // covered by the ImportExpression selector in `no-restricted-syntax` above.
@@ -90,7 +90,7 @@ export default ts.config(
                 '!**/data/vocab-set-index.json'
               ],
               message:
-                'Do not import vocab/uttrykk/norskproven content in client-reachable code (it ships to every visitor). Use $lib/content-index, or fetch entries from the gated server API.'
+                'Do not import vocab/uttrykk/norskproven content in client-reachable code (it ships to every visitor). Use #lib/content-index, or fetch entries from the gated server API.'
             }
           ]
         }

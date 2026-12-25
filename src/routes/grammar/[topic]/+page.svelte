@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { browser } from '$app/env';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
-  import TopicTabs from '$lib/components/grammar/TopicTabs.svelte';
-  import TopicNav from '$lib/components/grammar/TopicNav.svelte';
-  import PlusCtas from '$lib/components/PlusCtas.svelte';
-  import { chapterHref } from '$lib/grammar/overview';
-  import { trialOffered } from '$lib/trial';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+  import TopicTabs from '#lib/components/grammar/TopicTabs.svelte';
+  import TopicNav from '#lib/components/grammar/TopicNav.svelte';
+  import PlusCtas from '#lib/components/PlusCtas.svelte';
+  import { chapterHref } from '#lib/grammar/overview.ts';
+  import { trialOffered } from '#lib/trial.ts';
   import {
     lockedFromCounts,
     nextPlayableLevel,
@@ -17,9 +17,9 @@
     teaserLevelsFrom,
     teaserText,
     topicNavModel
-  } from '$lib/grammar/topic-page';
-  import { setsFor } from '$lib/grammar/sets';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/grammar/topic-page.ts';
+  import { setsFor } from '#lib/grammar/sets.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { data } = $props();
 
@@ -81,13 +81,14 @@
     return next ? { level: next, href: `/grammar/${data.topic}?level=${next}` } : null;
   });
 
+  // page.url is read-only, and setHref needs a URLSearchParams.
+  let searchParams = $derived(new URLSearchParams(page.url.searchParams.toString()));
+
   // End-of-session link on a set-scoped page: the next set of this level, if there is one.
   let nextSet = $derived.by(() => {
     const lvl = levelParam();
     const next = lvl && setParam ? nextSetAfter(data.topic, lvl, setParam) : null;
-    return next
-      ? { title: next.titleNb, href: setHref(data.topic, page.url.searchParams, next.id) }
-      : null;
+    return next ? { title: next.titleNb, href: setHref(data.topic, searchParams, next.id) } : null;
   });
 
   // Breadcrumb, prev/next and related topics, all from the taxonomy (Phase 6a).
@@ -248,14 +249,14 @@
       >
         {@render setChip(
           m.grammar_sets_all(),
-          setHref(data.topic, page.url.searchParams, null),
+          setHref(data.topic, searchParams, null),
           !setParam,
           'topic-set-chip-all'
         )}
         {#each setDefs as s (s.id)}
           {@render setChip(
             s.titleNb,
-            setHref(data.topic, page.url.searchParams, s.id),
+            setHref(data.topic, searchParams, s.id),
             setParam?.id === s.id,
             'topic-set-chip'
           )}

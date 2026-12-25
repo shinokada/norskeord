@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { GrammarQuestion, GrammarRule } from '$lib/types';
+  import type { GrammarQuestion, GrammarRule } from '#lib/types.ts';
   import ExplanationText from './ExplanationText.svelte';
-  import { optionOrder } from '$lib/grammar/option-order';
-  import { distinctAlternates } from '$lib/grammar/session';
+  import { optionOrder } from '#lib/grammar/option-order.ts';
+  import { distinctAlternates } from '#lib/grammar/session.ts';
 
   let {
     question,

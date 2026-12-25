@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { GrammarQuestion, CEFRLevel } from '$lib/types';
-  import { topicGroups } from '$lib/admin/topicGroups';
-  import { generateId, validateQuestion, blankQuestion } from '$lib/admin/questionUtils';
-  import type { ReviewState } from '$lib/admin/reviewState';
+  import type { GrammarQuestion, CEFRLevel } from '#lib/types.ts';
+  import { topicGroups } from '#lib/admin/topicGroups.ts';
+  import { generateId, validateQuestion, blankQuestion } from '#lib/admin/questionUtils.ts';
+  import type { ReviewState } from '#lib/admin/reviewState.ts';
 
   type DraftQuestion = GrammarQuestion & { _status?: 'added' | 'edited' | 'deleted' };
 

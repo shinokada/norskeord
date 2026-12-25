@@ -11,12 +11,12 @@
 </script>
 
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { LANGUAGES, languageEntryForLocale } from '$lib/config';
-  import { DEFAULT_POST_LOGIN } from '$lib/post-login';
-  import type { FlashcardLanguage } from '$lib/types';
+  import * as m from '#lib/paraglide/messages.js';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import { LANGUAGES, languageEntryForLocale } from '#lib/config.ts';
+  import { DEFAULT_POST_LOGIN } from '#lib/post-login.ts';
+  import type { FlashcardLanguage } from '#lib/types.ts';
 
   // Local open state — set to false to instantly close the modal without
   // waiting for the navigation / layout reload to finish.

@@ -1,9 +1,9 @@
 import { json, error } from '@sveltejs/kit';
 import { GRAMMAR_FILE_PATH, ADMIN_EMAIL } from '$app/env/private';
-import { readJsonFile, writeJsonFile } from '$lib/admin/github';
-import { validateQuestion } from '$lib/admin/questionUtils';
+import { readJsonFile, writeJsonFile } from '#lib/admin/github.ts';
+import { validateQuestion } from '#lib/admin/questionUtils.ts';
 import type { RequestHandler } from './$types';
-import type { GrammarQuestion } from '$lib/types';
+import type { GrammarQuestion } from '#lib/types.ts';
 
 const FILE_PATH = GRAMMAR_FILE_PATH ?? 'src/lib/data/grammar.json';
 

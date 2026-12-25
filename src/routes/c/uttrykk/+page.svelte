@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { VocabFlashcardPage } from '$lib';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import { VocabFlashcardPage } from '#lib';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { data } = $props();
 

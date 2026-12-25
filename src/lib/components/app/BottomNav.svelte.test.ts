@@ -27,8 +27,8 @@ const mockPage = vi.hoisted(() => ({
 const mockAuth = vi.hoisted(() => ({ user: null as { id: string } | null }));
 
 vi.mock('$app/state', () => ({ page: mockPage }));
-vi.mock('$lib/stores/auth.svelte', () => ({ authStore: mockAuth }));
-vi.mock('$lib/paraglide/messages.js', () => ({
+vi.mock('#lib/stores/auth.svelte.ts', () => ({ authStore: mockAuth }));
+vi.mock('#lib/paraglide/messages.js', () => ({
   nav_learn: () => 'Learn',
   nav_grammar: () => 'Grammar',
   nav_quiz: () => 'Quiz',
@@ -38,7 +38,7 @@ vi.mock('$lib/paraglide/messages.js', () => ({
   bottom_nav_label: () => 'Main navigation'
 }));
 
-const { shellSession } = await import('$lib/stores/shellSession.svelte');
+const { shellSession } = await import('#lib/stores/shellSession.svelte.ts');
 const { default: BottomNav } = await import('./BottomNav.svelte');
 
 function setPage(pathname: string, data: Record<string, unknown> = {}) {

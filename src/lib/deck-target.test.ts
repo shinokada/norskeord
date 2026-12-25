@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { resolveTargetEntry } from './deck-target';
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 
 function entry(overrides: Partial<VocabEntry>): VocabEntry {
   return {

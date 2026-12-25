@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import type { OralPrompt } from '$lib/types';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { OralPrompt } from '#lib/types.ts';
 
   let { data } = $props();
 

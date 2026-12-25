@@ -1,12 +1,16 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
-  import { categoryLabel, partitionUttrykkThemes, UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
-  import { isFreeUttrykkTheme } from '$lib/uttrykk-gating';
-  import { learnHubExpanded } from '$lib/stores/learnHubExpanded.svelte';
-  import type { UttrykkThemeLevel } from '$lib/config';
-  import { adjacentLevels } from '$lib/level-nav';
-  import * as m from '$lib/paraglide/messages';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+  import {
+    categoryLabel,
+    partitionUttrykkThemes,
+    UTTRYKK_OTHERS_THEME
+  } from '#lib/vocab-helpers.ts';
+  import { isFreeUttrykkTheme } from '#lib/uttrykk-gating.ts';
+  import { learnHubExpanded } from '#lib/stores/learnHubExpanded.svelte.ts';
+  import type { UttrykkThemeLevel } from '#lib/config.ts';
+  import { adjacentLevels } from '#lib/level-nav.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { data } = $props();
 

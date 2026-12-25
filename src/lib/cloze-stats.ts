@@ -18,11 +18,11 @@
 // `resolveEntry` from content-lookup.ts), never from stored snapshots. The resolver is
 // injected so this module stays light and testable.
 
-import type { CEFRLevel } from '$lib/types';
-import { categoryLabel } from '$lib/vocab-helpers';
-import { isQuizEntryFree, type QuizCategoryCount, type QuizEntryType } from '$lib/quiz-gate';
-import type { QuizStat, QuizStatsMap } from '$lib/quiz-stats';
-import type { ResolvedLocation } from '$lib/free-progress';
+import type { CEFRLevel } from '#lib/types.ts';
+import { categoryLabel } from '#lib/vocab-helpers.ts';
+import { isQuizEntryFree, type QuizCategoryCount, type QuizEntryType } from '#lib/quiz-gate.ts';
+import type { QuizStat, QuizStatsMap } from '#lib/quiz-stats.ts';
+import type { ResolvedLocation } from '#lib/free-progress.ts';
 
 /** Correct answers needed before a word counts as mastered in context. */
 export const CLOZE_MASTERED_MIN_CORRECT = 3;

@@ -1,26 +1,26 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '$lib/progress';
-  import { buildGrammarProgress, lastStudiedTopic } from '$lib/grammar/progress';
-  import { startHere } from '$lib/grammar/start-path';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
+  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '#lib/progress.ts';
+  import { buildGrammarProgress, lastStudiedTopic } from '#lib/grammar/progress.ts';
+  import { startHere } from '#lib/grammar/start-path.ts';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
   import {
     buildGrammarMap,
     countLockedSegments,
     searchTopics,
     topicHref,
     CEFR_ORDER
-  } from '$lib/grammar/overview';
-  import PartSection from '$lib/components/grammar/PartSection.svelte';
-  import ChapterCard from '$lib/components/grammar/ChapterCard.svelte';
-  import TopicRow from '$lib/components/grammar/TopicRow.svelte';
-  import StartHere from '$lib/components/grammar/StartHere.svelte';
-  import PlusCtas from '$lib/components/PlusCtas.svelte';
-  import { trialOffered } from '$lib/trial';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import type { CardProgress, CEFRLevel } from '$lib/types';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/grammar/overview.ts';
+  import PartSection from '#lib/components/grammar/PartSection.svelte';
+  import ChapterCard from '#lib/components/grammar/ChapterCard.svelte';
+  import TopicRow from '#lib/components/grammar/TopicRow.svelte';
+  import StartHere from '#lib/components/grammar/StartHere.svelte';
+  import PlusCtas from '#lib/components/PlusCtas.svelte';
+  import { trialOffered } from '#lib/trial.ts';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import type { CardProgress, CEFRLevel } from '#lib/types.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   // ── Filter state ────────────────────────────────────────────────────────────
   let searchQuery = $state('');

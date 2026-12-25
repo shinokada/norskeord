@@ -7,10 +7,10 @@
 // meaning the same thing if the free policy is retuned.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import { freeGrammarQuestionIds } from '$lib/access';
+import grammarData from '#lib/data/grammar.json';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
 import { questionsForPlan } from './gated-questions';
-import type { GrammarQuestion } from '$lib/types';
+import type { GrammarQuestion } from '#lib/types.ts';
 
 const all = grammarData as GrammarQuestion[];
 const freeIds = freeGrammarQuestionIds(all);

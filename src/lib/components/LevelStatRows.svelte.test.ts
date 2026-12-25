@@ -5,8 +5,8 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/svelte';
-import type { StatRow } from '$lib/stats';
-import { openKeyFor } from '$lib/stores/sets-open.svelte';
+import type { StatRow } from '#lib/stats.ts';
+import { openKeyFor } from '#lib/stores/sets-open.svelte.ts';
 import LevelStatRows from './LevelStatRows.svelte';
 
 function row(key: string, overrides: Partial<StatRow> = {}): StatRow {

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { GrammarQuestion } from '$lib/types';
-  import { autosize } from '$lib/actions/autosize';
+  import type { GrammarQuestion } from '#lib/types.ts';
+  import { autosize } from '#lib/actions/autosize.ts';
 
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();

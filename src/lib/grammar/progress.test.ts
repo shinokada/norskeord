@@ -4,8 +4,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { createEmptyCard, State } from 'ts-fsrs';
-import grammarData from '$lib/data/grammar.json';
-import type { CardProgress, CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import type { CardProgress, CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import {
   buildGrammarProgress,
   weakSpots,

@@ -4,7 +4,7 @@ export const variables = defineEnvVars({
   PUBLIC_SUPABASE_URL: { public: true, static: true },
   ANALYTICS_ID_LANGUAGE_APP: { static: true },
   ADMIN_EMAIL: { schema: (input) => input },
-  SUPABASE_SERVICE_ROLE_KEY: { schema: (input) => input },
+  SUPABASE_SERVICE_ROLE_KEY: {},
   LEMONSQUEEZY_API_KEY: { static: true },
   PUBLIC_TURNSTILE_SITE_KEY: { public: true, static: true },
   TRIAL_CLAIM_SECRET: { static: true },
