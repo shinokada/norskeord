@@ -48,6 +48,7 @@
 
   function matchesSearch(p: (typeof data.posts)[number]): boolean {
     if (!searchTerm) return true;
+
     return (
       p.title.toLowerCase().includes(searchTerm) ||
       (p.description ?? '').toLowerCase().includes(searchTerm)
@@ -65,6 +66,7 @@
           if (p.type === 'guide') return false;
           const matchesLevel = !selectedLevel || cefrLevels(p.cefr).includes(selectedLevel);
           const matchesTag = !selectedTag || (p.tags ?? []).includes(selectedTag);
+
           return (
             matchesLevel && matchesTag && matchesSearch(p) && cefrLevels(p.cefr).includes(level)
           );
@@ -112,7 +114,7 @@
 
   function clearFilters() {
     searchQuery = '';
-    goto(resolve('/blog'), { replace: true, reset: false });
+    goto(resolve('blog'), { replace: true, reset: false });
     visibleCount = PAGE_SIZE;
   }
 
@@ -164,7 +166,7 @@
           stroke-linecap="round"
           stroke-linejoin="round"
           d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z"
-        />
+        ></path>
       </svg>
     </div>
 
