@@ -1024,12 +1024,13 @@
 
   <!-- Flashcard -->
   <div
-    class="flip-box relative mt-2 min-h-96 w-full bg-transparent md:w-1/2"
-    class:wiggle={!hasFlipped &&
-      currentIndex === 0 &&
-      !showCardBack &&
-      !completed &&
-      deck.length > 0}
+    class={[
+      'flip-box relative mt-2 min-h-96 w-full bg-transparent md:w-1/2',
+      {
+        wiggle:
+          !hasFlipped && currentIndex === 0 && !showCardBack && !completed && deck.length > 0
+      }
+    ]}
   >
     {#if !progressLoaded && entries.length > 0}
       <!-- Waiting for the saved progress, so the deck is built from it (see progressLoaded). -->
@@ -1148,8 +1149,7 @@
       </div>
     {:else}
       <div
-        class="flip-box-inner"
-        class:flip-it={showCardBack}
+        class={['flip-box-inner', { 'flip-it': showCardBack }]}
         onclick={toggleBack}
         onkeydown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {

@@ -79,13 +79,13 @@
             </Button>
           {/if}
           {#if !lesson.approved && editingId !== lesson.id}
-            <form method="POST" action="?/approve" use:enhance>
+            <form method="POST" action="?/approve" {@attach enhance()}>
               <input type="hidden" name="id" value={lesson.id} />
               <Button type="submit" size="xs" color="green">
                 <CheckOutline class="me-1 h-3 w-3" /> Approve
               </Button>
             </form>
-            <form method="POST" action="?/reject" use:enhance>
+            <form method="POST" action="?/reject" {@attach enhance()}>
               <input type="hidden" name="id" value={lesson.id} />
               <Button type="submit" size="xs" color="red">
                 <CloseOutline class="me-1 h-3 w-3" /> Delete
@@ -100,13 +100,9 @@
         <form
           method="POST"
           action="?/update"
-          use:enhance={() => {
-            if (!validateJson()) return () => {};
-            return ({ update }) => update();
-          }}
-          onsubmit={(e) => {
-            if (!validateJson()) e.preventDefault();
-          }}
+          {@attach enhance(({ cancel }) => {
+            if (!validateJson()) cancel();
+          })}
         >
           <input type="hidden" name="id" value={lesson.id} />
           <input type="hidden" name="level_group" value={lesson.level_group} />

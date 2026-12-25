@@ -6,18 +6,16 @@
  *  - `notificationclick` event: focuses the app or opens a new window
  *
  * SvelteKit automatically registers this file as the service worker when
- * it exists at src/service-worker/index.ts. The VitePWA plugin handles its own
- * workbox service worker separately; this file adds push support on top.
+ * it exists at src/service-worker/index.ts.
  *
  * Types come from ./tsconfig.json, and `self` is typed by `$app/service-worker`.
  */
 
 import { self } from '$app/service-worker';
 
-// ── Skip waiting (PWA update prompt) ─────────────────────────────────────────
-// vite-plugin-pwa sends a SKIP_WAITING message when the user clicks "Reload".
-// Without this handler the new SW sits in "waiting" forever and the page
-// never reloads.
+// ── Skip waiting ─────────────────────────────────────────────────────────────
+// Lets a page activate a waiting service worker right away by sending a
+// SKIP_WAITING message.
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();

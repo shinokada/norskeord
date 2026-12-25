@@ -42,7 +42,7 @@
       <form
         method="POST"
         action="?/deleteAccount"
-        use:enhance={() => {
+        {@attach enhance(() => {
           deleting = true;
           errorMsg = '';
           return async ({ result, update }) => {
@@ -61,7 +61,7 @@
             }
             await update();
           };
-        }}
+        })}
         class="flex flex-col items-start gap-3"
       >
         <p class="text-sm font-medium text-red-600 dark:text-red-400">
