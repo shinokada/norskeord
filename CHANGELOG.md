@@ -1,5 +1,15 @@
 # norske-flashcard
 
+## 2.128.1
+
+### Patch Changes
+
+- - **Chores**
+    - Updated package version ranges and removed one package from the project’s dependencies.
+
+  - **Style**
+    - Reformatted markup across flashcards, grammar and vocabulary activities, navigation, and other pages. Displayed content, styling, and behavior remain unchanged.
+
 ## 2.128.0
 
 ### Minor Changes
