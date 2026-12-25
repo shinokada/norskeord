@@ -253,7 +253,7 @@
   {#if visiblePosts.length > 0}
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {#each visiblePosts as post (post.slug)}
-        {@const postLevels = cefrLevels(post.cefr)}
+        {const postLevels = $derived(cefrLevels(post.cefr))}
         <a
           href="/blog/{post.slug}"
           class="hover:border-primary-400 dark:hover:border-primary-500 flex flex-col rounded-xl border border-gray-200 px-5 py-4 transition hover:shadow-sm dark:border-gray-700"

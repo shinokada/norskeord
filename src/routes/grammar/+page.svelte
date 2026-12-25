@@ -233,7 +233,7 @@
     {#if hits.length > 0}
       <div class="grid gap-4 sm:grid-cols-2">
         {#each hits as hit (hit.entry.topic)}
-          {@const tp = progress.byTopic.get(hit.entry.topic)}
+          {const tp = $derived(progress.byTopic.get(hit.entry.topic))}
           <TopicRow
             entry={hit.entry}
             href={topicHref(hit.entry, { level: selectedLevel, isPlus })}
@@ -252,7 +252,7 @@
     {#each parts as p (p.part.no)}
       <PartSection part={p.part} showGloss={!isNb}>
         {#each p.chapters as c (c.chapter.slug)}
-          {@const cp = chapterProgress.get(c.chapter.no)}
+          {const cp = $derived(chapterProgress.get(c.chapter.no))}
           <ChapterCard
             entry={c}
             level={selectedLevel}

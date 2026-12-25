@@ -207,9 +207,9 @@
 
         <div class="space-y-2">
           {#each currentQuestion.options as option (option.id)}
-            {@const isSelected = selectedOptionId === option.id}
-            {@const isCorrectOption = option.id === currentQuestion.correctId}
-            {@const revealed = readingState === 'revealing'}
+            {const isSelected = $derived(selectedOptionId === option.id)}
+            {const isCorrectOption = $derived(option.id === currentQuestion.correctId)}
+            {const revealed = $derived(readingState === 'revealing')}
 
             <button
               type="button"

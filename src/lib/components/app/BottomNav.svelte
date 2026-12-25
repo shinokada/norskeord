@@ -102,7 +102,7 @@
     activeClass="text-primary-700 hover:text-primary-900 dark:text-primary-400 dark:hover:text-primary-300"
   >
     {#each tabs as tab (tab.key)}
-      {@const active = current === tab.key}
+      {const active = $derived(current === tab.key)}
       <!--
         `active` is passed explicitly: flowbite's own matching compares href with activeUrl, which
         can never mark Learn active because its href is /learn/{level}.

@@ -199,7 +199,7 @@
         </h2>
         <div class="grid gap-4 sm:grid-cols-2">
           {#each s.topics as topic (topic.topic)}
-            {@const tp = progress.byTopic.get(topic.topic)}
+            {const tp = $derived(progress.byTopic.get(topic.topic))}
             <TopicRow
               entry={topic}
               href={topicHref(topic, { level, isPlus, from })}

@@ -299,7 +299,7 @@
   </h2>
   <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {#each levels as lvl (lvl.id)}
-      {@const accent = cardAccents[lvl.color]}
+      {const accent = $derived(cardAccents[lvl.color])}
       <a
         href={lvl.href}
         class="group flex flex-col rounded-2xl border {accent.border} bg-white p-5 text-center shadow-sm transition hover:shadow-md dark:bg-indigo-950/60"
