@@ -43,7 +43,6 @@ describe('shellMode', () => {
     ['/terms', 'site'],
     ['/resources', 'site'],
     ['/admin', 'site'],
-    ['/daily/a/2026-11-07', 'site'],
     ['/something-new', 'site']
   ])('%s is %s', (path, mode) => {
     expect(shellMode(path)).toBe(mode);

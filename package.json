@@ -28,10 +28,9 @@
     "lint": "prettier --check . && eslint .",
     "test:unit": "vitest --run",
     "test": "pnpm run test:unit && pnpm run test:e2e",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --reporter=dot",
     "ch": "npx changeset && pnpm stats",
     "cv": "npx changeset version",
-    "generate:lessons": "npx tsx --env-file=.env scripts/generate-lessons.ts",
     "cleanup:e2e-users": "npx tsx --env-file=.env scripts/cleanup-e2e-users.ts",
     "trial:claim-key": "npx tsx --env-file=.env scripts/trial-claim-key.ts",
     "og": "node scripts/generate-og.mjs",
@@ -47,7 +46,6 @@
     "check:data": "npx tsx scripts/check-vocab.ts --strict && npx tsx scripts/check-uttrykk.ts --strict && npx tsx scripts/check-ids.ts --strict && npx tsx scripts/check-slugs.ts --strict"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^0.117.1",
     "@changesets/cli": "^3.2.0",
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
