@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
   import SpeakButton from '$lib/SpeakButton.svelte';
   import TrialModal from '$lib/components/TrialModal.svelte';
@@ -369,6 +369,7 @@
       // Read quiz limit from localStorage (set via Preferences). 'default' or
       // missing → 10. Cap to available entries.
       const raw = browser ? (localStorage.getItem('vocab-quiz-limit') ?? 'default') : 'default';
+
       const quizCount = raw === 'default' ? 10 : Math.max(1, parseInt(raw, 10) || 10);
       const session: SessionQuestion[] =
         startMode === 'sentences'
@@ -746,7 +747,7 @@
           fill-rule="evenodd"
           d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
           clip-rule="evenodd"
-        />
+        ></path>
       </svg>
       {m.quiz_marked_easy_toast()}
     </div>

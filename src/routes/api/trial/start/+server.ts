@@ -21,8 +21,8 @@
  */
 import { json } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
-import { SUPABASE_SERVICE_ROLE_KEY, TRIAL_CLAIM_SECRET } from '$env/static/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
+import { SUPABASE_SERVICE_ROLE_KEY, TRIAL_CLAIM_SECRET } from '$app/env/private';
 import { TRIAL_DAYS } from '$lib/trial';
 import { isDisposableEmail, trialEmailKey } from '$lib/server/trial-email';
 import type { RequestHandler } from './$types';

@@ -1,5 +1,5 @@
-import { ANALYTICS_ID_LANGUAGE_APP, ADMIN_EMAIL } from '$env/static/private';
-import { dev } from '$app/environment';
+import { ANALYTICS_ID_LANGUAGE_APP, ADMIN_EMAIL } from '$app/env/private';
+import { dev } from '$app/env';
 import type { MetaProps } from 'runes-meta-tags';
 import { metaTitle, metaDescription } from 'runes-meta-tags';
 import { countryFromRequest } from '$lib/server/country';

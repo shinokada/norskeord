@@ -16,8 +16,8 @@
  */
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { env as privateEnv } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import { SUPABASE_SERVICE_ROLE_KEY } from '$app/env/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 
 export type ContentEndpoint =
   'quiz-entries' | 'review-entries' | 'review-grammar-entries' | 'grammar-questions' | 'c-uttrykk';
@@ -83,8 +83,9 @@ async function recordViaSupabase(
   endpoint: ContentEndpoint,
   entries: number
 ): Promise<ContentUsageTotals> {
-  const url = publicEnv.PUBLIC_SUPABASE_URL;
-  const key = privateEnv.SUPABASE_SERVICE_ROLE_KEY;
+  const url = PUBLIC_SUPABASE_URL;
+  const key = SUPABASE_SERVICE_ROLE_KEY;
+
   if (!url || !key) throw new Error('Supabase service role is not configured');
 
   client ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -110,6 +111,7 @@ async function recordViaSupabase(
 /** Whether today's totals exceed the endpoint limit or the overall limit. */
 export function isOverLimit(endpoint: ContentEndpoint, usage: ContentUsageTotals): boolean {
   const limit = CONTENT_LIMITS[endpoint];
+
   return (
     usage.endpointRequests > limit.requestsPerDay ||
     usage.endpointEntries > limit.entriesPerDay ||

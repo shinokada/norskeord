@@ -1,5 +1,5 @@
 import { json, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { ADMIN_EMAIL } from '$app/env/private';
 import { readJsonFile, writeJsonFile } from '$lib/admin/github';
 import type { RequestHandler } from './$types';
 import type { VocabEntry } from '$lib/types';
@@ -13,7 +13,7 @@ const LEVEL_FILE: Record<string, string> = {
 
 function assertAdmin(locals: App.Locals) {
   const userEmail = locals.user?.email;
-  if (!userEmail || userEmail !== env.ADMIN_EMAIL) {
+  if (!userEmail || userEmail !== ADMIN_EMAIL) {
     throw error(403, 'Forbidden');
   }
 }

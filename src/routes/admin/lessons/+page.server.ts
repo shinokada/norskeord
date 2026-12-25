@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { redirect, error } from '@sveltejs/kit';
-import { ADMIN_USER_ID, SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { ADMIN_USER_ID, SUPABASE_SERVICE_ROLE_KEY } from '$app/env/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import type { PageServerLoad, Actions } from './$types';
 
 // Use the service role client so we bypass RLS and can read/write daily_lessons freely.
@@ -90,6 +90,7 @@ export const actions: Actions = {
         ...(lesson_date ? { lesson_date } : {})
       })
       .eq('id', id);
+
     if (err) throw error(500, err.message);
 
     return { success: true };

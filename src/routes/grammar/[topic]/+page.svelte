@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { GRAMMAR_RULES } from '$lib/grammar/rules';
   import TopicTabs from '$lib/components/grammar/TopicTabs.svelte';
   import TopicNav from '$lib/components/grammar/TopicNav.svelte';

@@ -9,22 +9,22 @@
  * never import it from client-side code.
  */
 
-import { env } from '$env/dynamic/private';
+import { GITHUB_TOKEN, GITHUB_OWNER, GITHUB_REPO, GITHUB_BRANCH } from '$app/env/private';
 
 const BASE = 'https://api.github.com';
 
 function headers() {
   return {
-    Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+    Authorization: `Bearer ${GITHUB_TOKEN}`,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28'
   };
 }
 
 function repoConfig() {
-  const owner = env.GITHUB_OWNER;
-  const repo = env.GITHUB_REPO;
-  const branch = env.GITHUB_BRANCH ?? 'main';
+  const owner = GITHUB_OWNER;
+  const repo = GITHUB_REPO;
+  const branch = GITHUB_BRANCH ?? 'main';
   if (!owner || !repo) {
     throw new Error('GITHUB_OWNER and GITHUB_REPO must be set');
   }

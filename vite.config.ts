@@ -1,3 +1,6 @@
+import adapter from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { mdsvex } from 'mdsvex';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
@@ -20,7 +23,24 @@ export default defineConfig(({ mode }) => {
       allowedHosts: true
     },
     plugins: [
-      sveltekit(),
+      sveltekit({
+        extensions: ['.svelte', '.md'],
+        preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
+        adapter: adapter(),
+        prerender: {
+          handleHttpError: ({ path, referrer, message }) => {
+            // Cross-links in blog posts may reference future or unpublished posts.
+            // Warn instead of throwing so the build doesn't fail.
+            if (path.startsWith('/blog/')) {
+              console.warn(`Prerender warning: ${message} (linked from ${referrer})`);
+
+              return;
+            }
+
+            throw new Error(message);
+          }
+        }
+      }),
       tailwindcss(),
       devtoolsJson(),
       VitePWA({

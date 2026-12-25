@@ -8,7 +8,7 @@ import { deriveTrialFlags } from '$lib/trial';
 import { legacyGrammarRedirect } from '$lib/grammar/legacy-redirects';
 import type { Handle } from '@sveltejs/kit';
 // hooks.server.ts
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 
 // Derives "sb-<project-ref>-auth-token" from the Supabase URL.
 // The project ref is already public — it's in the URL and visible in DevTools.

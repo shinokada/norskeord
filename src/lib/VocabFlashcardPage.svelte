@@ -2,7 +2,7 @@
   import { getSessionLimit, resolveSessionLimit } from '$lib/session-limit';
   import { computeDuePool, dealChunk, pickUnseenFirst } from '$lib/due-deck';
   import { onMount, untrack } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
   import { supabase } from '$lib/supabase';
   import { Flashcard, ArrowLeft, ArrowRight } from '$lib';
@@ -37,7 +37,6 @@
     label: string;
     href: string;
   }
-
   interface LockedNav {
     count: number;
     href: string;
@@ -1195,7 +1194,8 @@
             stroke="currentColor"
             class="h-7 w-7"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"
+            ></path>
           </svg>
         </span>
       {/if}
@@ -1211,7 +1211,7 @@
           stroke="currentColor"
           class="h-7 w-7"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
         </svg>
       </span>
       <!-- aria-live region: announces card content to screen readers on flip/advance -->

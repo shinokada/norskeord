@@ -18,7 +18,7 @@ import {
   LEMONSQUEEZY_STORE_ID,
   LEMONSQUEEZY_VARIANT_ID,
   LEMONSQUEEZY_VARIANT_ID_ANNUAL
-} from '$env/static/private';
+} from '$app/env/private';
 import type { RequestHandler } from './$types';
 import { successRedirectUrl } from '$lib/post-payment';
 

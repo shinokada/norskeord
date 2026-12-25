@@ -10,7 +10,7 @@
  */
 
 import { createHmac } from 'crypto';
-import { UNSUBSCRIBE_SECRET, APP_URL } from '$env/static/private';
+import { UNSUBSCRIBE_SECRET, APP_URL } from '$app/env/private';
 
 export type UnsubscribeAction = 'lesson' | 'reminder' | 'welcome';
 

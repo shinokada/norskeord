@@ -17,7 +17,7 @@
  * rejected every login with "Bot check failed"). On Vercel both read the same variables.
  */
 
-import { env } from '$env/dynamic/private';
+import { TURNSTILE_SECRET_KEY } from '$app/env/private';
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -29,7 +29,7 @@ const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/sit
  * @returns true if the token is valid, false otherwise.
  */
 export async function verifyTurnstileToken(token: string, remoteIp?: string): Promise<boolean> {
-  const secret = env.TURNSTILE_SECRET_KEY;
+  const secret = TURNSTILE_SECRET_KEY;
 
   if (!secret) {
     // Missing key — fail open only in development so the app stays usable without config.

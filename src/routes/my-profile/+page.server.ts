@@ -1,6 +1,6 @@
 import { redirect, fail } from '@sveltejs/kit';
-import { SUPABASE_SERVICE_ROLE_KEY, LEMONSQUEEZY_API_KEY } from '$env/static/private';
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SUPABASE_SERVICE_ROLE_KEY, LEMONSQUEEZY_API_KEY } from '$app/env/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import { createClient } from '@supabase/supabase-js';
 import { getProfile, upsertProfile, deleteAccount } from '$lib/server/profile';
 import { clearSupabaseSessionCookies } from '$lib/server/supabase-session';

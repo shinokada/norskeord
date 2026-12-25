@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
   import type { CardProgress, GrammarQuestion, GrammarRule } from '$lib/types';
   import {
@@ -31,17 +31,18 @@
     nextLevel = null,
     nextSet = null,
     onprogressloaded
+
+    /** Set when the pool is scoped to one level: the summary then offers "see all levels". */
+    /** Set when a higher level has playable questions: the summary links to it. */
+    /** Set when the pool is one practice set and another follows: the summary links to it first. */
+    /** Called once with the loaded progress map, before the first session is built. */
   }: {
     questions: GrammarQuestion[];
     rule: GrammarRule | undefined;
     userId: string | null;
-    /** Set when the pool is scoped to one level: the summary then offers "see all levels". */
     allLevelsHref?: string | null;
-    /** Set when a higher level has playable questions: the summary links to it. */
     nextLevel?: { level: string; href: string } | null;
-    /** Set when the pool is one practice set and another follows: the summary links to it first. */
     nextSet?: { title: string; href: string } | null;
-    /** Called once with the loaded progress map, before the first session is built. */
     onprogressloaded?: (map: Record<string, CardProgress>) => void;
   } = $props();
 
@@ -81,9 +82,11 @@
   // Single-topic pages pass `rule`; chapter practice mixes topics, so it passes
   // none and each question's own topic rule is shown after answering.
   let currentRule = $derived(rule ?? (current ? GRAMMAR_RULES[current.topic] : undefined));
+
   let progress = $derived(
     questions.length > 0 ? Math.round((currentIndex / questions.length) * 100) : 0
   );
+
   // Due count for this session's own questions (the pool), not the learner's whole grammar map.
   let dueSoon = $derived(
     countDueToday(

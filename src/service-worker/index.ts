@@ -6,16 +6,13 @@
  *  - `notificationclick` event: focuses the app or opens a new window
  *
  * SvelteKit automatically registers this file as the service worker when
- * it exists at src/service-worker.ts. The VitePWA plugin handles its own
+ * it exists at src/service-worker/index.ts. The VitePWA plugin handles its own
  * workbox service worker separately; this file adds push support on top.
  *
- * Note: `self` is typed as ServiceWorkerGlobalScope below. TypeScript
- * requires the `webworker` lib for this — SvelteKit adds it automatically
- * via the `kit.serviceWorker` tsconfig override.
+ * Types come from ./tsconfig.json, and `self` is typed by `$app/service-worker`.
  */
 
-/// <reference lib="webworker" />
-declare const self: ServiceWorkerGlobalScope;
+import { self } from '$app/service-worker';
 
 // ── Skip waiting (PWA update prompt) ─────────────────────────────────────────
 // vite-plugin-pwa sends a SKIP_WAITING message when the user clicks "Reload".
@@ -46,7 +43,6 @@ self.addEventListener('push', (event) => {
     icon: '/android-chrome-192x192.png',
     badge: '/android-chrome-192x192.png',
     tag: 'norskeord-daily-reminder', // Collapses duplicate notifications
-    renotify: false,
     data: { url: '/' }
   };
 

@@ -1,15 +1,15 @@
 import { json, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { GRAMMAR_FILE_PATH, ADMIN_EMAIL } from '$app/env/private';
 import { readJsonFile, writeJsonFile } from '$lib/admin/github';
 import { validateQuestion } from '$lib/admin/questionUtils';
 import type { RequestHandler } from './$types';
 import type { GrammarQuestion } from '$lib/types';
 
-const FILE_PATH = env.GRAMMAR_FILE_PATH ?? 'src/lib/data/grammar.json';
+const FILE_PATH = GRAMMAR_FILE_PATH ?? 'src/lib/data/grammar.json';
 
 function assertAdmin(locals: App.Locals) {
   const userEmail = locals.user?.email;
-  if (!userEmail || userEmail !== env.ADMIN_EMAIL) {
+  if (!userEmail || userEmail !== ADMIN_EMAIL) {
     throw error(403, 'Forbidden');
   }
 }

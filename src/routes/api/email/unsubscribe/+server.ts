@@ -12,8 +12,8 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
-import { UNSUBSCRIBE_SECRET, SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { UNSUBSCRIBE_SECRET, SUPABASE_SERVICE_ROLE_KEY } from '$app/env/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 import { createHmac, timingSafeEqual } from 'crypto';
 import type { RequestHandler } from './$types';
 

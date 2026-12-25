@@ -6,7 +6,7 @@
  * /api/plan) on prerendered pages, where `page.data.user` is null. The days left are worked out
  * in the browser, so the number is right after a page is cached or a tab stays open.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { page } from '$app/state';
 import * as m from '$lib/paraglide/messages.js';
 import { authStore } from '$lib/stores/auth.svelte';
