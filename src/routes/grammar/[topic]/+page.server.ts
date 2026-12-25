@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
-import { freeGrammarQuestionIds } from '$lib/access';
-import { GRAMMAR_RULES } from '$lib/grammar/rules';
-import { loadGrammarLevels } from '$lib/grammar/level-loader';
-import { questionsForPlan } from '$lib/grammar/gated-questions';
-import { levelCountsFor } from '$lib/grammar/topic-page';
-import { topicMetaTags } from '$lib/grammar/seo';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
+import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+import { loadGrammarLevels } from '#lib/grammar/level-loader.ts';
+import { questionsForPlan } from '#lib/grammar/gated-questions.ts';
+import { levelCountsFor } from '#lib/grammar/topic-page.ts';
+import { topicMetaTags } from '#lib/grammar/seo.ts';
 
 // Server-rendered since Phase 6b (grammar-update.md): the rule text, breadcrumb
 // and meta must be in the HTML for crawlers. GrammarSession only starts in

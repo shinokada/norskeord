@@ -9,14 +9,14 @@ const { mockRpc, mockVerify } = vi.hoisted(() => ({
   mockVerify: vi.fn()
 }));
 
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
   SUPABASE_SERVICE_ROLE_KEY: 'test-service-role-key',
   LEMONSQUEEZY_WEBHOOK_SECRET: 'test-webhook-secret',
   LEMONSQUEEZY_VARIANT_ID: '333',
   LEMONSQUEEZY_VARIANT_ID_ANNUAL: '444'
 }));
 
-vi.mock('$env/static/public', () => ({
+vi.mock('$app/env/public', () => ({
   PUBLIC_SUPABASE_URL: 'https://test.supabase.co'
 }));
 
@@ -24,8 +24,8 @@ vi.mock('@supabase/supabase-js', () => ({
   createClient: vi.fn(() => ({ rpc: mockRpc }))
 }));
 
-vi.mock('$lib/server/lemonsqueezy', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/server/lemonsqueezy')>();
+vi.mock('#lib/server/lemonsqueezy.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('#lib/server/lemonsqueezy.ts')>();
   return { ...actual, verifyLemonSqueezyWebhook: mockVerify };
 });
 

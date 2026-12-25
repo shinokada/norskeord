@@ -1,12 +1,12 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 import type { MetaProps } from 'runes-meta-tags';
 import {
   recordContentUsage,
   shouldBlock,
   secondsUntilUtcMidnight
-} from '$lib/server/content-usage';
+} from '#lib/server/content-usage.ts';
 
 // Phase 9 (ai-docs/implementation/uttrykk-category.md): a virtual, read-only
 // "study all" deck over every uttrykk-c.json entry, regardless of category.
@@ -19,7 +19,7 @@ import {
 // deliberately has no ?theme= filter — C's real categories already serve as
 // its browse dimension via the existing c/{category} pages.
 const uttrykkCLoader = () =>
-  import('$lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
+  import('#lib/data/uttrykk-c.json') as unknown as Promise<{ default: VocabEntry[] }>;
 
 export const load: PageServerLoad = async ({ locals, setHeaders }) => {
   const isPlus = locals.plan === 'plus';

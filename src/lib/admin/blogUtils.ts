@@ -1,4 +1,4 @@
-import type { PostMeta, DeckLink } from '$lib/blog';
+import type { PostMeta, DeckLink } from '#lib/blog.ts';
 
 export interface BlogPost {
   /** Filename without extension, e.g. 'bytte-vs-skifte'. Stable key for drafts. */

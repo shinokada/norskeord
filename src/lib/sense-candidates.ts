@@ -4,7 +4,7 @@
  * Pure classification behind scripts/find-sense-candidates.ts (the read-only
  * report of vocab entries that may need splitting into separate senses; see
  * ai-docs/implementation/vocab-multiple-senses.md, Phase 1b). Lives in src/lib
- * so it is unit-tested like everything else. It must stay free of `$lib` imports:
+ * so it is unit-tested like everything else. It must stay free of `#lib` imports:
  * the script runs under tsx, which does not resolve that alias.
  *
  * Tiers:
@@ -44,7 +44,7 @@ export interface SenseReport {
   unknownReviewIds: string[];
 }
 
-/** Same behaviour as bareLemma in quiz.ts (kept local: quiz.ts imports `$lib`). */
+/** Same behaviour as bareLemma in quiz.ts (kept local: quiz.ts imports `#lib`). */
 export function bareLemma(norsk: string): string {
   return norsk
     .replace(/^å\s+/i, '')

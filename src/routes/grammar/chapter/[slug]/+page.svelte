@@ -1,23 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '$lib/progress';
-  import { buildGrammarProgress } from '$lib/grammar/progress';
-  import { chapterBySlug } from '$lib/grammar/taxonomy';
+  import { loadGrammarProgressMap, loadGrammarProgressFromSupabase } from '#lib/progress.ts';
+  import { buildGrammarProgress } from '#lib/grammar/progress.ts';
+  import { chapterBySlug } from '#lib/grammar/taxonomy.ts';
   import {
     chapterEntryBySlug,
     chapterPlayable,
     countLockedTopics,
     parseLevelParam,
     topicHref
-  } from '$lib/grammar/overview';
-  import TopicRow from '$lib/components/grammar/TopicRow.svelte';
-  import GrammarSession from '$lib/components/grammar/GrammarSession.svelte';
-  import PlusCtas from '$lib/components/PlusCtas.svelte';
-  import { trialOffered } from '$lib/trial';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import type { CardProgress, GrammarQuestion } from '$lib/types';
-  import * as m from '$lib/paraglide/messages';
+  } from '#lib/grammar/overview.ts';
+  import TopicRow from '#lib/components/grammar/TopicRow.svelte';
+  import GrammarSession from '#lib/components/grammar/GrammarSession.svelte';
+  import PlusCtas from '#lib/components/PlusCtas.svelte';
+  import { trialOffered } from '#lib/trial.ts';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import type { CardProgress, GrammarQuestion } from '#lib/types.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   // grammar-update.md Phase 5: a chapter's sections and topics in book order,
   // each topic with its level badges, progress and free / Plus state inline

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
   LEMONSQUEEZY_API_KEY: 'test-key',
   LEMONSQUEEZY_STORE_ID: 'store-1',
   LEMONSQUEEZY_VARIANT_ID: 'variant-month',

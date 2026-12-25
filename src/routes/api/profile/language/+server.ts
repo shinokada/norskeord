@@ -10,8 +10,8 @@
  * Auth: requires a valid session cookie (locals.user).
  */
 import { json } from '@sveltejs/kit';
-import { upsertProfile } from '$lib/server/profile';
-import { LANGUAGES } from '$lib/config';
+import { upsertProfile } from '#lib/server/profile.ts';
+import { LANGUAGES } from '#lib/config.ts';
 import type { RequestHandler } from './$types';
 
 const VALID_LOCALES = Object.values(LANGUAGES).map((l) => l.code);

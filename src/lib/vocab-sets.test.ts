@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import type { CEFRLevel } from '$lib/types';
-import { CONTENT_INDEX, categoryCount } from '$lib/content-index';
+import type { CEFRLevel } from '#lib/types.ts';
+import { CONTENT_INDEX, categoryCount } from '#lib/content-index.ts';
 import {
   VOCAB_SET_INDEX,
   findVocabSet,

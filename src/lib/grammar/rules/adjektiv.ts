@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/adjektiv.ts
 // Rules for chapter 9 · Adjektiv (Part 2). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const ADJEKTIV_RULES: Record<string, GrammarRule> = {
   'adj-agreement': {

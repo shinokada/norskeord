@@ -2,7 +2,7 @@
  * Email helpers for the free-trial abuse limits
  * (ai-docs/implementation/free-trial.md, decision 9).
  *
- * Pure: no `$env` and no `$lib` imports, so the Vitest tests and `scripts/trial-claim-key.ts`
+ * Pure: no `$env` and no `#lib` imports, so the Vitest tests and `scripts/trial-claim-key.ts`
  * can use it directly. Uses WebCrypto (`crypto.subtle`), as `verifyLemonSqueezyWebhook` does.
  */
 import { DISPOSABLE_DOMAINS } from './disposable-domains';

@@ -1,8 +1,8 @@
 import { FSRS, createEmptyCard, Rating, generatorParameters } from 'ts-fsrs';
 import type { Grade } from 'ts-fsrs';
-import type { FSRSRating, CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
-import type { VocabEntry, GrammarQuestion } from '$lib/types';
-import { supabase } from '$lib/supabase';
+import type { FSRSRating, CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import type { VocabEntry, GrammarQuestion } from '#lib/types.ts';
+import { supabase } from '#lib/supabase.ts';
 
 // enable_short_term: false disables ts-fsrs's sub-day (re)learning steps for every
 // instance below. Without it, a first-time "Hard"/"Good" rating on a brand-new card
@@ -201,7 +201,7 @@ async function remapStaleKeys(
 ): Promise<Record<string, CardProgress>> {
   if (!hasStaleKeys(map)) return map;
 
-  const { default: idMigrationMap } = (await import('$lib/data/id-migration-map.json')) as {
+  const { default: idMigrationMap } = (await import('#lib/data/id-migration-map.json')) as {
     default: Record<string, string>;
   };
 
@@ -752,7 +752,7 @@ export interface GetDueGrammarItemsOptions {
   topic?: GrammarTopic;
   /**
    * Live id -> { topic, level } resolver, normally `resolveGrammarQuestion`
-   * from `$lib/grammar/id-index`. When given, topic/level filtering and the
+   * from `#lib/grammar/id-index.ts`. When given, topic/level filtering and the
    * returned `level` use the question's CURRENT values instead of the stored
    * snapshot, and ids that no longer exist in grammar.json are dropped.
    *

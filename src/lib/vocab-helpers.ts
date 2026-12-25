@@ -2,9 +2,9 @@
 // Utility functions for VocabEntry and GrammarQuestion.
 // Kept separate from types.ts so types.ts stays declaration-only.
 
-import type { VocabEntry, FlashcardLanguage, GrammarQuestion, CEFRLevel } from '$lib/types';
-import * as m from '$lib/paraglide/messages.js';
-import { removeHyphensAndCapitalize } from '$lib/utils';
+import type { VocabEntry, FlashcardLanguage, GrammarQuestion, CEFRLevel } from '#lib/types.ts';
+import * as m from '#lib/paraglide/messages.js';
+import { removeHyphensAndCapitalize } from '#lib/utils.ts';
 
 // ── Vocab ────────────────────────────────────────────────────────────────────
 

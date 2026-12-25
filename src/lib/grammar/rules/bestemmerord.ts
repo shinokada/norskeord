@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/bestemmerord.ts
 // Rules for chapter 10 · Bestemmerord (Part 2). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const BESTEMMERORD_RULES: Record<string, GrammarRule> = {
   'denne-dette-disse': {

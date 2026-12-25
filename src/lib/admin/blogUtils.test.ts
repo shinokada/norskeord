@@ -10,7 +10,7 @@ import {
   blankPost,
   CANONICAL_TAGS
 } from './blogUtils';
-import type { PostMeta } from '$lib/blog';
+import type { PostMeta } from '#lib/blog.ts';
 
 // ── Fixtures ──────────────────────────────────────────────────────────────────
 

@@ -15,16 +15,22 @@
  */
 import { json } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
-import { PUBLIC_SUPABASE_URL } from '$env/static/public';
-import { SUPABASE_SERVICE_ROLE_KEY, LEMONSQUEEZY_WEBHOOK_SECRET } from '$env/static/private';
-import { LEMONSQUEEZY_VARIANT_ID, LEMONSQUEEZY_VARIANT_ID_ANNUAL } from '$env/static/private';
+import { PUBLIC_SUPABASE_URL } from '$app/env/public';
+
+import {
+  SUPABASE_SERVICE_ROLE_KEY,
+  LEMONSQUEEZY_WEBHOOK_SECRET,
+  LEMONSQUEEZY_VARIANT_ID,
+  LEMONSQUEEZY_VARIANT_ID_ANNUAL
+} from '$app/env/private';
+
 import {
   verifyLemonSqueezyWebhook,
   billingIntervalFromVariant,
   subscriptionValidUntil,
   type LemonSqueezyWebhookPayload,
   type SubscriptionStatus
-} from '$lib/server/lemonsqueezy';
+} from '#lib/server/lemonsqueezy.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -77,10 +83,12 @@ export const POST: RequestHandler = async ({ request }) => {
         lsStatus === 'active' || lsStatus === 'on_trial'
           ? 'active'
           : lsStatus === 'cancelled'
-            ? 'cancelled' // LS sends subscription_updated after a cancel; don't downgrade the label to past_due
-            : lsStatus === 'expired'
+            ? 'cancelled'
+            : // LS sends subscription_updated after a cancel; don't downgrade the label to past_due
+              lsStatus === 'expired'
               ? 'expired'
               : 'past_due';
+
       // 'unpaid' means a renewal payment failed and LS is (or has finished) dunning.
       // Lemon Squeezy can leave a subscription in this state indefinitely with no
       // ends_at set, so we must not grant Plus while status is unpaid — otherwise

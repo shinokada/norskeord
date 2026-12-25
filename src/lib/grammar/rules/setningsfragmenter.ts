@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/setningsfragmenter.ts
 // Rules for chapter 6 · Setningsfragmenter (Part 1). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const SETNINGSFRAGMENTER_RULES: Record<string, GrammarRule> = {
   'setningsfragment-uttrykk': {

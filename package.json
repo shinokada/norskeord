@@ -53,8 +53,9 @@
     "@eslint/js": "^10.0.1",
     "@inlang/paraglide-js": "^2.29.3",
     "@playwright/test": "^1.66.1",
-    "@sveltejs/adapter-vercel": "^6.3.5",
-    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/adapter-vercel": "^7.0.0",
+    "@sveltejs/kit": "^3.0.0",
+    "@sveltejs/load-config": "^0.2.2",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
@@ -103,5 +104,9 @@
     "resend": "^6.51.2",
     "svelte-confetti": "^2.3.2",
     "ts-fsrs": "^5.4.2"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

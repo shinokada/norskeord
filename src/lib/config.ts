@@ -2,7 +2,7 @@
 // Pure constants derived from the domain model.
 // No runtime logic — safe to import anywhere including SSR and service workers.
 
-import type { CEFRLevel } from '$lib/types';
+import type { CEFRLevel } from '#lib/types.ts';
 
 /**
  * The level hub slugs in learning order (A1 → C). Used for previous/next links on
@@ -425,7 +425,7 @@ export const FREE_QUIZ_CATEGORIES = new Set<string>([
  * A1 will still show as "free" while filtered to B1.
  */
 export const FREE_GRAMMAR_TOPICS: Partial<
-  Record<import('$lib/types').GrammarTopic, readonly import('$lib/types').CEFRLevel[] | 'all'>
+  Record<import('#lib/types.ts').GrammarTopic, readonly import('#lib/types.ts').CEFRLevel[] | 'all'>
 > = {
   'modal-verb-order': ['A1'],
   // Nivå A1 topics (free) — see ai-docs/implementation/a1-quiz-and-grammar.md Phase 4.

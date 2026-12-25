@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { getSessionLimit, resolveSessionLimit } from '$lib/session-limit';
-  import { computeDuePool, dealChunk, pickUnseenFirst } from '$lib/due-deck';
+  import { getSessionLimit, resolveSessionLimit } from '#lib/session-limit.ts';
+  import { computeDuePool, dealChunk, pickUnseenFirst } from '#lib/due-deck.ts';
   import { onMount, untrack } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
-  import { supabase } from '$lib/supabase';
-  import { Flashcard, ArrowLeft, ArrowRight } from '$lib';
-  import SpeakButton from '$lib/SpeakButton.svelte';
-  import type { VocabEntry, FlashcardLanguage, FSRSRating, CardProgress } from '$lib/types';
-  import { LANGUAGES } from '$lib/config';
-  import { getTranslation, getExampleTranslation } from '$lib/vocab-helpers';
-  import { resolveTargetEntry, type DeckTarget } from '$lib/deck-target';
-  import { spaceSiblings } from '$lib/sibling-spacing';
-  import { siblingKey } from '$lib/quiz';
+  import { supabase } from '#lib/supabase.ts';
+  import { Flashcard, ArrowLeft, ArrowRight } from '#lib';
+  import SpeakButton from '#lib/SpeakButton.svelte';
+  import type { VocabEntry, FlashcardLanguage, FSRSRating, CardProgress } from '#lib/types.ts';
+  import { LANGUAGES } from '#lib/config.ts';
+  import { getTranslation, getExampleTranslation } from '#lib/vocab-helpers.ts';
+  import { resolveTargetEntry, type DeckTarget } from '#lib/deck-target.ts';
+  import { spaceSiblings } from '#lib/sibling-spacing.ts';
+  import { siblingKey } from '#lib/quiz.ts';
   import {
     saveProgress,
     loadProgressMap,
@@ -23,21 +23,20 @@
     PROGRESS_WRITE_TIMEOUT_MS,
     vocabKey,
     getFsrs
-  } from '$lib/progress';
-  import { countDueForPlan } from '$lib/due-count';
-  import { checkCelebration } from '$lib/celebrations.svelte';
+  } from '#lib/progress.ts';
+  import { countDueForPlan } from '#lib/due-count.ts';
+  import { checkCelebration } from '#lib/celebrations.svelte.ts';
   import { State } from 'ts-fsrs';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import * as m from '$lib/paraglide/messages.js';
-  import PlusUpsell from '$lib/components/PlusUpsell.svelte';
-  import TrialModal from '$lib/components/TrialModal.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import PlusUpsell from '#lib/components/PlusUpsell.svelte';
+  import TrialModal from '#lib/components/TrialModal.svelte';
 
   interface CategoryNav {
     slug: string;
     label: string;
     href: string;
   }
-
   interface LockedNav {
     count: number;
     href: string;
@@ -321,7 +320,7 @@
   /** Fix 1 (replaces the old 2-B `buildDueDeck`): the fixed pool of
    * due+new cards for this visit, plus the chunk-dealing that lets
    * `restart()` loop the same batch instead of shrinking toward empty.
-   * Extracted to `$lib/due-deck.ts` (pure functions, unit tested in
+   * Extracted to `#lib/due-deck.ts` (pure functions, unit tested in
    * `due-deck.test.ts`) — this component only owns the `$state` (the pool
    * and deal index) and calls them as plain functions on that state. */
 
@@ -1116,7 +1115,7 @@
         {#if nextSet && setStudied}
           <a
             href={nextSet.href}
-            data-sveltekit-noscroll
+            data-sveltekit-reset="false"
             class="rounded-lg bg-white px-6 py-3 text-lg font-medium text-blue-700 hover:bg-white/90 focus:ring-4 focus:ring-blue-300 focus:outline-none"
           >
             {m.grammar_summary_next_set({ set: nextSet.label })}
@@ -1195,7 +1194,8 @@
             stroke="currentColor"
             class="h-7 w-7"
           >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"
+            ></path>
           </svg>
         </span>
       {/if}
@@ -1211,7 +1211,7 @@
           stroke="currentColor"
           class="h-7 w-7"
         >
-          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
         </svg>
       </span>
       <!-- aria-live region: announces card content to screen readers on flip/advance -->

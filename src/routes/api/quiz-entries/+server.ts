@@ -6,7 +6,7 @@
  * visitor downloaded every Plus entry. The page now asks this endpoint, and only
  * when the user clicks Start.
  *
- * The gate is `selectQuizEntries` (`$lib/quiz-gate`): Plus gets every quizable entry
+ * The gate is `selectQuizEntries` (`#lib/quiz-gate.ts`): Plus gets every quizable entry
  * of the level (and category), free and guest callers only the entries that pass the
  * free quiz policy. The answer options (`distractors`) follow the same gate, so a
  * locked word is never offered as an option. The plan comes from `locals.plan`
@@ -22,9 +22,9 @@
  */
 
 import type { RequestHandler } from './$types';
-import { selectClozeEntries, selectQuizEntries } from '$lib/quiz-gate';
-import { isQuizLevel, loadClozeSources, loadQuizSources } from '$lib/server/quiz-sources';
-import { recordContentUsage, shouldBlock, rateLimitedResponse } from '$lib/server/content-usage';
+import { selectClozeEntries, selectQuizEntries } from '#lib/quiz-gate.ts';
+import { isQuizLevel, loadClozeSources, loadQuizSources } from '#lib/server/quiz-sources.ts';
+import { recordContentUsage, shouldBlock, rateLimitedResponse } from '#lib/server/content-usage.ts';
 
 const MAX_CATEGORY_LENGTH = 100;
 

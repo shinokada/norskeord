@@ -9,7 +9,7 @@
 // NOT "top N themes by count" (that formula breaks badly at B2, where
 // `idioms` alone is 80% of the deck — see the doc).
 
-import type { UttrykkThemeLevel } from '$lib/config';
+import type { UttrykkThemeLevel } from '#lib/config.ts';
 
 /**
  * Free-to-study uttrykk themes per level (real entries, real FSRS — not a

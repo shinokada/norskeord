@@ -1,7 +1,7 @@
-import type { VocabEntry, CardProgress, FlashcardLanguage, FSRSRating } from '$lib/types';
-import { getTranslation } from '$lib/vocab-helpers';
-import { vocabKey } from '$lib/progress';
-import { spaceSiblings } from '$lib/sibling-spacing';
+import type { VocabEntry, CardProgress, FlashcardLanguage, FSRSRating } from '#lib/types.ts';
+import { getTranslation } from '#lib/vocab-helpers.ts';
+import { vocabKey } from '#lib/progress.ts';
+import { spaceSiblings } from '#lib/sibling-spacing.ts';
 
 // ── Shuffle ───────────────────────────────────────────────────────────────────
 

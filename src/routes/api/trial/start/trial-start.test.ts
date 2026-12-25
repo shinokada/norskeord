@@ -8,12 +8,12 @@ const { mockRpc } = vi.hoisted(() => ({
   mockRpc: vi.fn()
 }));
 
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
   SUPABASE_SERVICE_ROLE_KEY: 'test-service-role-key',
   TRIAL_CLAIM_SECRET: 'test-claim-secret'
 }));
 
-vi.mock('$env/static/public', () => ({
+vi.mock('$app/env/public', () => ({
   PUBLIC_SUPABASE_URL: 'https://test.supabase.co'
 }));
 

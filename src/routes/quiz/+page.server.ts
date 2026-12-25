@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getClozeCategoryCounts, getQuizCategoryCounts } from '$lib/server/quiz-sources';
+import { getClozeCategoryCounts, getQuizCategoryCounts } from '#lib/server/quiz-sources.ts';
 
 export const ssr = false;
 

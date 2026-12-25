@@ -11,12 +11,12 @@
 // so this module stays light and testable. It uses the *live* location of each
 // id, not the stored CardProgress snapshot, like the rest of the page.
 
-import type { CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
-import type { UttrykkThemeLevel } from '$lib/config';
-import type { StatRow } from '$lib/stats';
-import { isFreeGrammarTopic, isPlusCategory, isPlusOnlyEntry } from '$lib/access';
-import { isFreeUttrykkTheme } from '$lib/uttrykk-gating';
-import { UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
+import type { CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import type { UttrykkThemeLevel } from '#lib/config.ts';
+import type { StatRow } from '#lib/stats.ts';
+import { isFreeGrammarTopic, isPlusCategory, isPlusOnlyEntry } from '#lib/access.ts';
+import { isFreeUttrykkTheme } from '#lib/uttrykk-gating.ts';
+import { UTTRYKK_OTHERS_THEME } from '#lib/vocab-helpers.ts';
 
 export interface ResolvedLocation {
   level: CEFRLevel;

@@ -9,12 +9,12 @@
    */
   import { page } from '$app/state';
   import { DarkMode } from 'flowbite-svelte';
-  import { authStore } from '$lib/stores/auth.svelte';
-  import { trialView } from '$lib/stores/trial.svelte';
-  import { localeStore, type Locale } from '$lib/localeStore.svelte';
-  import { LANGUAGES } from '$lib/config';
-  import { logout, switchLocale } from '$lib/nav-actions';
-  import * as m from '$lib/paraglide/messages.js';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
+  import { trialView } from '#lib/stores/trial.svelte.ts';
+  import { localeStore, type Locale } from '#lib/localeStore.svelte.ts';
+  import { LANGUAGES } from '#lib/config.ts';
+  import { logout, switchLocale } from '#lib/nav-actions.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     /** Show the interface-language buttons. */

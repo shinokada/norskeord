@@ -5,7 +5,7 @@
  * so they always reflect the same value and stay in sync with each other.
  *
  * Usage:
- *   import { localeStore } from '$lib/localeStore.svelte';
+ *   import { localeStore } from '#lib/localeStore.svelte.ts';
  *
  *   // Read
  *   localeStore.current   // 'en' | 'nb'
@@ -13,8 +13,8 @@
  *   // Write (updates paraglide + localStorage + the store atomically)
  *   localeStore.set('nb');
  */
-import { getLocale, setLocale } from '$lib/paraglide/runtime';
-import { LANGUAGES } from '$lib/config';
+import { getLocale, setLocale } from '#lib/paraglide/runtime.js';
+import { LANGUAGES } from '#lib/config.ts';
 
 export type Locale = (typeof LANGUAGES)[keyof typeof LANGUAGES]['code']; // 'nb' | 'en' | 'es' | 'uk'
 

@@ -17,10 +17,10 @@
     buildReviewHref,
     type ReviewType,
     LEARNING_REPS_THRESHOLD
-  } from '$lib/stats';
-  import type { CEFRLevel } from '$lib/types';
-  import { SetsOpen, openKeyFor } from '$lib/stores/sets-open.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  } from '#lib/stats.ts';
+  import type { CEFRLevel } from '#lib/types.ts';
+  import { SetsOpen, openKeyFor } from '#lib/stores/sets-open.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     rows: StatRow[];

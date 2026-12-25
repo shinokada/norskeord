@@ -1,17 +1,17 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { invalidateAll } from '$app/navigation';
-  import type { Profile } from '$lib/server/profile';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { LANGUAGES, FLASHCARD_LANGUAGES } from '$lib/config';
-  import type { FlashcardLanguage } from '$lib/types';
-  import * as m from '$lib/paraglide/messages.js';
-  import Toggle from '$lib/components/ui/Toggle.svelte';
-  import SegmentedControl from '$lib/components/ui/SegmentedControl.svelte';
-  import { toast } from '$lib/stores/toast.svelte';
-  import { getSessionLimit, seedSessionLimit } from '$lib/session-limit';
-  import { seedGrammarLimit } from '$lib/grammar/grammar-limit';
+  import type { Profile } from '#lib/server/profile.ts';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import { LANGUAGES, FLASHCARD_LANGUAGES } from '#lib/config.ts';
+  import type { FlashcardLanguage } from '#lib/types.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import Toggle from '#lib/components/ui/Toggle.svelte';
+  import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
+  import { toast } from '#lib/stores/toast.svelte.ts';
+  import { getSessionLimit, seedSessionLimit } from '#lib/session-limit.ts';
+  import { seedGrammarLimit } from '#lib/grammar/grammar-limit.ts';
 
   let {
     profile,

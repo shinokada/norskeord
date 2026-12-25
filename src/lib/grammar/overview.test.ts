@@ -4,10 +4,10 @@
 // tests keep holding as content is added.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import { isFreeGrammarTopic } from '$lib/access';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_RULES } from './rules';
 import { GRAMMAR_TAXONOMY, orderedTopics, chapterBySlug } from './taxonomy';
 import {

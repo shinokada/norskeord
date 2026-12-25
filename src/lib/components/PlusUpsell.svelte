@@ -12,10 +12,10 @@
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import TrialButton from '$lib/components/TrialButton.svelte';
-  import { trialOffered } from '$lib/trial';
-  import { dismiss, isDismissed, type DismissStorage } from '$lib/plus-upsell-dismiss';
+  import * as m from '#lib/paraglide/messages.js';
+  import TrialButton from '#lib/components/TrialButton.svelte';
+  import { trialOffered } from '#lib/trial.ts';
+  import { dismiss, isDismissed, type DismissStorage } from '#lib/plus-upsell-dismiss.ts';
 
   interface Props {
     heading: string;

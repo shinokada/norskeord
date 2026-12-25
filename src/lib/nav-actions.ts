@@ -3,12 +3,12 @@
  * (ai-docs/implementation/mobile-web-shell.md, Phase 5). They were methods of `Nav.svelte`; both
  * places call these so the behaviour cannot drift apart.
  */
-import { authStore } from '$lib/stores/auth.svelte';
-import { languageStore } from '$lib/stores/language.svelte';
-import { localeStore, type Locale } from '$lib/localeStore.svelte';
-import { parkForLogout } from '$lib/parked-progress';
-import { LANGUAGES, FLASHCARD_LANGUAGES } from '$lib/config';
-import type { FlashcardLanguage } from '$lib/types';
+import { authStore } from '#lib/stores/auth.svelte.ts';
+import { languageStore } from '#lib/stores/language.svelte.ts';
+import { localeStore, type Locale } from '#lib/localeStore.svelte.ts';
+import { parkForLogout } from '#lib/parked-progress.ts';
+import { LANGUAGES, FLASHCARD_LANGUAGES } from '#lib/config.ts';
+import type { FlashcardLanguage } from '#lib/types.ts';
 
 /**
  * Log out and go to the home page with a full reload.

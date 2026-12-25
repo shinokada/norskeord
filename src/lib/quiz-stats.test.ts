@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import type { CEFRLevel, VocabEntry } from '$lib/types';
+import type { CEFRLevel, VocabEntry } from '#lib/types.ts';
 
 // The Plus paths talk to Supabase; mock the client so they run without a network.
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import { QUIZ_LS_PREFIX } from './progress';
 import { mockQuizSelect } from './test-utils/quiz-select';
 import {

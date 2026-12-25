@@ -1,4 +1,4 @@
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 
 /** What a flashcard deep link points at: `?id=<w-NNNNNN>` and/or `?word=<norsk>`. */
 export interface DeckTarget {

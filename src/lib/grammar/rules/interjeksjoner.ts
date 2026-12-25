@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/interjeksjoner.ts
 // Rules for chapter 15 · Interjeksjoner (Part 3). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const INTERJEKSJONER_RULES: Record<string, GrammarRule> = {
   hilseord: {

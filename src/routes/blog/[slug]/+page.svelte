@@ -2,8 +2,8 @@
   import { Badge } from 'flowbite-svelte';
   import type { PageData } from './$types';
   import type { Component } from 'svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import { cefrLevels } from '$lib/blog';
+  import * as m from '#lib/paraglide/messages.js';
+  import { cefrLevels } from '#lib/blog.ts';
 
   let { data }: { data: PageData } = $props();
 

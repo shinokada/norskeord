@@ -18,7 +18,7 @@
  * Results are sorted by score descending, capped at MAX_RESULTS.
  */
 
-import type { SearchEntry, SearchResult } from '$lib/search';
+import type { SearchEntry, SearchResult } from '#lib/search.ts';
 
 export const MAX_RESULTS = 50;
 

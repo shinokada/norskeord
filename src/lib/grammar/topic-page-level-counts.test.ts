@@ -8,8 +8,8 @@
 // with and without a `?level=` scope.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import { freeGrammarQuestionIds } from '$lib/access';
+import grammarData from '#lib/data/grammar.json';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
 import {
   countByLevel,
   levelCountsFor,
@@ -17,7 +17,7 @@ import {
   lockedFromCounts,
   teaserLevelsFrom
 } from './topic-page';
-import type { CEFRLevel, GrammarQuestion } from '$lib/types';
+import type { CEFRLevel, GrammarQuestion } from '#lib/types.ts';
 
 const q = (id: string, cefr: CEFRLevel) => ({ id, cefr });
 

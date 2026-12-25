@@ -8,17 +8,17 @@
  */
 
 import { json, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { readJsonFile, writeJsonFile } from '$lib/admin/github';
-import { emptyReviewState } from '$lib/admin/reviewState';
-import type { ReviewState } from '$lib/admin/reviewState';
+import { REVIEW_STATE_FILE_PATH, ADMIN_EMAIL } from '$app/env/private';
+import { readJsonFile, writeJsonFile } from '#lib/admin/github.ts';
+import { emptyReviewState } from '#lib/admin/reviewState.ts';
+import type { ReviewState } from '#lib/admin/reviewState.ts';
 import type { RequestHandler } from './$types';
 
-const FILE_PATH = env.REVIEW_STATE_FILE_PATH ?? 'src/lib/admin/review-state.json';
+const FILE_PATH = REVIEW_STATE_FILE_PATH ?? 'src/lib/admin/review-state.json';
 
 function assertAdmin(locals: App.Locals) {
   const userEmail = locals.user?.email;
-  if (!userEmail || userEmail !== env.ADMIN_EMAIL) {
+  if (!userEmail || userEmail !== ADMIN_EMAIL) {
     throw error(403, 'Forbidden');
   }
 }

@@ -7,8 +7,8 @@
 // instead of importing the ten vocab/uttrykk content files, which put every
 // entry (Plus ones included) in the client bundle. See
 // ai-docs/implementation/stats-content-gating.md.
-import type { CEFRLevel } from '$lib/types';
-import contentIndex from '$lib/data/content-index.json';
+import type { CEFRLevel } from '#lib/types.ts';
+import contentIndex from '#lib/data/content-index.json';
 
 export type ContentType = 'vocab' | 'uttrykk';
 

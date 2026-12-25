@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { applyAction, deserialize } from '$app/forms';
-  import { PUBLIC_TURNSTILE_SITE_KEY } from '$env/static/public';
-  import * as m from '$lib/paraglide/messages.js';
+  import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
+  import * as m from '#lib/paraglide/messages.js';
   import type { PageData, ActionData } from './$types';
 
   let { data, form }: { data: PageData; form: ActionData } = $props();
@@ -214,6 +214,7 @@
             <p class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
               {m.contact_email_label()}
             </p>
+
             <p
               class="rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
             >

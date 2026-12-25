@@ -14,7 +14,7 @@
   order and moves focus between the sibling tabs.
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     icon: string;

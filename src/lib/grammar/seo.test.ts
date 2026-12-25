@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { GrammarTopic } from '$lib/types';
-import { FREE_GRAMMAR_TOPICS } from '$lib/config';
+import type { GrammarTopic } from '#lib/types.ts';
+import { FREE_GRAMMAR_TOPICS } from '#lib/config.ts';
 import { GRAMMAR_RULES } from './rules';
 import { META_DESCRIPTION_MAX, indexableTopics, isIndexableTopic, topicMetaTags } from './seo';
 

@@ -1,4 +1,4 @@
-import type { CardProgress, FSRSRating, GrammarQuestion } from '$lib/types';
+import type { CardProgress, FSRSRating, GrammarQuestion } from '#lib/types.ts';
 
 /**
  * Normalises an answer for flexible matching: lowercase, strip punctuation,

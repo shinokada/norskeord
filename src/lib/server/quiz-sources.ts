@@ -1,12 +1,12 @@
 // src/lib/server/quiz-sources.ts
 // Loads the vocab and uttrykk files the quiz draws from, on the server only
-// (ai-docs/implementation/quiz-server-gating.md). `$lib/server` modules cannot be
+// (ai-docs/implementation/quiz-server-gating.md). `#lib/server` modules cannot be
 // imported by browser code, so none of this content can end up in a client chunk.
 //
 // Dynamic import() keeps a level's files unloaded until a request needs them, and
 // the module cache keeps them after that.
 
-import type { CEFRLevel, VocabEntry } from '$lib/types';
+import type { CEFRLevel, VocabEntry } from '#lib/types.ts';
 import {
   countQuizEntries,
   type ClozeItemData,
@@ -14,30 +14,30 @@ import {
   type QuizCategoryCount,
   type QuizEntryType,
   type QuizSource
-} from '$lib/quiz-gate';
+} from '#lib/quiz-gate.ts';
 
 type Loader = () => Promise<{ default: VocabEntry[] }>;
 
 const LOADERS: Record<CEFRLevel, Record<QuizEntryType, Loader>> = {
   A1: {
-    vocab: () => import('$lib/data/vocab-a1.json') as unknown as ReturnType<Loader>,
-    uttrykk: () => import('$lib/data/uttrykk-a1.json') as unknown as ReturnType<Loader>
+    vocab: () => import('#lib/data/vocab-a1.json') as unknown as ReturnType<Loader>,
+    uttrykk: () => import('#lib/data/uttrykk-a1.json') as unknown as ReturnType<Loader>
   },
   A2: {
-    vocab: () => import('$lib/data/vocab-a2.json') as unknown as ReturnType<Loader>,
-    uttrykk: () => import('$lib/data/uttrykk-a2.json') as unknown as ReturnType<Loader>
+    vocab: () => import('#lib/data/vocab-a2.json') as unknown as ReturnType<Loader>,
+    uttrykk: () => import('#lib/data/uttrykk-a2.json') as unknown as ReturnType<Loader>
   },
   B1: {
-    vocab: () => import('$lib/data/vocab-b1.json') as unknown as ReturnType<Loader>,
-    uttrykk: () => import('$lib/data/uttrykk-b1.json') as unknown as ReturnType<Loader>
+    vocab: () => import('#lib/data/vocab-b1.json') as unknown as ReturnType<Loader>,
+    uttrykk: () => import('#lib/data/uttrykk-b1.json') as unknown as ReturnType<Loader>
   },
   B2: {
-    vocab: () => import('$lib/data/vocab-b2.json') as unknown as ReturnType<Loader>,
-    uttrykk: () => import('$lib/data/uttrykk-b2.json') as unknown as ReturnType<Loader>
+    vocab: () => import('#lib/data/vocab-b2.json') as unknown as ReturnType<Loader>,
+    uttrykk: () => import('#lib/data/uttrykk-b2.json') as unknown as ReturnType<Loader>
   },
   C: {
-    vocab: () => import('$lib/data/vocab-c.json') as unknown as ReturnType<Loader>,
-    uttrykk: () => import('$lib/data/uttrykk-c.json') as unknown as ReturnType<Loader>
+    vocab: () => import('#lib/data/vocab-c.json') as unknown as ReturnType<Loader>,
+    uttrykk: () => import('#lib/data/uttrykk-c.json') as unknown as ReturnType<Loader>
   }
 };
 
@@ -84,24 +84,24 @@ type ClozeLoader = () => Promise<{ default: Record<string, ClozeItemData> }>;
 
 const CLOZE_LOADERS: Record<CEFRLevel, Record<QuizEntryType, ClozeLoader>> = {
   A1: {
-    vocab: () => import('$lib/data/cloze-vocab-a1.json') as unknown as ReturnType<ClozeLoader>,
-    uttrykk: () => import('$lib/data/cloze-uttrykk-a1.json') as unknown as ReturnType<ClozeLoader>
+    vocab: () => import('#lib/data/cloze-vocab-a1.json') as unknown as ReturnType<ClozeLoader>,
+    uttrykk: () => import('#lib/data/cloze-uttrykk-a1.json') as unknown as ReturnType<ClozeLoader>
   },
   A2: {
-    vocab: () => import('$lib/data/cloze-vocab-a2.json') as unknown as ReturnType<ClozeLoader>,
-    uttrykk: () => import('$lib/data/cloze-uttrykk-a2.json') as unknown as ReturnType<ClozeLoader>
+    vocab: () => import('#lib/data/cloze-vocab-a2.json') as unknown as ReturnType<ClozeLoader>,
+    uttrykk: () => import('#lib/data/cloze-uttrykk-a2.json') as unknown as ReturnType<ClozeLoader>
   },
   B1: {
-    vocab: () => import('$lib/data/cloze-vocab-b1.json') as unknown as ReturnType<ClozeLoader>,
-    uttrykk: () => import('$lib/data/cloze-uttrykk-b1.json') as unknown as ReturnType<ClozeLoader>
+    vocab: () => import('#lib/data/cloze-vocab-b1.json') as unknown as ReturnType<ClozeLoader>,
+    uttrykk: () => import('#lib/data/cloze-uttrykk-b1.json') as unknown as ReturnType<ClozeLoader>
   },
   B2: {
-    vocab: () => import('$lib/data/cloze-vocab-b2.json') as unknown as ReturnType<ClozeLoader>,
-    uttrykk: () => import('$lib/data/cloze-uttrykk-b2.json') as unknown as ReturnType<ClozeLoader>
+    vocab: () => import('#lib/data/cloze-vocab-b2.json') as unknown as ReturnType<ClozeLoader>,
+    uttrykk: () => import('#lib/data/cloze-uttrykk-b2.json') as unknown as ReturnType<ClozeLoader>
   },
   C: {
-    vocab: () => import('$lib/data/cloze-vocab-c.json') as unknown as ReturnType<ClozeLoader>,
-    uttrykk: () => import('$lib/data/cloze-uttrykk-c.json') as unknown as ReturnType<ClozeLoader>
+    vocab: () => import('#lib/data/cloze-vocab-c.json') as unknown as ReturnType<ClozeLoader>,
+    uttrykk: () => import('#lib/data/cloze-uttrykk-c.json') as unknown as ReturnType<ClozeLoader>
   }
 };
 
@@ -126,7 +126,7 @@ let clozeCounts: Promise<QuizCategoryCount[]> | null = null;
  * picker. Same shape as `getQuizCategoryCounts`, so `quizPoolSize` works on it. No content.
  */
 export function getClozeCategoryCounts(): Promise<QuizCategoryCount[]> {
-  clozeCounts ??= import('$lib/data/cloze-counts.json')
+  clozeCounts ??= import('#lib/data/cloze-counts.json')
     .then((m) => m.default as unknown as QuizCategoryCount[])
     .catch((err) => {
       clozeCounts = null; // do not cache a failure

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { TopicNavModel } from '$lib/grammar/topic-page';
-  import * as m from '$lib/paraglide/messages';
+  import type { TopicNavModel } from '#lib/grammar/topic-page.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   /** Previous/next in book order plus related topics (grammar-update.md, Phase 6a). */
   let { nav }: { nav: TopicNavModel } = $props();

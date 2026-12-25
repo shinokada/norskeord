@@ -7,8 +7,8 @@
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { TaxonomyPart } from '$lib/grammar/taxonomy';
-  import * as m from '$lib/paraglide/messages';
+  import type { TaxonomyPart } from '#lib/grammar/taxonomy.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     part: TaxonomyPart;

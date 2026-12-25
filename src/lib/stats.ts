@@ -9,24 +9,24 @@
 // single CEFRLevel, and all three return the same StatRow shape so Phase 2's
 // shared row-list component can render any of them identically.
 import { State } from 'ts-fsrs';
-import type { CardProgress, CEFRLevel, GrammarTopic } from '$lib/types';
-import { CATEGORIES_BY_LEVEL } from '$lib/config';
-import { uttrykkCCategoryCounts } from '$lib/uttrykk-c-stats';
-import { resolveEntry } from '$lib/content-lookup';
+import type { CardProgress, CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+import { uttrykkCCategoryCounts } from '#lib/uttrykk-c-stats.ts';
+import { resolveEntry } from '#lib/content-lookup.ts';
 import {
   partitionUttrykkThemes,
   UTTRYKK_OTHERS_THEME,
   categoryLabel,
   type ThemeCount
-} from '$lib/vocab-helpers';
-import { GRAMMAR_RULES } from '$lib/grammar/rules';
-import { resolveGrammarQuestion } from '$lib/grammar/id-index';
-import { orderedTopics, placementOf } from '$lib/grammar/taxonomy';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import grammarSetIndex from '$lib/data/grammar-set-index.json';
-import { setsFor } from '$lib/grammar/sets';
-import { vocabSetsFor, vocabSetOf } from '$lib/vocab-sets';
-import { categoryCount, categoryCountsFor } from '$lib/content-index';
+} from '#lib/vocab-helpers.ts';
+import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+import { resolveGrammarQuestion } from '#lib/grammar/id-index.ts';
+import { orderedTopics, placementOf } from '#lib/grammar/taxonomy.ts';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import grammarSetIndex from '#lib/data/grammar-set-index.json';
+import { setsFor } from '#lib/grammar/sets.ts';
+import { vocabSetsFor, vocabSetOf } from '#lib/vocab-sets.ts';
+import { categoryCount, categoryCountsFor } from '#lib/content-index.ts';
 
 /**
  * Shared row shape for the per-level Vocab / Uttrykk / Grammar breakdowns.

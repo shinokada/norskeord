@@ -3,10 +3,10 @@
 // Uses the real grammar data and the real gate, so a policy change is caught.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import { freeGrammarQuestionIds } from '$lib/access';
-import { chapterEntryBySlug } from '$lib/grammar/overview';
-import type { CEFRLevel, GrammarQuestion } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
+import { chapterEntryBySlug } from '#lib/grammar/overview.ts';
+import type { CEFRLevel, GrammarQuestion } from '#lib/types.ts';
 import { POST } from './+server';
 
 const ALL = grammarData as GrammarQuestion[];

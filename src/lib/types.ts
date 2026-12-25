@@ -1,6 +1,6 @@
 import type { SVGAttributes } from 'svelte/elements';
 import type { Card } from 'ts-fsrs';
-import { CATEGORIES_BY_LEVEL, LANGUAGES } from '$lib/config';
+import { CATEGORIES_BY_LEVEL, LANGUAGES } from '#lib/config.ts';
 
 export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C';
 

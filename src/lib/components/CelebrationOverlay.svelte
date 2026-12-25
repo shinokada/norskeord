@@ -14,8 +14,8 @@
    * - Closes on tap, on Escape, after about 6 seconds, and on the next client-side navigation.
    */
   import { afterNavigate } from '$app/navigation';
-  import { celebrationState, dismissCelebration } from '$lib/celebrations.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import { celebrationState, dismissCelebration } from '#lib/celebrations.svelte.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   type ConfettiComponent = typeof import('svelte-confetti').Confetti;
 
@@ -78,7 +78,8 @@
 
   // A celebration belongs to the screen where it started. `enter` is the first page load, where
   // a check that finished early must not be dismissed.
-  afterNavigate(({ type }) => {
+  afterNavigate(({ type, shallow }) => {
+    if (shallow && type === 'goto') return;
     if (type !== 'enter') dismissCelebration();
   });
 

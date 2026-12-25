@@ -7,7 +7,7 @@
  * An allowlist, not a blocklist: a path that is not listed here is `site`, so a new route never
  * gets the shell by accident.
  */
-import { LEVEL_ORDER } from '$lib/config';
+import { LEVEL_ORDER } from '#lib/config.ts';
 
 /**
  * `tabs`: bottom tab bar, compact top bar, no footer (below `md`).

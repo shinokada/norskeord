@@ -1,8 +1,8 @@
 <script lang="ts">
   import { Badge } from 'flowbite-svelte';
   import type { PageData } from './$types';
-  import * as m from '$lib/paraglide/messages.js';
-  import { cefrLevels, cefrColors } from '$lib/blog';
+  import * as m from '#lib/paraglide/messages.js';
+  import { cefrLevels, cefrColors } from '#lib/blog.ts';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -22,7 +22,7 @@
   const searchTerm = $derived(searchQuery.trim().toLowerCase());
 
   function updateParam(key: string, value: string | null) {
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     if (value) {
       url.searchParams.set(key, value);
     } else {
@@ -30,9 +30,8 @@
     }
     const query = url.searchParams.toString();
     goto(resolve(query ? `/blog?${query}` : '/blog'), {
-      replaceState: true,
-      keepFocus: true,
-      noScroll: true
+      replace: true,
+      reset: false
     });
   }
 
@@ -49,6 +48,7 @@
 
   function matchesSearch(p: (typeof data.posts)[number]): boolean {
     if (!searchTerm) return true;
+
     return (
       p.title.toLowerCase().includes(searchTerm) ||
       (p.description ?? '').toLowerCase().includes(searchTerm)
@@ -66,6 +66,7 @@
           if (p.type === 'guide') return false;
           const matchesLevel = !selectedLevel || cefrLevels(p.cefr).includes(selectedLevel);
           const matchesTag = !selectedTag || (p.tags ?? []).includes(selectedTag);
+
           return (
             matchesLevel && matchesTag && matchesSearch(p) && cefrLevels(p.cefr).includes(level)
           );
@@ -113,7 +114,7 @@
 
   function clearFilters() {
     searchQuery = '';
-    goto(resolve('/blog'), { replaceState: true, keepFocus: true, noScroll: true });
+    goto(resolve('blog'), { replace: true, reset: false });
     visibleCount = PAGE_SIZE;
   }
 
@@ -165,7 +166,7 @@
           stroke-linecap="round"
           stroke-linejoin="round"
           d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z"
-        />
+        ></path>
       </svg>
     </div>
 

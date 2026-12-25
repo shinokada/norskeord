@@ -3,11 +3,11 @@
 // localStorage prefix of its own. Words stats must not be touched by any of it.
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import {
   CLOZE_LS_PREFIX,
   GRAMMAR_LS_PREFIX,

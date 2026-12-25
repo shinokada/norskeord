@@ -5,8 +5,8 @@
 // is orphaned, duplicated or mistyped, and that the derived lookups behave.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import type { GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import type { GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_RULES } from './rules';
 import {
   GRAMMAR_TAXONOMY,

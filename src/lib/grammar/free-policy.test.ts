@@ -13,9 +13,9 @@
 // here so the change stays visible in review.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import { FREE_GRAMMAR_TOPICS } from '$lib/config';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import { FREE_GRAMMAR_TOPICS } from '#lib/config.ts';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 
 const questions = grammarData as GrammarQuestion[];
 

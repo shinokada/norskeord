@@ -1,7 +1,7 @@
 <script lang="ts">
   import { invalidateAll } from '$app/navigation';
-  import type { Profile } from '$lib/server/profile';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { Profile } from '#lib/server/profile.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { profile }: { profile: Profile | null } = $props();
 

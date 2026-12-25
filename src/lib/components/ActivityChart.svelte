@@ -7,7 +7,7 @@
   Works for both free users (localStorage) and Plus users (Supabase study_days).
 -->
 <script lang="ts">
-  import type { ActivityCell } from '$lib/progress';
+  import type { ActivityCell } from '#lib/progress.ts';
   import { SvelteMap, SvelteDate } from 'svelte/reactivity';
 
   interface Props {

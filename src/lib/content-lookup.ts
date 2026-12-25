@@ -16,8 +16,8 @@
 // `resolveEntry()` returns undefined and callers drop it silently, per the
 // plan doc's Decision section.
 
-import type { CEFRLevel } from '$lib/types';
-import { CONTENT_INDEX, type ContentType } from '$lib/content-index';
+import type { CEFRLevel } from '#lib/types.ts';
+import { CONTENT_INDEX, type ContentType } from '#lib/content-index.ts';
 
 /**
  * An id's current location in content, resolved live rather than trusted

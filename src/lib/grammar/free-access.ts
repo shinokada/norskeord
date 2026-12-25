@@ -7,9 +7,9 @@
 // restates the policy, so freeing another level later changes every total and row with one
 // edit in config.ts. free-access.test.ts checks these numbers against the real questions.
 
-import type { CEFRLevel, GrammarTopic } from '$lib/types';
-import { isFreeGrammarTopic } from '$lib/access';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
+import type { CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
 
 type TopicIndexEntry = {
   countsByLevel: Partial<Record<CEFRLevel, number>>;

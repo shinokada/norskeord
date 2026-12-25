@@ -9,16 +9,16 @@
  * Fresh data, not component state: on the last card the completion screen can show before the
  * answer is saved, so a component's own progress map is already stale at that moment.
  */
-import { supabase } from '$lib/supabase';
+import { supabase } from '#lib/supabase.ts';
 import {
   buildLocalStudyDays,
   getStreakFromStudyDays,
   loadGrammarProgressMap,
   loadProgressMap,
   todayLocalDate
-} from '$lib/progress';
-import { loadQuizStatsOrNull } from '$lib/quiz-stats';
-import { evaluateCelebration, stateChanged, type Celebration } from '$lib/celebrations';
+} from '#lib/progress.ts';
+import { loadQuizStatsOrNull } from '#lib/quiz-stats.ts';
+import { evaluateCelebration, stateChanged, type Celebration } from '#lib/celebrations.ts';
 
 export type CelebrationTrigger = 'session-complete' | 'my-progress';
 

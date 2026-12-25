@@ -1,9 +1,9 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { discardAccountProgress } from '$lib/parked-progress';
-  import { authStore } from '$lib/stores/auth.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { discardAccountProgress } from '#lib/parked-progress.ts';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
 
   let deleting = $state(false);
   let confirmed = $state(false);

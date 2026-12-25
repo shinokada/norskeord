@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { localeStore } from '$lib/localeStore.svelte';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
   import '../app.css';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
@@ -8,20 +8,20 @@
   import { page } from '$app/state';
   import Nav from './components/Nav.svelte';
   import Footer from './components/Footer.svelte';
-  import MobileTopBar from '$lib/components/app/MobileTopBar.svelte';
-  import BottomNav from '$lib/components/app/BottomNav.svelte';
-  import MoreSheet from '$lib/components/app/MoreSheet.svelte';
-  import { shellMode } from '$lib/app-shell';
-  import { shellSession } from '$lib/stores/shellSession.svelte';
+  import MobileTopBar from '#lib/components/app/MobileTopBar.svelte';
+  import BottomNav from '#lib/components/app/BottomNav.svelte';
+  import MoreSheet from '#lib/components/app/MoreSheet.svelte';
+  import { shellMode } from '#lib/app-shell.ts';
+  import { shellSession } from '#lib/stores/shellSession.svelte.ts';
   import InAppBrowserBanner from './components/InAppBrowserBanner.svelte';
-  import TrialBanner from '$lib/components/TrialBanner.svelte';
-  import TrialEndedNotice from '$lib/components/TrialEndedNotice.svelte';
-  import OnboardingSlides from '$lib/components/OnboardingSlides.svelte';
-  import Toast from '$lib/components/ui/Toast.svelte';
-  import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
-  import { validFlashcardPathPattern } from '$lib/utils';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { FLASHCARD_LANGUAGES } from '$lib/config';
+  import TrialBanner from '#lib/components/TrialBanner.svelte';
+  import TrialEndedNotice from '#lib/components/TrialEndedNotice.svelte';
+  import OnboardingSlides from '#lib/components/OnboardingSlides.svelte';
+  import Toast from '#lib/components/ui/Toast.svelte';
+  import CelebrationOverlay from '#lib/components/CelebrationOverlay.svelte';
+  import { validFlashcardPathPattern } from '#lib/utils.ts';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import { FLASHCARD_LANGUAGES } from '#lib/config.ts';
   import {
     LOGIN_EVENT,
     SIGNED_IN_KEY,
@@ -29,9 +29,9 @@
     isNewSignIn,
     trackEvent,
     upgradeClickParams
-  } from '$lib/analytics';
-  import type { FlashcardLanguage } from '$lib/types';
-  import { purgeExpiredParkedProgress } from '$lib/parked-progress';
+  } from '#lib/analytics.ts';
+  import type { FlashcardLanguage } from '#lib/types.ts';
+  import { purgeExpiredParkedProgress } from '#lib/parked-progress.ts';
 
   let { children, data } = $props();
 
@@ -66,7 +66,9 @@
   );
 
   // Persist last-visited page on in-app navigations only.
-  afterNavigate(({ from, to }) => {
+  afterNavigate(({ from, to, shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     if (from !== null && to?.url.pathname && validFlashcardPathPattern.test(to.url.pathname)) {
       localStorage.setItem('last-flashcard-path', to.url.pathname);
     }

@@ -1,16 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { SearchEntry } from '$lib/search';
+import type { SearchEntry } from '#lib/search.ts';
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
 // The real index is built from the private data submodule; tests use fixtures.
 
 const { mockGetIndex } = vi.hoisted(() => ({ mockGetIndex: vi.fn() }));
 
-vi.mock('$lib/server/search-index', () => ({ getSearchIndex: mockGetIndex }));
+vi.mock('#lib/server/search-index.ts', () => ({ getSearchIndex: mockGetIndex }));
 
 import { GET } from './+server';
-import { searchRateLimiter, SEARCH_RATE_LIMIT_PER_MINUTE } from '$lib/server/rate-limit';
-import { MAX_RESULTS } from '$lib/searchUtils';
+import { searchRateLimiter, SEARCH_RATE_LIMIT_PER_MINUTE } from '#lib/server/rate-limit.ts';
+import { MAX_RESULTS } from '#lib/searchUtils.ts';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

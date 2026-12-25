@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { GrammarQuestion } from '$lib/types';
-  import { optionKeyIndex } from '$lib/grammar/option-keys';
-  import { optionOrder } from '$lib/grammar/option-order';
+  import type { GrammarQuestion } from '#lib/types.ts';
+  import { optionKeyIndex } from '#lib/grammar/option-keys.ts';
+  import { optionOrder } from '#lib/grammar/option-order.ts';
 
   let { question, onsubmit }: { question: GrammarQuestion; onsubmit: (answer: string) => void } =
     $props();

@@ -16,7 +16,7 @@
 // Reads the slim content index (content-index.ts, ids only) instead of importing
 // uttrykk-c.json, so no C-level text reaches the client bundle
 // (ai-docs/implementation/stats-content-gating.md).
-import { CONTENT_INDEX, categoryCountsFor } from '$lib/content-index';
+import { CONTENT_INDEX, categoryCountsFor } from '#lib/content-index.ts';
 
 /**
  * id → true for every uttrykk-c.json entry.

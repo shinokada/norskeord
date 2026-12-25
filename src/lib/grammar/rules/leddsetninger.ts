@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/leddsetninger.ts
 // Rules for chapter 4 · Leddsetninger (Part 1). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const LEDDSETNINGER_RULES: Record<string, GrammarRule> = {
   'leddsetning-grunnleggende': {

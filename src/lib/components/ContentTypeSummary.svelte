@@ -5,8 +5,8 @@
   four times (Vocabulary and Uttrykk, each for Plus and free users).
 -->
 <script lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
-  import type { CEFRLevel } from '$lib/types';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { CEFRLevel } from '#lib/types.ts';
 
   interface LevelStat {
     seen: number;

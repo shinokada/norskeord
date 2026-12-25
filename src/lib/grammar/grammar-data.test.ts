@@ -12,15 +12,15 @@
 // needs updating again for future levels.
 
 import { describe, it, expect } from 'vitest';
-import grammarData from '$lib/data/grammar.json';
-import grammarA1 from '$lib/data/grammar-a1.json';
-import grammarA2 from '$lib/data/grammar-a2.json';
-import grammarB1 from '$lib/data/grammar-b1.json';
-import grammarB2 from '$lib/data/grammar-b2.json';
-import grammarC from '$lib/data/grammar-c.json';
-import grammarTopicIndex from '$lib/data/grammar-topic-index.json';
-import grammarSetIndex from '$lib/data/grammar-set-index.json';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '$lib/types';
+import grammarData from '#lib/data/grammar.json';
+import grammarA1 from '#lib/data/grammar-a1.json';
+import grammarA2 from '#lib/data/grammar-a2.json';
+import grammarB1 from '#lib/data/grammar-b1.json';
+import grammarB2 from '#lib/data/grammar-b2.json';
+import grammarC from '#lib/data/grammar-c.json';
+import grammarTopicIndex from '#lib/data/grammar-topic-index.json';
+import grammarSetIndex from '#lib/data/grammar-set-index.json';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_RULES } from './rules';
 import { GRAMMAR_SETS, setsFor } from './sets';
 

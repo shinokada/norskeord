@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { authStore } from '$lib/stores/auth.svelte';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
   import {
     Navbar,
     NavLi,
@@ -31,19 +31,19 @@
     EnvelopeOutline,
     QuestionCircleOutline
   } from 'flowbite-svelte-icons';
-  import { LANGUAGES, languageEntryForLocale } from '$lib/config';
-  import type { Locale } from '$lib/localeStore.svelte';
-  import No from '$lib/No.svelte';
+  import { LANGUAGES, languageEntryForLocale } from '#lib/config.ts';
+  import type { Locale } from '#lib/localeStore.svelte.ts';
+  import No from '#lib/No.svelte';
   import { page } from '$app/state';
   import ChevronDownOutline from './ChevronDownOutline.svelte';
   import { onMount } from 'svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import { localeStore } from '$lib/localeStore.svelte';
-  import { logout as logoutAction, switchLocale as switchLocaleAction } from '$lib/nav-actions';
-  import Search from '$lib/components/Search.svelte';
-  import { trialView } from '$lib/stores/trial.svelte';
-  import TrialModal from '$lib/components/TrialModal.svelte';
-  import { searchUi } from '$lib/stores/searchUi.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
+  import { logout as logoutAction, switchLocale as switchLocaleAction } from '#lib/nav-actions.ts';
+  import Search from '#lib/components/Search.svelte';
+  import { trialView } from '#lib/stores/trial.svelte.ts';
+  import TrialModal from '#lib/components/TrialModal.svelte';
+  import { searchUi } from '#lib/stores/searchUi.svelte.ts';
 
   interface Props {
     /**

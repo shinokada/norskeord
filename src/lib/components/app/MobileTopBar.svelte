@@ -21,15 +21,15 @@
    */
   import { page } from '$app/state';
   import { ArrowLeftOutline, SearchOutline } from 'flowbite-svelte-icons';
-  import No from '$lib/No.svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import { authStore } from '$lib/stores/auth.svelte';
-  import { searchUi } from '$lib/stores/searchUi.svelte';
-  import { sessionHeader } from '$lib/stores/sessionHeader.svelte';
-  import { flashcardTitle, parentHref, shellMode } from '$lib/app-shell';
-  import { GRAMMAR_RULES } from '$lib/grammar/rules';
-  import { chapterEntryBySlug } from '$lib/grammar/overview';
-  import { categoryLabel } from '$lib/vocab-helpers';
+  import No from '#lib/No.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
+  import { searchUi } from '#lib/stores/searchUi.svelte.ts';
+  import { sessionHeader } from '#lib/stores/sessionHeader.svelte.ts';
+  import { flashcardTitle, parentHref, shellMode } from '#lib/app-shell.ts';
+  import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+  import { chapterEntryBySlug } from '#lib/grammar/overview.ts';
+  import { categoryLabel } from '#lib/vocab-helpers.ts';
 
   const pathname = $derived(page.url.pathname);
   const mode = $derived(shellMode(pathname));

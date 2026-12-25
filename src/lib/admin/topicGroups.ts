@@ -6,8 +6,8 @@
 //
 // Pure function (no I/O), so it is unit-testable.
 
-import type { GrammarTopic } from '$lib/types';
-import { GRAMMAR_TAXONOMY } from '$lib/grammar/taxonomy';
+import type { GrammarTopic } from '#lib/types.ts';
+import { GRAMMAR_TAXONOMY } from '#lib/grammar/taxonomy.ts';
 
 export interface TopicGroup {
   /** Chapter number, e.g. 7. */

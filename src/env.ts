@@ -1,0 +1,31 @@
+import { defineEnvVars } from '@sveltejs/kit/env';
+
+export const variables = defineEnvVars({
+  PUBLIC_SUPABASE_URL: { public: true, static: true },
+  ANALYTICS_ID_LANGUAGE_APP: { static: true },
+  ADMIN_EMAIL: { schema: (input) => input },
+  SUPABASE_SERVICE_ROLE_KEY: {},
+  LEMONSQUEEZY_API_KEY: { static: true },
+  PUBLIC_TURNSTILE_SITE_KEY: { public: true, static: true },
+  TRIAL_CLAIM_SECRET: { static: true },
+  VERCEL_DEPLOY_HOOK_URL: { static: true },
+  CRON_SECRET: { static: true },
+  LEMONSQUEEZY_WEBHOOK_SECRET: { static: true },
+  LEMONSQUEEZY_VARIANT_ID: { static: true },
+  LEMONSQUEEZY_VARIANT_ID_ANNUAL: { static: true },
+  LEMONSQUEEZY_STORE_ID: { static: true },
+  UNSUBSCRIBE_SECRET: { static: true },
+  REVIEW_STATE_FILE_PATH: { schema: (input) => input },
+  ADMIN_USER_ID: { static: true },
+  GRAMMAR_FILE_PATH: { schema: (input) => input },
+  BLOG_POSTS_DIR: { schema: (input) => input },
+  PUBLIC_SUPABASE_PUBLISHABLE_KEY: { public: true, static: true },
+  RESEND_API_KEY: { static: true },
+  EMAIL_FROM: { static: true },
+  APP_URL: { static: true },
+  TURNSTILE_SECRET_KEY: { schema: (input) => input },
+  GITHUB_TOKEN: { schema: (input) => input },
+  GITHUB_OWNER: { schema: (input) => input },
+  GITHUB_REPO: { schema: (input) => input },
+  GITHUB_BRANCH: { schema: (input) => input }
+});

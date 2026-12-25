@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/ordbruk-og-nyanser.ts
 // Rules for chapter 19 · Ordbruk og nyanser (Part 4). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const ORDBRUK_OG_NYANSER_RULES: Record<string, GrammarRule> = {
   'nyanser-uttrykk': {

@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { verifyTurnstileToken } from '$lib/server/turnstile';
-import { sendContactMessage } from '$lib/server/contact';
-import { getProfile } from '$lib/server/profile';
+import { verifyTurnstileToken } from '#lib/server/turnstile.ts';
+import { sendContactMessage } from '#lib/server/contact.ts';
+import { getProfile } from '#lib/server/profile.ts';
 import type { PageServerLoad, Actions } from './$types';
 
 // ── Load ─────────────────────────────────────────────────────────────────────

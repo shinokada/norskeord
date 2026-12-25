@@ -8,23 +8,23 @@ import {
   uttrykkOthersKeysForLevel,
   type StatRow
 } from './stats';
-import { CATEGORIES_BY_LEVEL } from '$lib/config';
-import { UTTRYKK_C_KEYS } from '$lib/uttrykk-c-stats';
-import { GRAMMAR_RULES } from '$lib/grammar/rules';
-import { GRAMMAR_SETS, setsFor } from '$lib/grammar/sets';
+import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+import { UTTRYKK_C_KEYS } from '#lib/uttrykk-c-stats.ts';
+import { GRAMMAR_RULES } from '#lib/grammar/rules/index.ts';
+import { GRAMMAR_SETS, setsFor } from '#lib/grammar/sets.ts';
 import type {
   CardProgress,
   CEFRLevel,
   GrammarQuestion,
   GrammarTopic,
   VocabEntry
-} from '$lib/types';
-import grammarData from '$lib/data/grammar.json';
-import vocabA1 from '$lib/data/vocab-a1.json';
-import vocabB1 from '$lib/data/vocab-b1.json';
-import uttrykkA1 from '$lib/data/uttrykk-a1.json';
-import { categoryCount } from '$lib/content-index';
-import { vocabSetIds, vocabSetsFor } from '$lib/vocab-sets';
+} from '#lib/types.ts';
+import grammarData from '#lib/data/grammar.json';
+import vocabA1 from '#lib/data/vocab-a1.json';
+import vocabB1 from '#lib/data/vocab-b1.json';
+import uttrykkA1 from '#lib/data/uttrykk-a1.json';
+import { categoryCount } from '#lib/content-index.ts';
+import { vocabSetIds, vocabSetsFor } from '#lib/vocab-sets.ts';
 
 // Phase 2 (permanent-structural-fix.md) made every stats.ts function resolve
 // a progress key's level/category/theme *live* via content-lookup.ts's

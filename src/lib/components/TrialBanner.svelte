@@ -10,8 +10,8 @@
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { trialView, refreshTrialClock } from '$lib/stores/trial.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { trialView, refreshTrialClock } from '#lib/stores/trial.svelte.ts';
 
   const BANNER_DAYS = 14;
   const DISMISSED_KEY = 'trial-banner-dismissed';

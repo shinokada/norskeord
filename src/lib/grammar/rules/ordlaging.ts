@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/ordlaging.ts
 // Rules for chapter 18 · Ordlaging (Part 4). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const ORDLAGING_RULES: Record<string, GrammarRule> = {
   'ordfamilie-avledning': {

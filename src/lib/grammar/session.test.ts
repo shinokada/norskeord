@@ -12,18 +12,18 @@ import {
   getDueGrammarItems,
   GRAMMAR_LS_PREFIX,
   clearUserProgress
-} from '$lib/progress';
-import { freeGrammarQuestionIds } from '$lib/access';
-import { questionLevels, topicLevels } from '$lib/vocab-helpers';
-import type { CardProgress, GrammarQuestion } from '$lib/types';
+} from '#lib/progress.ts';
+import { freeGrammarQuestionIds } from '#lib/access.ts';
+import { questionLevels, topicLevels } from '#lib/vocab-helpers.ts';
+import type { CardProgress, GrammarQuestion } from '#lib/types.ts';
 import { createEmptyCard } from 'ts-fsrs';
 
 // $lib/config's real FREE_GRAMMAR_TOPICS has every listed topic set to 'all' today
 // (free at every level it spans). This test-only override adds one topic gated to a
 // single CEFR level, purely to exercise the per-(topic, cefr) branch of the gating
 // logic — see ai-docs/gating-rules.md "gate by topic × CEFR level, not by topic alone".
-vi.mock('$lib/config', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/config')>();
+vi.mock('#lib/config.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('#lib/config.ts')>();
   return {
     ...actual,
     FREE_GRAMMAR_TOPICS: {

@@ -4,7 +4,7 @@
  * Decides whether a signed-in learner has just reached a celebration milestone (a study streak
  * or a paid Plus membership), stores the milestone so it is never shown twice, and returns it.
  * Plan: ai-docs/implementation/celebrations.md (Phase 3). The rules live in
- * `$lib/celebrations` (`evaluateCelebration`); this endpoint only reads, applies and stores.
+ * `#lib/celebrations.ts` (`evaluateCelebration`); this endpoint only reads, applies and stores.
  *
  * Body (JSON):
  *   - { trigger: 'session-complete', streak: number }  an integer from 0 to 100000. The client
@@ -26,7 +26,7 @@
  */
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { evaluateCelebration, plusDays, stateChanged } from '$lib/celebrations';
+import { evaluateCelebration, plusDays, stateChanged } from '#lib/celebrations.ts';
 
 const MAX_STREAK = 100_000;
 

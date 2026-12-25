@@ -5,7 +5,7 @@
 // Pure functions only, so everything is unit-testable. Access (free / Plus) is
 // not decided here; the page keeps using its existing per-question gating.
 
-import type { CardProgress, CEFRLevel, GrammarRule, GrammarTopic } from '$lib/types';
+import type { CardProgress, CEFRLevel, GrammarRule, GrammarTopic } from '#lib/types.ts';
 import { GRAMMAR_RULES } from './rules';
 import { plainSummary } from './summary';
 import { findSet, setsFor, type GrammarSetDef } from './sets';

@@ -12,13 +12,13 @@
 -->
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { fetchSearch, SearchRequestError } from '$lib/search';
-  import { hasInflection } from '$lib/searchUtils';
-  import type { SearchResult } from '$lib/search';
+  import { fetchSearch, SearchRequestError } from '#lib/search.ts';
+  import { hasInflection } from '#lib/searchUtils.ts';
+  import type { SearchResult } from '#lib/search.ts';
   import { tick, untrack } from 'svelte';
-  import { categoryLabel } from '$lib/vocab-helpers';
-  import * as m from '$lib/paraglide/messages.js';
-  import { localeStore } from '$lib/localeStore.svelte';
+  import { categoryLabel } from '#lib/vocab-helpers.ts';
+  import * as m from '#lib/paraglide/messages.js';
+  import { localeStore } from '#lib/localeStore.svelte.ts';
 
   interface Props {
     open: boolean;

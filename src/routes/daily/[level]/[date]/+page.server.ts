@@ -1,4 +1,4 @@
-import { createSupabaseServerClient } from '$lib/server/supabase';
+import { createSupabaseServerClient } from '#lib/server/supabase.ts';
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 

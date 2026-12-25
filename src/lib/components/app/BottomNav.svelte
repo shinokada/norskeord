@@ -3,7 +3,7 @@
    * Fixed bottom tab bar for small screens
    * (ai-docs/implementation/mobile-web-shell.md, Phase 2).
    *
-   * Shown only on `tabs` routes (see `shellMode()` in `$lib/app-shell`), below `md`, and not while
+   * Shown only on `tabs` routes (see `shellMode()` in `#lib/app-shell.ts`), below `md`, and not while
    * a view has hidden it through `shellSession` (quiz questions and grammar practice).
    */
   import { BottomNav, BottomNavItem } from 'flowbite-svelte';
@@ -15,10 +15,10 @@
     UserOutline
   } from 'flowbite-svelte-icons';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { authStore } from '$lib/stores/auth.svelte';
-  import { shellSession } from '$lib/stores/shellSession.svelte';
-  import { activeTab, learnHref, shellMode, type ShellTab } from '$lib/app-shell';
+  import * as m from '#lib/paraglide/messages.js';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
+  import { shellSession } from '#lib/stores/shellSession.svelte.ts';
+  import { activeTab, learnHref, shellMode, type ShellTab } from '#lib/app-shell.ts';
 
   interface Props {
     /**

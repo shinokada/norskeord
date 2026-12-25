@@ -11,7 +11,7 @@
  * static/data/search-index.json.
  */
 
-import type { SearchEntry } from '$lib/search';
+import type { SearchEntry } from '#lib/search.ts';
 
 export type SearchSource = 'vocab' | 'uttrykk';
 
@@ -82,16 +82,16 @@ export function buildSearchEntries(files: SourceRows[]): SearchEntry[] {
 type Loader = () => Promise<{ default: unknown }>;
 
 const SOURCES: { file: string; source: SearchSource; load: Loader }[] = [
-  { file: 'vocab-a1.json', source: 'vocab', load: () => import('$lib/data/vocab-a1.json') },
-  { file: 'vocab-a2.json', source: 'vocab', load: () => import('$lib/data/vocab-a2.json') },
-  { file: 'vocab-b1.json', source: 'vocab', load: () => import('$lib/data/vocab-b1.json') },
-  { file: 'vocab-b2.json', source: 'vocab', load: () => import('$lib/data/vocab-b2.json') },
-  { file: 'vocab-c.json', source: 'vocab', load: () => import('$lib/data/vocab-c.json') },
-  { file: 'uttrykk-a1.json', source: 'uttrykk', load: () => import('$lib/data/uttrykk-a1.json') },
-  { file: 'uttrykk-a2.json', source: 'uttrykk', load: () => import('$lib/data/uttrykk-a2.json') },
-  { file: 'uttrykk-b1.json', source: 'uttrykk', load: () => import('$lib/data/uttrykk-b1.json') },
-  { file: 'uttrykk-b2.json', source: 'uttrykk', load: () => import('$lib/data/uttrykk-b2.json') },
-  { file: 'uttrykk-c.json', source: 'uttrykk', load: () => import('$lib/data/uttrykk-c.json') }
+  { file: 'vocab-a1.json', source: 'vocab', load: () => import('#lib/data/vocab-a1.json') },
+  { file: 'vocab-a2.json', source: 'vocab', load: () => import('#lib/data/vocab-a2.json') },
+  { file: 'vocab-b1.json', source: 'vocab', load: () => import('#lib/data/vocab-b1.json') },
+  { file: 'vocab-b2.json', source: 'vocab', load: () => import('#lib/data/vocab-b2.json') },
+  { file: 'vocab-c.json', source: 'vocab', load: () => import('#lib/data/vocab-c.json') },
+  { file: 'uttrykk-a1.json', source: 'uttrykk', load: () => import('#lib/data/uttrykk-a1.json') },
+  { file: 'uttrykk-a2.json', source: 'uttrykk', load: () => import('#lib/data/uttrykk-a2.json') },
+  { file: 'uttrykk-b1.json', source: 'uttrykk', load: () => import('#lib/data/uttrykk-b1.json') },
+  { file: 'uttrykk-b2.json', source: 'uttrykk', load: () => import('#lib/data/uttrykk-b2.json') },
+  { file: 'uttrykk-c.json', source: 'uttrykk', load: () => import('#lib/data/uttrykk-c.json') }
 ];
 
 async function loadAll(): Promise<SearchEntry[]> {

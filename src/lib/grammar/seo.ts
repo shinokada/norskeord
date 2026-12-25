@@ -9,9 +9,9 @@
 // Pure and side-effect free; the route load and the sitemap both call it.
 
 import type { MetaProps } from 'runes-meta-tags';
-import type { GrammarTopic } from '$lib/types';
-import { isFreeGrammarTopic } from '$lib/access';
-import { FREE_GRAMMAR_TOPICS } from '$lib/config';
+import type { GrammarTopic } from '#lib/types.ts';
+import { isFreeGrammarTopic } from '#lib/access.ts';
+import { FREE_GRAMMAR_TOPICS } from '#lib/config.ts';
 import { GRAMMAR_RULES } from './rules';
 import { plainSummary } from './summary';
 

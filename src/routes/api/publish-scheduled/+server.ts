@@ -18,7 +18,7 @@
  *   Vercel Dashboard → Project → Settings → Environment Variables
  */
 
-import { VERCEL_DEPLOY_HOOK_URL, CRON_SECRET } from '$env/static/private';
+import { VERCEL_DEPLOY_HOOK_URL, CRON_SECRET } from '$app/env/private';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ request }) => {

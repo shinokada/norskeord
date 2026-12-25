@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { readJsonFile, writeJsonFile } from '$lib/admin/github';
+import { ADMIN_EMAIL } from '$app/env/private';
+import { readJsonFile, writeJsonFile } from '#lib/admin/github.ts';
 import type { RequestHandler } from './$types';
-import type { VocabEntry } from '$lib/types';
+import type { VocabEntry } from '#lib/types.ts';
 
 const LEVEL_FILE: Record<string, string> = {
   A1: 'src/lib/data/uttrykk-a1.json',
@@ -13,7 +13,7 @@ const LEVEL_FILE: Record<string, string> = {
 
 function assertAdmin(locals: App.Locals) {
   const userEmail = locals.user?.email;
-  if (!userEmail || userEmail !== env.ADMIN_EMAIL) {
+  if (!userEmail || userEmail !== ADMIN_EMAIL) {
     throw error(403, 'Forbidden');
   }
 }

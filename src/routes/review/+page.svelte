@@ -20,12 +20,12 @@
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
-  import { VocabFlashcardPage } from '$lib';
-  import { languageStore } from '$lib/stores/language.svelte';
-  import { loadProgressMap, loadProgressMapFromSupabase, getDueItems } from '$lib/progress';
-  import { uttrykkOthersKeysForLevel } from '$lib/stats';
-  import { UTTRYKK_OTHERS_THEME } from '$lib/vocab-helpers';
-  import type { CardProgress, CEFRLevel, VocabEntry } from '$lib/types';
+  import { VocabFlashcardPage } from '#lib';
+  import { languageStore } from '#lib/stores/language.svelte.ts';
+  import { loadProgressMap, loadProgressMapFromSupabase, getDueItems } from '#lib/progress.ts';
+  import { uttrykkOthersKeysForLevel } from '#lib/stats.ts';
+  import { UTTRYKK_OTHERS_THEME } from '#lib/vocab-helpers.ts';
+  import type { CardProgress, CEFRLevel, VocabEntry } from '#lib/types.ts';
 
   type ReviewType = 'vocab' | 'uttrykk' | 'both';
   const LEVELS: readonly CEFRLevel[] = ['A1', 'A2', 'B1', 'B2', 'C'];

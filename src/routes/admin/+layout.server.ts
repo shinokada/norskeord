@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { ADMIN_EMAIL } from '$app/env/private';
 import type { LayoutServerLoad } from './$types';
 
 /**
@@ -8,7 +8,7 @@ import type { LayoutServerLoad } from './$types';
  */
 export const load: LayoutServerLoad = async ({ locals }) => {
   const email = locals.user?.email;
-  if (!email || email !== env.ADMIN_EMAIL) {
+  if (!email || email !== ADMIN_EMAIL) {
     throw redirect(303, '/auth/login');
   }
   return {};

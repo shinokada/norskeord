@@ -11,8 +11,8 @@
    * It renders after mount only, because the dismissal lives in the browser.
    */
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import { trialView } from '$lib/stores/trial.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import { trialView } from '#lib/stores/trial.svelte.ts';
 
   let { variant = 'banner' }: { variant?: 'banner' | 'note' } = $props();
 

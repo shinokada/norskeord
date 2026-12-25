@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { type PostMeta, type RawPostModule, cefrLevels, isPublished } from '$lib/blog';
+import { type PostMeta, type RawPostModule, cefrLevels, isPublished } from '#lib/blog.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 import type { Component } from 'svelte';
 

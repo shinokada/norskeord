@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/uttrykk-og-idiomer.ts
 // Rules for chapter 20 · Uttrykk og idiomer (Part 4). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const UTTRYKK_OG_IDIOMER_RULES: Record<string, GrammarRule> = {
   // Merged from uttrykk-gjenkjenning-c-1/2/3 and -detgaarbra-c (all the same skill:

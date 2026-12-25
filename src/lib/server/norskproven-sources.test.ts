@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { isRedirect } from '@sveltejs/kit';
-import { isFreeTest } from '$lib/access';
+import { isFreeTest } from '#lib/access.ts';
 import {
   loadNorskprovenPage,
   PLUS_REDIRECT,
@@ -8,12 +8,12 @@ import {
   type NorskprovenTest
 } from './norskproven-sources';
 
-import a2t1 from '$lib/data/norskproven-a2-1.json';
-import a2t2 from '$lib/data/norskproven-a2-2.json';
-import a2t3 from '$lib/data/norskproven-a2-3.json';
-import b1t1 from '$lib/data/norskproven-b1-1.json';
-import b1t2 from '$lib/data/norskproven-b1-2.json';
-import b1t3 from '$lib/data/norskproven-b1-3.json';
+import a2t1 from '#lib/data/norskproven-a2-1.json';
+import a2t2 from '#lib/data/norskproven-a2-2.json';
+import a2t3 from '#lib/data/norskproven-a2-3.json';
+import b1t1 from '#lib/data/norskproven-b1-1.json';
+import b1t2 from '#lib/data/norskproven-b1-2.json';
+import b1t3 from '#lib/data/norskproven-b1-3.json';
 
 // ai-docs/implementation/norskproven-server-gating.md, Phase 2.
 

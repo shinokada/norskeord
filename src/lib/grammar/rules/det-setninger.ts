@@ -1,7 +1,7 @@
 // src/lib/grammar/rules/det-setninger.ts
 // Rules for chapter 5 · Det-setninger (Part 1). Order follows taxonomy.ts.
 // Formatting of `explanationNb`: see the header comment in ./index.ts.
-import type { GrammarRule } from '$lib/types';
+import type { GrammarRule } from '#lib/types.ts';
 
 export const DET_SETNINGER_RULES: Record<string, GrammarRule> = {
   'vaer-det-subjekt': {

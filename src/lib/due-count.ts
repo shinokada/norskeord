@@ -13,8 +13,8 @@
 // last review; for a banner count that is acceptable. Gating itself (review
 // API, category routes) uses live data and is not affected.
 
-import type { CardProgress, CEFRLevel } from '$lib/types';
-import { FREE_VOCAB_CATEGORIES } from '$lib/config';
+import type { CardProgress, CEFRLevel } from '#lib/types.ts';
+import { FREE_VOCAB_CATEGORIES } from '#lib/config.ts';
 
 /** Whether a stored card sits in a level/category a free user can still study. */
 export function isFreeCard(card: CardProgress): boolean {

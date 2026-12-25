@@ -13,7 +13,7 @@
 // (grammar-data.test.ts checks that every set id here exists in grammar.json and
 // vice versa).
 
-import type { CEFRLevel, GrammarTopic } from '$lib/types';
+import type { CEFRLevel, GrammarTopic } from '#lib/types.ts';
 
 export interface GrammarSetDef {
   /** Value of `set` on the questions. */

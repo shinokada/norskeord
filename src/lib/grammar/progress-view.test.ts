@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { CardProgress } from '$lib/types';
+import type { CardProgress } from '#lib/types.ts';
 import { buildGrammarProgress } from './progress';
 import { dueByChapter, percent, visibleParts, visiblePartsWithLocked } from './progress-view';
-import { isFreeGrammarTopic } from '$lib/access';
+import { isFreeGrammarTopic } from '#lib/access.ts';
 import { GRAMMAR_TAXONOMY } from './taxonomy';
 
 const NOW = new Date('2026-10-02T12:00:00Z');

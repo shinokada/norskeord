@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
   declare const __VERSION__: string;
 
   const learnLevels = [

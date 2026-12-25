@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { trialState } from '$lib/trial';
+import { trialState } from '#lib/trial.ts';
 import type { MetaProps } from 'runes-meta-tags';
 
 export const load: PageServerLoad = ({ locals, url }) => {

@@ -1,21 +1,21 @@
 import { json, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { listDirectory, readTextFile } from '$lib/admin/github';
-import { commitFiles, type FileChange } from '$lib/admin/githubTree';
+import { BLOG_POSTS_DIR, ADMIN_EMAIL } from '$app/env/private';
+import { listDirectory, readTextFile } from '#lib/admin/github.ts';
+import { commitFiles, type FileChange } from '#lib/admin/githubTree.ts';
 import {
   parsePostFile,
   serializePostFile,
   validatePost,
   filenameForSlug
-} from '$lib/admin/blogUtils';
+} from '#lib/admin/blogUtils.ts';
 import type { RequestHandler } from './$types';
-import type { PostMeta } from '$lib/blog';
+import type { PostMeta } from '#lib/blog.ts';
 
-const POSTS_DIR = env.BLOG_POSTS_DIR ?? 'src/lib/posts';
+const POSTS_DIR = BLOG_POSTS_DIR ?? 'src/lib/posts';
 
 function assertAdmin(locals: App.Locals) {
   const userEmail = locals.user?.email;
-  if (!userEmail || userEmail !== env.ADMIN_EMAIL) {
+  if (!userEmail || userEmail !== ADMIN_EMAIL) {
     throw error(403, 'Forbidden');
   }
 }

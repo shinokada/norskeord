@@ -21,8 +21,8 @@
  * every flashcard/quiz route.
  */
 
-import type { CEFRLevel, GrammarTopic } from '$lib/types';
-import idIndexJson from '$lib/data/grammar-id-index.json';
+import type { CEFRLevel, GrammarTopic } from '#lib/types.ts';
+import idIndexJson from '#lib/data/grammar-id-index.json';
 
 export interface ResolvedGrammarQuestion {
   topic: GrammarTopic;

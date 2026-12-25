@@ -13,11 +13,13 @@
   import { Drawer } from 'flowbite-svelte';
   import { afterNavigate } from '$app/navigation';
   import MoreMenu from './MoreMenu.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     open = false;
   });
 </script>
@@ -37,6 +39,7 @@
     >
       {m.nav_log_in()}
     </a>
+
     <MoreMenu onnavigate={() => (open = false)} />
   </div>
 </Drawer>

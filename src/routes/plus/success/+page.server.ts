@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { postPaymentDestination, successReturnPath } from '$lib/post-payment';
+import { postPaymentDestination, successReturnPath } from '#lib/post-payment.ts';
 
 export const load: PageServerLoad = ({ locals, url }) => {
   const rawNext = url.searchParams.get('next');

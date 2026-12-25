@@ -1,13 +1,13 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { CATEGORIES_BY_LEVEL } from '$lib/config';
-import { isPlusCategory, isFreeGrammarTopic } from '$lib/access';
-import { topicLevels } from '$lib/vocab-helpers';
-import { uttrykkCCategoryCounts } from '$lib/uttrykk-c-stats';
-import { grammarLevelLoaders } from '$lib/grammar/level-loader';
-import stats from '$lib/data/stats.json';
-import type { CEFRLevel, GrammarQuestion, GrammarTopic, VocabEntry } from '$lib/types';
-import { parsePosts, type RawPostModule, cefrLevels } from '$lib/blog';
+import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+import { isPlusCategory, isFreeGrammarTopic } from '#lib/access.ts';
+import { topicLevels } from '#lib/vocab-helpers.ts';
+import { uttrykkCCategoryCounts } from '#lib/uttrykk-c-stats.ts';
+import { grammarLevelLoaders } from '#lib/grammar/level-loader.ts';
+import stats from '#lib/data/stats.json';
+import type { CEFRLevel, GrammarQuestion, GrammarTopic, VocabEntry } from '#lib/types.ts';
+import { parsePosts, type RawPostModule, cefrLevels } from '#lib/blog.ts';
 
 export const prerender = false;
 
@@ -26,10 +26,10 @@ const CEFR_LABELS: Record<string, string> = {
 // uttrykk-c.json entries carry a real category slug instead and are merged
 // into the Vocabulary section's own category pages, per Phase 4).
 const uttrykkThemeLoaders: Partial<Record<CEFRLevel, () => Promise<{ default: VocabEntry[] }>>> = {
-  A1: () => import('$lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  A2: () => import('$lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B1: () => import('$lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
-  B2: () => import('$lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
+  A1: () => import('#lib/data/uttrykk-a1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  A2: () => import('#lib/data/uttrykk-a2.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B1: () => import('#lib/data/uttrykk-b1.json') as unknown as Promise<{ default: VocabEntry[] }>,
+  B2: () => import('#lib/data/uttrykk-b2.json') as unknown as Promise<{ default: VocabEntry[] }>
 };
 
 export const load: PageServerLoad = async ({ params }) => {

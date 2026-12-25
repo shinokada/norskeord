@@ -1,6 +1,6 @@
 // src/lib/admin/topicGroups.test.ts
 import { describe, it, expect } from 'vitest';
-import { orderedTopics } from '$lib/grammar/taxonomy';
+import { orderedTopics } from '#lib/grammar/taxonomy.ts';
 import { topicGroups } from './topicGroups';
 
 describe('topicGroups', () => {

@@ -6,14 +6,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // ---------------------------------------------------------------------------
 
 // env vars
-vi.mock('$env/static/private', () => ({
+vi.mock('$app/env/private', () => ({
   SUPABASE_SERVICE_ROLE_KEY: 'test-service-key',
   RESEND_API_KEY: 'test-resend-key',
   EMAIL_FROM: 'test@norskeord.no',
   ADMIN_USER_ID: 'admin-uuid-123'
 }));
 
-vi.mock('$env/static/public', () => ({
+vi.mock('$app/env/public', () => ({
   PUBLIC_SUPABASE_URL: 'https://test.supabase.co'
 }));
 
@@ -36,7 +36,7 @@ vi.stubGlobal('fetch', mockFetch);
 // Import the shared helper AFTER all mocks are in place
 // ---------------------------------------------------------------------------
 
-import { sendContactMessage } from '$lib/server/contact.js';
+import { sendContactMessage } from '#lib/server/contact.js';
 
 // ---------------------------------------------------------------------------
 // Helpers

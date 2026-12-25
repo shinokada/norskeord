@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const exchangeCodeForSession = vi.fn();
-vi.mock('$lib/server/supabase', () => ({
+vi.mock('#lib/server/supabase.ts', () => ({
   createSupabaseServerClient: () => ({ auth: { exchangeCodeForSession } })
 }));
 

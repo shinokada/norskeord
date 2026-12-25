@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { CardProgress, GrammarQuestion, GrammarRule } from '$lib/types';
-  import { countDueToday } from '$lib/progress';
-  import { defaultTab, pickProgress, tabForKey, type TopicTab } from '$lib/grammar/topic-page';
-  import * as m from '$lib/paraglide/messages';
+  import type { CardProgress, GrammarQuestion, GrammarRule } from '#lib/types.ts';
+  import { countDueToday } from '#lib/progress.ts';
+  import { defaultTab, pickProgress, tabForKey, type TopicTab } from '#lib/grammar/topic-page.ts';
+  import * as m from '#lib/paraglide/messages.js';
   import ExplanationText from './ExplanationText.svelte';
   import GrammarSession from './GrammarSession.svelte';
-  import { shellSession } from '$lib/stores/shellSession.svelte';
+  import { shellSession } from '#lib/stores/shellSession.svelte.ts';
 
   /**
    * Regel / Øv layout for one topic (grammar-update.md, Phase 6a).

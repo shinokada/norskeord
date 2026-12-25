@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('$lib/supabase', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('#lib/supabase.ts', () => ({ supabase: { from: vi.fn() } }));
 
 import { GRAMMAR_LS_PREFIX, LS_PREFIX, loadGrammarProgressMap, loadProgressMap } from './progress';
 

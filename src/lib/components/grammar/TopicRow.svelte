@@ -7,10 +7,10 @@
 -->
 <script lang="ts">
   import { Badge } from 'flowbite-svelte';
-  import { cefrColors } from '$lib/blog';
-  import DueBadge from '$lib/components/DueBadge.svelte';
-  import type { TopicEntry } from '$lib/grammar/overview';
-  import * as m from '$lib/paraglide/messages';
+  import { cefrColors } from '#lib/blog.ts';
+  import DueBadge from '#lib/components/DueBadge.svelte';
+  import type { TopicEntry } from '#lib/grammar/overview.ts';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     entry: TopicEntry;

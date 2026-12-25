@@ -13,8 +13,8 @@
  *   200 { results: SearchResult[] } — never cached
  */
 import { json } from '@sveltejs/kit';
-import { getSearchIndex } from '$lib/server/search-index';
-import { searchRateLimiter } from '$lib/server/rate-limit';
+import { getSearchIndex } from '#lib/server/search-index.ts';
+import { searchRateLimiter } from '#lib/server/rate-limit.ts';
 import {
   MIN_QUERY_LENGTH,
   normalizeLocale,
@@ -22,8 +22,8 @@ import {
   toSearchResult,
   translationFor,
   exampleTranslationFor
-} from '$lib/searchUtils';
-import type { SearchFilter } from '$lib/searchUtils';
+} from '#lib/searchUtils.ts';
+import type { SearchFilter } from '#lib/searchUtils.ts';
 import type { RequestHandler } from './$types';
 
 const MAX_QUERY_LENGTH = 64;
