@@ -414,8 +414,8 @@
         </thead>
         <tbody>
           {#each filtered as e (e._key)}
-            {@const rk = reviewKey(e)}
-            {@const isReviewed = !!reviewed[rk]}
+            {const rk = $derived(reviewKey(e))}
+            {const isReviewed = $derived(!!reviewed[rk])}
             <tr
               class={[
                 'border-b border-gray-100 dark:border-gray-800',

@@ -68,13 +68,13 @@
 <!-- One progress row. `parentLabel` is set for practice-set rows: indented, no section number,
      no toggle and no due badge (a spacer keeps the bar and counts aligned with the parent). -->
 {#snippet statRow(row: StatRow, parentLabel?: string)}
-  {@const child = parentLabel !== undefined}
-  {@const seenPct = row.total > 0 ? (row.seen / row.total) * 100 : 0}
-  {@const reviewW = row.seen > 0 ? (row.review / row.seen) * seenPct : 0}
-  {@const learningW = row.seen > 0 ? (row.learning / row.seen) * seenPct : 0}
-  {@const relearningW = row.seen > 0 ? (row.relearning / row.seen) * seenPct : 0}
-  {@const hasKids = !child && !!row.children && row.children.length > 0}
-  {@const open = hasKids && sets.isOpen(keyOf(row))}
+  {const child = $derived(parentLabel !== undefined)}
+  {const seenPct = $derived(row.total > 0 ? (row.seen / row.total) * 100 : 0)}
+  {const reviewW = $derived(row.seen > 0 ? (row.review / row.seen) * seenPct : 0)}
+  {const learningW = $derived(row.seen > 0 ? (row.learning / row.seen) * seenPct : 0)}
+  {const relearningW = $derived(row.seen > 0 ? (row.relearning / row.seen) * seenPct : 0)}
+  {const hasKids = $derived(!child && !!row.children && row.children.length > 0)}
+  {const open = $derived(hasKids && sets.isOpen(keyOf(row)))}
 
   <div
     class="group relative flex items-center gap-2 px-4 py-2.5 transition-colors hover:bg-gray-50 sm:gap-3 dark:hover:bg-gray-800/50"
@@ -194,7 +194,7 @@
        Set rows (child) show no badge for now: due-by-set links are Phase 5. -->
     <span class="relative z-[1] w-10 shrink-0 text-right">
       {#if row.due > 0 && !child}
-        {@const href = buildReviewHref(row, level, reviewType)}
+        {const href = $derived(buildReviewHref(row, level, reviewType))}
         {#if href}
           <!-- The before: pseudo-element stretches the tap area to roughly the
              full row height (≈48px) without changing how the pill looks,

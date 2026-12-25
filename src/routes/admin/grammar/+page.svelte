@@ -462,7 +462,7 @@
         </thead>
         <tbody>
           {#each filtered as q (q.id)}
-            {@const isReviewed = !!reviewed[q.id]}
+            {const isReviewed = $derived(!!reviewed[q.id])}
             <tr
               class={[
                 'border-b border-gray-100 dark:border-gray-800',

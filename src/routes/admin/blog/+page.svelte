@@ -514,7 +514,7 @@
         </thead>
         <tbody>
           {#each filtered as p (p._originalFilename ?? p.filename)}
-            {@const isReviewed = !!reviewed[p.filename]}
+            {const isReviewed = $derived(!!reviewed[p.filename])}
             <tr
               class={[
                 'border-b border-gray-100 dark:border-gray-800',

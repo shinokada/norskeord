@@ -701,8 +701,9 @@
      cannot be undone, so it is shown before it starts); a signed-out visitor goes to log in and
      comes back here; anyone else goes to /plus. -->
 {#snippet plusPill()}
-  {@const pillClass =
-    'rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-500 transition-colors hover:border-indigo-400 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-900/20 dark:text-indigo-400 dark:hover:border-indigo-600'}
+  {const pillClass = $derived(
+    'rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-500 transition-colors hover:border-indigo-400 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-900/20 dark:text-indigo-400 dark:hover:border-indigo-600'
+  )}
   {#if page.data.trialEligible}
     <button
       type="button"
@@ -901,7 +902,7 @@
       class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-indigo-950/60"
     >
       {#if current.type === 'cloze'}
-        {@const q = current as ClozeQuestion}
+        {const q = $derived(current as ClozeQuestion)}
         <p
           class="mb-3 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-300"
         >
@@ -960,7 +961,7 @@
           </button>
         </div>
       {:else if current.type === 'mc'}
-        {@const q = current as MultipleChoiceQuestion}
+        {const q = $derived(current as MultipleChoiceQuestion)}
         <p
           class="mb-3 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-300"
         >
@@ -985,7 +986,7 @@
         </div>
         <p class="mt-4 text-xs text-gray-700 dark:text-gray-300">{m.quiz_mc_hint()}</p>
       {:else if current.type === 'fill'}
-        {@const q = current as FillBlankQuestion}
+        {const q = $derived(current as FillBlankQuestion)}
         <p
           class="mb-3 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-300"
         >
@@ -1038,7 +1039,7 @@
           </button>
         </div>
       {:else}
-        {@const q = current as TypeAnswerQuestion}
+        {const q = $derived(current as TypeAnswerQuestion)}
         <p
           class="mb-3 text-xs font-semibold tracking-wide text-gray-400 uppercase dark:text-gray-300"
         >
@@ -1121,7 +1122,7 @@
       </div>
 
       {#if current.type === 'cloze'}
-        {@const q = current as ClozeQuestion}
+        {const q = $derived(current as ClozeQuestion)}
         <!-- The sentence form is shown only for a wrong answer; a correct one is highlighted below. -->
         {#if clozeOutcome !== 'correct'}
           <p
@@ -1143,7 +1144,7 @@
           {/if}
         {/if}
       {:else if current.type === 'mc'}
-        {@const q = current as MultipleChoiceQuestion}
+        {const q = $derived(current as MultipleChoiceQuestion)}
         <div class="mb-4 space-y-2">
           {#each q.options as option, i (i)}
             <div
@@ -1174,7 +1175,7 @@
           {/each}
         </div>
       {:else}
-        {@const q = current as FillBlankQuestion | TypeAnswerQuestion}
+        {const q = $derived(current as FillBlankQuestion | TypeAnswerQuestion)}
         {#if !isCorrect}
           <p
             class="mb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400"

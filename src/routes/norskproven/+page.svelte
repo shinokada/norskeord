@@ -240,8 +240,8 @@
                 </div>
                 <div class="mt-3 flex flex-wrap gap-2 pl-[60px]">
                   {#each tests as test (test)}
-                    {@const locked = !isPlus && !isFreeTest(test)}
-                    {@const pillId = `pill-${level}-${type.key}-${test}`}
+                    {const locked = $derived(!isPlus && !isFreeTest(test))}
+                    {const pillId = $derived(`pill-${level}-${type.key}-${test}`)}
                     <a
                       id={pillId}
                       href={locked
@@ -290,7 +290,7 @@
 
       <div class="flex flex-wrap gap-2">
         {#each section.categories as cat (cat.slug)}
-          {@const locked = !isPlus && isPlusCategory(section.level, cat.slug)}
+          {const locked = $derived(!isPlus && isPlusCategory(section.level, cat.slug))}
           <!-- Locked pills keep their normal href: the category route redirects free users
                to /plus?ref=category-lock, so no separate redirect logic lives here. -->
           <a

@@ -168,7 +168,7 @@
 <!-- Previous / next level link (ai-docs/implementation/level-navigation.md). Visible text is
      only the level code; the aria-label carries the full meaning. -->
 {#snippet levelLink(slug: string, dir: 'prev' | 'next', variant: 'hero' | 'bottom')}
-  {@const code = slug.toUpperCase()}
+  {const code = $derived(slug.toUpperCase())}
   <a
     href="/learn/{slug}"
     aria-label={m.level_nav_go_to({ level: code, name: levelName(slug) })}
@@ -238,7 +238,7 @@
     <h2 class="font-norse mb-4">📖 Vocabulary</h2>
     <div class="flex flex-wrap gap-2">
       {#each visibleVocabCategories as cat (cat.slug)}
-        {@const locked = !isPlus && cat.locked}
+        {const locked = $derived(!isPlus && cat.locked)}
         <a
           href={locked
             ? `/${data.level}/${cat.slug}?ref=hub-vocab-badge`
@@ -295,8 +295,9 @@
         {#if uttrykkThemeGroups.major.length > 0}
           <div class="mt-3 flex flex-wrap gap-2">
             {#each visibleUttrykkMajorThemes as t (t.theme)}
-              {@const themeLocked =
-                !isPlus && !isFreeUttrykkTheme(data.levelUpper as UttrykkThemeLevel, t.theme)}
+              {const themeLocked = $derived(
+                !isPlus && !isFreeUttrykkTheme(data.levelUpper as UttrykkThemeLevel, t.theme)
+              )}
               <a
                 href={themeLocked
                   ? `/${data.level}/uttrykk?theme=${t.theme}&ref=hub-uttrykk-theme`
@@ -314,9 +315,10 @@
               <!-- Others is locked for free users except at A1, which is now
                    fully open (see uttrykk-gating.ts) — so this defers to
                    isFreeUttrykkTheme instead of a hardcoded !isPlus check. -->
-              {@const othersLocked =
+              {const othersLocked = $derived(
                 !isPlus &&
-                !isFreeUttrykkTheme(data.levelUpper as UttrykkThemeLevel, UTTRYKK_OTHERS_THEME)}
+                  !isFreeUttrykkTheme(data.levelUpper as UttrykkThemeLevel, UTTRYKK_OTHERS_THEME)
+              )}
               <a
                 href={othersLocked
                   ? `/${data.level}/uttrykk?theme=${UTTRYKK_OTHERS_THEME}&ref=hub-uttrykk-theme`
@@ -352,10 +354,10 @@
              an inconsistency rather than a pattern worth keeping. -->
         <div class="flex flex-wrap gap-2">
           {#each visibleUttrykkCThemes as t (t.theme)}
-            {@const cat = data.categories.find(
-              (c: { slug: string; locked: boolean }) => c.slug === t.theme
+            {const cat = $derived(
+              data.categories.find((c: { slug: string; locked: boolean }) => c.slug === t.theme)
             )}
-            {@const catLocked = cat ? !isPlus && cat.locked : false}
+            {const catLocked = $derived(cat ? !isPlus && cat.locked : false)}
             <a
               href={catLocked
                 ? `/${data.level}/${t.theme}?from=uttrykk&ref=hub-uttrykk-badge`
@@ -390,8 +392,8 @@
       <h2 class="font-norse mb-4">🧩 Grammar</h2>
       <div class="grid gap-4 sm:grid-cols-2">
         {#each visibleGrammarTopics as t (t.topic)}
-          {@const rule = GRAMMAR_RULES[t.topic]}
-          {@const locked = !isPlus && !t.free}
+          {const rule = $derived(GRAMMAR_RULES[t.topic])}
+          {const locked = $derived(!isPlus && !t.free)}
           <a
             href={`/grammar/${t.topic}?from=${data.level}&level=${data.levelUpper}`}
             class="group flex flex-col rounded-2xl border p-4 text-left transition

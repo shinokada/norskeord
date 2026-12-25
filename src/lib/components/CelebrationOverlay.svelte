@@ -92,7 +92,7 @@
 
 <div role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 top-0 z-50">
   {#if current}
-    {@const isStreak = current.kind === 'streak'}
+    {const isStreak = $derived(current.kind === 'streak')}
     {#key current}
       <div class="flex justify-center px-4 pt-[calc(env(safe-area-inset-top)+4.5rem)] md:pt-24">
         {#if Confetti && motionAllowed}
