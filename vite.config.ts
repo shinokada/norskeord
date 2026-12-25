@@ -23,9 +23,10 @@ export default defineConfig(({ mode }) => {
       allowedHosts: true
     },
     plugins: [
+      // mdsvex 1.x is a Vite plugin. It runs before sveltekit and registers .md itself.
+      mdsvex({ extensions: ['.md'] }),
       sveltekit({
-        extensions: ['.svelte', '.md'],
-        preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
+        preprocess: [vitePreprocess()],
         adapter: adapter(),
         prerender: {
           handleHttpError: ({ path, referrer, message }) => {
