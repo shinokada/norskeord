@@ -108,12 +108,12 @@
     ]}
   >
     <div class="flex items-center justify-center gap-2">
-      <span
-        >Studying: <strong class="font-semibold text-gray-800 dark:text-gray-100"
-          >{studyingLabel}</strong
-        >{#if data.selectedTheme}
-          ({selectedThemeCount}){/if}</span
-      >
+      <span>
+        Studying: <strong class="font-semibold text-gray-800 dark:text-gray-100">
+          {studyingLabel}
+        </strong>{#if data.selectedTheme}
+          ({selectedThemeCount}){/if}
+      </span>
       {#if data.selectedTheme}
         <span aria-hidden="true">·</span>
         <a
@@ -134,11 +134,11 @@
            Uttrykk territory" cue in addition to the same category-name
            breadcrumb every other category page now shows. -->
       <div class="flex items-center justify-center gap-2">
-        <span
-          >💬 Includes <strong class="font-semibold text-gray-800 dark:text-gray-100"
-            >{data.uttrykkContext.count} fixed expressions</strong
-          ></span
-        >
+        <span>
+          💬 Includes <strong class="font-semibold text-gray-800 dark:text-gray-100">
+            {data.uttrykkContext.count} fixed expressions
+          </strong>
+        </span>
         <span aria-hidden="true">·</span>
         <a
           href={data.uttrykkContext.backHref}

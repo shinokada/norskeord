@@ -200,8 +200,10 @@
             x={ROW_LABEL_WIDTH + colIndex * STEP}
             y={TOP_LABEL_HEIGHT - 5}
             class="fill-gray-400 dark:fill-gray-500"
-            font-size="10">{label}</text
+            font-size="10"
           >
+            {label}
+          </text>
         {/each}
 
         <!-- Row labels (Mon–Sun) -->
@@ -210,8 +212,10 @@
             x={0}
             y={TOP_LABEL_HEIGHT + rowIdx * STEP + CELL_SIZE - 1}
             class="fill-gray-400 dark:fill-gray-500"
-            font-size="10">{rowLabel}</text
+            font-size="10"
           >
+            {rowLabel}
+          </text>
         {/each}
 
         <!-- Cells -->

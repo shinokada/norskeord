@@ -176,9 +176,9 @@
     {#if dir === 'prev'}
       <span aria-hidden="true">{variant === 'bottom' ? '←' : '‹'}</span>
     {/if}
-    <span aria-hidden="true" class={variant === 'hero' ? 'hidden min-[360px]:inline' : ''}
-      >{code}</span
-    >
+    <span aria-hidden="true" class={variant === 'hero' ? 'hidden min-[360px]:inline' : ''}>
+      {code}
+    </span>
     {#if dir === 'next'}
       <span aria-hidden="true">{variant === 'bottom' ? '→' : '›'}</span>
     {/if}

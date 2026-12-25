@@ -93,21 +93,23 @@
       <span
         class="text-xl font-bold sm:text-2xl {due > 0
           ? 'text-red-600 dark:text-red-400'
-          : 'text-gray-400 dark:text-gray-500'}">{due}</span
+          : 'text-gray-400 dark:text-gray-500'}"
       >
+        {due}
+      </span>
       <span class="text-xs text-gray-500 dark:text-gray-300">{m.stats_due_today_short()}</span>
     </span>
 
     <!-- Seen / mastered: sm and up -->
     <span class="mt-2 hidden gap-4 text-xs text-gray-500 sm:flex dark:text-gray-300">
-      <span
-        ><span class="font-semibold text-gray-800 dark:text-white">{seen}</span>
-        {m.stats_seen()}</span
-      >
-      <span
-        ><span class="font-semibold text-green-600 dark:text-green-400">{mastered}</span>
-        {m.stats_grammar_mastered()}</span
-      >
+      <span>
+        <span class="font-semibold text-gray-800 dark:text-white">{seen}</span>
+        {m.stats_seen()}
+      </span>
+      <span>
+        <span class="font-semibold text-green-600 dark:text-green-400">{mastered}</span>
+        {m.stats_grammar_mastered()}
+      </span>
     </span>
   {/if}
 </button>

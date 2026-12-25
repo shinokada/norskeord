@@ -544,21 +544,24 @@
                 {#if p._status === 'added'}
                   <span
                     class="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700 dark:bg-green-900 dark:text-green-300"
-                    >+ new</span
                   >
+                    + new
+                  </span>
                 {:else if p._status === 'edited'}
                   <span
                     class="rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-700 dark:bg-amber-900 dark:text-amber-300"
-                    >edited</span
                   >
+                    edited
+                  </span>
                 {/if}
               </td>
               <td class="py-2 pr-3 text-right whitespace-nowrap">
-                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(p)}
-                  >✏</button
-                >
-                <button class="text-red-600 hover:underline" onclick={() => removePost(p)}>🗑</button
-                >
+                <button class="mr-2 text-blue-600 hover:underline" onclick={() => openEdit(p)}>
+                  ✏
+                </button>
+                <button class="text-red-600 hover:underline" onclick={() => removePost(p)}>
+                  🗑
+                </button>
               </td>
             </tr>
           {/each}
@@ -567,9 +570,9 @@
           {#each deletedRows as p (p._originalFilename ?? p.filename)}
             <tr class="border-b border-gray-100 opacity-50 dark:border-gray-800">
               <td class="py-2 pr-3"></td>
-              <td class="max-w-xs truncate py-2 pr-3 line-through" title={p.meta.title}
-                >{p.meta.title}</td
-              >
+              <td class="max-w-xs truncate py-2 pr-3 line-through" title={p.meta.title}>
+                {p.meta.title}
+              </td>
               <td class="py-2 pr-3 font-mono text-xs line-through">{p.meta.slug}</td>
               <td class="py-2 pr-3 line-through">{cefrLabel(p.meta.cefr)}</td>
               <td class="py-2 pr-3 line-through">{p.meta.type ?? 'word'}</td>
@@ -578,13 +581,14 @@
               <td class="py-2 pr-3">
                 <span
                   class="rounded bg-red-100 px-2 py-0.5 text-xs text-red-700 dark:bg-red-900 dark:text-red-300"
-                  >deleted</span
                 >
+                  deleted
+                </span>
               </td>
               <td class="py-2 pr-3 text-right">
-                <button class="text-blue-600 hover:underline" onclick={() => undelete(p)}
-                  >Undo</button
-                >
+                <button class="text-blue-600 hover:underline" onclick={() => undelete(p)}>
+                  Undo
+                </button>
               </td>
             </tr>
           {/each}

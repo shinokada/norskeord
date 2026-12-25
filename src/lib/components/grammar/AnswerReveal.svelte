@@ -162,9 +162,9 @@
                 ? 'border-red-400 bg-red-100/60 dark:border-red-600 dark:bg-red-900/30'
                 : 'border-gray-200 dark:border-gray-600'}"
           >
-            <span class="mt-0.5 text-xs font-bold text-gray-500 dark:text-gray-400"
-              >{opt.label}</span
-            >
+            <span class="mt-0.5 text-xs font-bold text-gray-500 dark:text-gray-400">
+              {opt.label}
+            </span>
             <span class="min-w-0 flex-1">{opt.text}</span>
             {#if opt.picked}
               <span class="text-xs text-gray-500 dark:text-gray-400">Ditt valg</span>
@@ -215,8 +215,10 @@
         {#if filledParts}
           <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
             {#each filledParts as part, i (i)}{#if i > 0}<strong
-                  class="font-bold text-green-700 dark:text-green-300">{fillAnswers[i - 1]}</strong
-                >{/if}{part}{/each}
+                  class="font-bold text-green-700 dark:text-green-300"
+                >
+                  {fillAnswers[i - 1]}
+                </strong>{/if}{part}{/each}
           </p>
         {/if}
         {#if alternates.length > 0}

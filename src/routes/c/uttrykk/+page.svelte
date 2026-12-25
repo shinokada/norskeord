@@ -24,11 +24,11 @@
   <div
     class="mx-auto mt-4 flex w-full max-w-lg items-center justify-center gap-2 px-2 text-sm text-gray-600 dark:text-gray-300"
   >
-    <span
-      >💬 <strong class="font-semibold text-gray-800 dark:text-gray-100"
-        >{data.entries.length} fixed expressions</strong
-      > across every C category</span
-    >
+    <span>
+      💬 <strong class="font-semibold text-gray-800 dark:text-gray-100">
+        {data.entries.length} fixed expressions
+      </strong> across every C category
+    </span>
     <span aria-hidden="true">·</span>
     <a
       href="/learn/c#uttrykk"

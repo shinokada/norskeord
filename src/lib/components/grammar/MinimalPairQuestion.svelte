@@ -61,8 +61,9 @@
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >A</span
     >
+      A
+    </span>
     <span>{shown[0].text}</span>
   </button>
 
@@ -74,8 +75,9 @@
   >
     <span
       class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-      >B</span
     >
+      B
+    </span>
     <span>{shown[1].text}</span>
   </button>
 </div>

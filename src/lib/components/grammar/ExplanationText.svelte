@@ -87,9 +87,9 @@
         {#each block.items as item, j (j)}
           <li>
             {#each parseInline(item) as seg, k (k)}
-              {#if seg.bold}<strong class="font-semibold text-gray-900 dark:text-white"
-                  >{seg.text}</strong
-                >{:else}{seg.text}{/if}
+              {#if seg.bold}<strong class="font-semibold text-gray-900 dark:text-white">
+                  {seg.text}
+                </strong>{:else}{seg.text}{/if}
             {/each}
           </li>
         {/each}
@@ -97,9 +97,9 @@
     {:else}
       <p class="mb-2 last:mb-0">
         {#each parseInline(block.content) as seg, k (k)}
-          {#if seg.bold}<strong class="font-semibold text-gray-900 dark:text-white"
-              >{seg.text}</strong
-            >{:else}{seg.text}{/if}
+          {#if seg.bold}<strong class="font-semibold text-gray-900 dark:text-white">
+              {seg.text}
+            </strong>{:else}{seg.text}{/if}
         {/each}
       </p>
     {/if}

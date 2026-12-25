@@ -271,21 +271,29 @@
           <DropdownItem
             class="dark:hover:bg-blue-900"
             href="/my-profile"
-            onclick={closeAvatarDropdown}>{m.nav_my_profile()}</DropdownItem
+            onclick={closeAvatarDropdown}
           >
+            {m.nav_my_profile()}
+          </DropdownItem>
           {#if isAdmin}
-            <DropdownItem class="dark:hover:bg-blue-900" href="/admin" onclick={closeAvatarDropdown}
-              >Admin</DropdownItem
+            <DropdownItem
+              class="dark:hover:bg-blue-900"
+              href="/admin"
+              onclick={closeAvatarDropdown}
             >
+              Admin
+            </DropdownItem>
           {/if}
           <DropdownItem
             class="dark:hover:bg-blue-900"
             href="/my-progress"
-            onclick={closeAvatarDropdown}>{m.nav_my_progress()}</DropdownItem
+            onclick={closeAvatarDropdown}
           >
-          <DropdownItem class="dark:hover:bg-blue-900" onclick={logout}
-            >{m.nav_log_out()}</DropdownItem
-          >
+            {m.nav_my_progress()}
+          </DropdownItem>
+          <DropdownItem class="dark:hover:bg-blue-900" onclick={logout}>
+            {m.nav_log_out()}
+          </DropdownItem>
         </DropdownGroup>
       </Dropdown>
     {/if}
@@ -346,18 +354,18 @@
       simple
       class="w-44 dark:border-gray-700 dark:bg-blue-950"
     >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/norskproven" onclick={closeLearnDropdown}
-        >{m.nav_norskproven()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/grammar" onclick={closeLearnDropdown}
-        >{m.nav_grammar()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/quiz" onclick={closeLearnDropdown}
-        >{m.nav_quiz()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/blog" onclick={closeLearnDropdown}
-        >{m.nav_blog()}</DropdownItem
-      >
+      <DropdownItem class="dark:hover:bg-blue-900" href="/norskproven" onclick={closeLearnDropdown}>
+        {m.nav_norskproven()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/grammar" onclick={closeLearnDropdown}>
+        {m.nav_grammar()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/quiz" onclick={closeLearnDropdown}>
+        {m.nav_quiz()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/blog" onclick={closeLearnDropdown}>
+        {m.nav_blog()}
+      </DropdownItem>
     </Dropdown>
     <!-- Help dropdown — Guide, Resources -->
     <NavLi class="cursor-pointer md:dark:text-gray-200">
@@ -370,18 +378,18 @@
       simple
       class="w-44 dark:border-gray-700 dark:bg-blue-950"
     >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/guide" onclick={closeHelpDropdown}
-        >{m.nav_guide()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/faq" onclick={closeHelpDropdown}
-        >{m.nav_faq()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/resources" onclick={closeHelpDropdown}
-        >{m.nav_free_resources()}</DropdownItem
-      >
-      <DropdownItem class="dark:hover:bg-blue-900" href="/contact" onclick={closeHelpDropdown}
-        >{m.nav_contact()}</DropdownItem
-      >
+      <DropdownItem class="dark:hover:bg-blue-900" href="/guide" onclick={closeHelpDropdown}>
+        {m.nav_guide()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/faq" onclick={closeHelpDropdown}>
+        {m.nav_faq()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/resources" onclick={closeHelpDropdown}>
+        {m.nav_free_resources()}
+      </DropdownItem>
+      <DropdownItem class="dark:hover:bg-blue-900" href="/contact" onclick={closeHelpDropdown}>
+        {m.nav_contact()}
+      </DropdownItem>
     </Dropdown>
     <!-- My Progress for guests: free progress lives in localStorage, so the page works signed out.
          Signed-in users reach it from the avatar dropdown. -->

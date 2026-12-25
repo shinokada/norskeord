@@ -262,9 +262,9 @@
                       {m.norskproven_test_label({ n: test })}{locked ? ' 🔒' : ''}
                     </a>
                     {#if locked}
-                      <Tooltip triggeredBy="#{pillId}" placement="top" class="text-xs"
-                        >{m.norskproven_test_locked_tooltip()}</Tooltip
-                      >
+                      <Tooltip triggeredBy="#{pillId}" placement="top" class="text-xs">
+                        {m.norskproven_test_locked_tooltip()}
+                      </Tooltip>
                     {/if}
                   {/each}
                 </div>

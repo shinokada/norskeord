@@ -73,8 +73,9 @@
     >
       <span
         class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"
-        >{LETTERS[i] ?? i + 1}</span
       >
+        {LETTERS[i] ?? i + 1}
+      </span>
       <span>{option}</span>
     </button>
   {/each}

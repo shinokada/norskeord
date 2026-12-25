@@ -61,9 +61,9 @@
             <span class="font-semibold text-gray-900 dark:text-white">{item.norsk}</span>
             <SpeakButton word={item.norsk} />
           </div>
-          <span class="text-sm text-gray-500 sm:w-32 sm:shrink-0 dark:text-gray-400"
-            >{item.english}</span
-          >
+          <span class="text-sm text-gray-500 sm:w-32 sm:shrink-0 dark:text-gray-400">
+            {item.english}
+          </span>
           <span class="text-sm text-gray-600 italic dark:text-gray-300">{item.example}</span>
         </div>
       {/each}

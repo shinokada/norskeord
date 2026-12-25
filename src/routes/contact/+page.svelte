@@ -218,9 +218,9 @@
               class="rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
             >
               {data.userEmail}
-              <span class="ml-2 text-xs text-gray-400 dark:text-gray-500"
-                >— {m.contact_email_hint_loggedin()}</span
-              >
+              <span class="ml-2 text-xs text-gray-400 dark:text-gray-500">
+                — {m.contact_email_hint_loggedin()}
+              </span>
             </p>
           </div>
         {:else}
@@ -278,9 +278,9 @@
             <label for="message" class="text-sm font-medium text-gray-700 dark:text-gray-300">
               {m.contact_message_label()}
             </label>
-            <span class="text-xs text-gray-400 dark:text-gray-500"
-              >{m.contact_chars_left({ count: charsLeft })}</span
-            >
+            <span class="text-xs text-gray-400 dark:text-gray-500">
+              {m.contact_chars_left({ count: charsLeft })}
+            </span>
           </div>
           <textarea
             id="message"
