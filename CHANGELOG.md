@@ -1,5 +1,17 @@
 # norske-flashcard
 
+## 2.129.0
+
+### Minor Changes
+
+- - fix: sveltekit@v3
+  * **New Features**
+    - Added app metadata and icons for display when the app is saved to a device.
+  * **Changes**
+    - Automatic background app updates and precaching of app resources are no longer configured.
+  * **Chores**
+    - Updated the app’s underlying framework and build tools.
+
 ## 2.128.1
 
 ### Patch Changes
