@@ -36,6 +36,7 @@ vite.config.ts.timestamp-*
 
 # vite-plugin-pwa
 dev-dist/
+/dist
 
 # Supabase
 supabase/.temp
