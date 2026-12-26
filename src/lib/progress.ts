@@ -266,7 +266,6 @@ interface ProgressRow {
   due: string;
   stability: number;
   difficulty: number;
-  elapsed_days: number;
   scheduled_days: number;
   learning_steps: number;
   reps: number;
@@ -288,7 +287,6 @@ function toRow(entry: VocabEntry, p: CardProgress): Omit<ProgressRow, never> {
     due: p.fsrs.due instanceof Date ? p.fsrs.due.toISOString() : String(p.fsrs.due),
     stability: p.fsrs.stability,
     difficulty: p.fsrs.difficulty,
-    elapsed_days: p.fsrs.elapsed_days,
     scheduled_days: p.fsrs.scheduled_days,
     learning_steps: p.fsrs.learning_steps,
     reps: p.fsrs.reps,
@@ -310,12 +308,11 @@ function fromRow(row: ProgressRow): CardProgress {
       due: new Date(row.due),
       stability: row.stability,
       difficulty: row.difficulty,
-      elapsed_days: row.elapsed_days,
       scheduled_days: row.scheduled_days,
       learning_steps: row.learning_steps,
       reps: row.reps,
       lapses: row.lapses,
-      state: row.state,
+      state: row.state as CardProgress['fsrs']['state'],
       last_review: row.last_review ? new Date(row.last_review) : undefined
     },
     seenCount: row.seen_count,
@@ -615,7 +612,6 @@ interface GrammarProgressRow {
   due: string;
   stability: number;
   difficulty: number;
-  elapsed_days: number;
   scheduled_days: number;
   learning_steps: number;
   reps: number;
@@ -634,7 +630,6 @@ function toGrammarRow(question: GrammarQuestion, p: CardProgress): GrammarProgre
     due: p.fsrs.due instanceof Date ? p.fsrs.due.toISOString() : String(p.fsrs.due),
     stability: p.fsrs.stability,
     difficulty: p.fsrs.difficulty,
-    elapsed_days: p.fsrs.elapsed_days,
     scheduled_days: p.fsrs.scheduled_days,
     learning_steps: p.fsrs.learning_steps,
     reps: p.fsrs.reps,
@@ -656,12 +651,11 @@ function fromGrammarRow(row: GrammarProgressRow): CardProgress {
       due: new Date(row.due),
       stability: row.stability,
       difficulty: row.difficulty,
-      elapsed_days: row.elapsed_days,
       scheduled_days: row.scheduled_days,
       learning_steps: row.learning_steps,
       reps: row.reps,
       lapses: row.lapses,
-      state: row.state,
+      state: row.state as CardProgress['fsrs']['state'],
       last_review: row.last_review ? new Date(row.last_review) : undefined
     },
     seenCount: row.seen_count,
@@ -1114,7 +1108,6 @@ export async function migrateLocalProgressToSupabase(
           : String(progress.fsrs.due),
       stability: progress.fsrs.stability,
       difficulty: progress.fsrs.difficulty,
-      elapsed_days: progress.fsrs.elapsed_days,
       scheduled_days: progress.fsrs.scheduled_days,
       learning_steps: progress.fsrs.learning_steps,
       reps: progress.fsrs.reps,
@@ -1168,7 +1161,6 @@ export async function migrateLocalGrammarProgressToSupabase(userId: string): Pro
         due: new Date(p.fsrs.due).toISOString(),
         stability: p.fsrs.stability,
         difficulty: p.fsrs.difficulty,
-        elapsed_days: p.fsrs.elapsed_days,
         scheduled_days: p.fsrs.scheduled_days,
         learning_steps: p.fsrs.learning_steps,
         reps: p.fsrs.reps,
