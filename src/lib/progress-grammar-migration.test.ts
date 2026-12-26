@@ -86,7 +86,6 @@ describe('migrateLocalGrammarProgressToSupabase', () => {
       due: DUE,
       stability: 1.5,
       difficulty: 5,
-      elapsed_days: 0,
       scheduled_days: 1,
       learning_steps: 0,
       reps: 2,

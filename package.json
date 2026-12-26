@@ -99,7 +99,7 @@
     "@supabase/supabase-js": "^2.121.0",
     "resend": "^6.51.2",
     "svelte-confetti": "^2.3.2",
-    "ts-fsrs": "^5.4.2"
+    "ts-fsrs": "^6.0.1"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
