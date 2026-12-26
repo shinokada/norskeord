@@ -1,11 +1,8 @@
 /**
- * GET /api/email/unsubscribe?uid=<userId>&token=<hmac>&action=<lesson|reminder>
+ * GET /api/email/unsubscribe?uid=<userId>&token=<hmac>&action=reminder
  *
- * One-click unsubscribe link included in every lesson and reminder email.
- * Verifies the HMAC token then applies the correct DB write based on action:
- *
- *   action=lesson   → sets email_subscribers.active = false  (default, backwards-compatible)
- *   action=reminder → sets profiles.email_reminder = false
+ * One-click unsubscribe link included in every reminder email.
+ * Verifies the HMAC token then sets profiles.email_reminder = false.
  *
  * Token is generated with: HMAC-SHA256(UNSUBSCRIBE_SECRET, userId)
  * See src/lib/server/email-token.ts for the generation helper.
@@ -55,9 +52,9 @@ function html(title: string, heading: string, body: string): Response {
 export const GET: RequestHandler = async ({ url }) => {
   const userId = url.searchParams.get('uid');
   const token = url.searchParams.get('token');
-  const action = url.searchParams.get('action') ?? 'lesson';
+  const action = url.searchParams.get('action');
 
-  if (!userId || !token) {
+  if (!userId || !token || action !== 'reminder') {
     return html(
       'Invalid link',
       'Invalid link',
@@ -75,49 +72,14 @@ export const GET: RequestHandler = async ({ url }) => {
 
   const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  if (action === 'welcome') {
-    // Welcome email is one-time only; unsubscribing just confirms no further onboarding emails.
-    // The email_log row already exists, so nothing to write — just acknowledge.
-    return html(
-      'Unsubscribed',
-      'Got it',
-      'You will not receive any further onboarding emails from Norskeord. ' +
-        'You can still use the app at <a href="/">norskeord.no</a> any time.'
-    );
-  }
-
-  if (action === 'reminder') {
-    // Daily email reminder — clear the toggle in profiles
-    const { error } = await supabase
-      .from('profiles')
-      .update({ email_reminder: false })
-      .eq('id', userId);
-
-    if (error) {
-      console.error('[unsubscribe] reminder DB error:', error.message);
-      return html(
-        'Something went wrong',
-        'Something went wrong',
-        'We could not process your request. Please try again or contact us.'
-      );
-    }
-
-    return html(
-      'Unsubscribed',
-      'You have been unsubscribed',
-      'You will no longer receive daily reminder emails from Norskeord. ' +
-        'You can re-enable them at any time from your <a href="/my-profile">profile settings</a>.'
-    );
-  }
-
-  // Default: action=lesson — clear the lesson email subscription
+  // Daily email reminder — clear the toggle in profiles
   const { error } = await supabase
-    .from('email_subscribers')
-    .update({ active: false })
-    .eq('user_id', userId);
+    .from('profiles')
+    .update({ email_reminder: false })
+    .eq('id', userId);
 
   if (error) {
-    console.error('[unsubscribe] lesson DB error:', error.message);
+    console.error('[unsubscribe] reminder DB error:', error.message);
     return html(
       'Something went wrong',
       'Something went wrong',
@@ -128,7 +90,7 @@ export const GET: RequestHandler = async ({ url }) => {
   return html(
     'Unsubscribed',
     'You have been unsubscribed',
-    'You will no longer receive Norwegian lesson emails from Norskeord. ' +
+    'You will no longer receive daily reminder emails from Norskeord. ' +
       'You can re-enable them at any time from your <a href="/my-profile">profile settings</a>.'
   );
 };

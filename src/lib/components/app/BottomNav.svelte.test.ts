@@ -75,7 +75,7 @@ describe('BottomNav visibility', () => {
     }
   );
 
-  it.each(['/', '/blog', '/blog/x', '/plus', '/auth/login', '/daily/a1/2026-11-07', '/learn'])(
+  it.each(['/', '/blog', '/blog/x', '/plus', '/auth/login', '/learn'])(
     'does not render on the site route %s',
     (path) => {
       setPage(path);

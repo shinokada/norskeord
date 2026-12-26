@@ -13,7 +13,6 @@ export interface Profile {
   include_phrases: boolean;
   daily_reminder: boolean;
   email_reminder: boolean;
-  email_lesson: boolean;
   voice_speed: number;
   voice_pitch: number;
   session_limit: number | null; // null = All cards; the column default is 20
@@ -46,7 +45,6 @@ export type ProfileUpdate = Partial<
     | 'include_phrases'
     | 'daily_reminder'
     | 'email_reminder'
-    | 'email_lesson'
     | 'voice_speed'
     | 'voice_pitch'
     | 'session_limit'
