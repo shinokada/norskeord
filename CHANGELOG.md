@@ -1,5 +1,11 @@
 # norske-flashcard
 
+## 2.129.1
+
+### Patch Changes
+
+- chore: dependencies update
+
 ## 2.129.0
 
 ### Minor Changes
