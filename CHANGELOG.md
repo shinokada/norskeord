@@ -1,5 +1,19 @@
 # norske-flashcard
 
+## 2.130.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added a vocabulary, expressions, and grammar progress estimate for Plus users, with per-area progress toward each level and the next level to reach.
+    - The default selected level now reflects where you have the most resolved progress cards.
+  - **Bug Fixes**
+    - The level estimate is no longer shown to free users.
+  - **Documentation**
+    - Updated progress labels across English, German, Spanish, Norwegian, and Ukrainian to describe vocabulary and grammar progress, level goals, and familiar-card shares.
+  - **Chore**
+    - Svelte Kit v3 updates
+
 ## 2.129.1
 
 ### Patch Changes
