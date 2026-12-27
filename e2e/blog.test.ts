@@ -204,6 +204,20 @@ async function selectLevel(page: Page, level: string) {
   }).toPass({ timeout: 15000 });
 }
 
+// Clicks "Load more" and waits for more cards. Like selectLevel, it retries because a click made
+// before hydration is lost. The count is checked before each click, so a click that lands late is
+// not followed by a second one.
+async function loadMore(page: Page) {
+  const cards = page.locator('div.grid a[href^="/blog/"]');
+  const before = await cards.count();
+  await expect(async () => {
+    if ((await cards.count()) === before) {
+      await page.getByRole('button', { name: /load more|last inn/i }).click({ timeout: 1000 });
+    }
+    await expect.poll(() => cards.count(), { timeout: 2000 }).toBeGreaterThan(before);
+  }).toPass({ timeout: 15000 });
+}
+
 // CEFR levels in ascending order — used to determine which levels are "above" a selected level.
 const cefrOrder = ['A1', 'A2', 'B1', 'B2', 'C'];
 
@@ -455,10 +469,7 @@ test.describe('Blog load more', () => {
     if (!(await loadMoreBtn.isVisible())) {
       test.skip(); // fewer than 8 published posts — skip
     }
-    const before = await page.locator('div.grid a[href^="/blog/"]').count();
-    await loadMoreBtn.click();
-    const after = await page.locator('div.grid a[href^="/blog/"]').count();
-    expect(after).toBeGreaterThan(before);
+    await loadMore(page);
   });
 
   test('load more resets to page 1 after a filter change', async ({ page }) => {
@@ -466,13 +477,7 @@ test.describe('Blog load more', () => {
     if (!(await loadMoreBtn.isVisible())) test.skip();
 
     const cards = page.locator('div.grid a[href^="/blog/"]');
-    const before = await cards.count();
-    await loadMoreBtn.click();
-
-    // Wait for the extra cards to actually render before counting — reading
-    // count() synchronously right after click() can race the reactive
-    // visibleCount update, same class of race as the Guide-pill tests above.
-    await expect.poll(() => cards.count()).toBeGreaterThan(before);
+    await loadMore(page);
     const expanded = await cards.count();
     expect(expanded).toBeGreaterThan(8);
 

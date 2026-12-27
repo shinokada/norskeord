@@ -5,7 +5,6 @@ const description =
   'Learn how to use every feature in Norskeord — vocabulary flashcards, quiz mode, grammar practice, and Norskprøven exam preparation. Plus: smart scheduling explained and FAQ.';
 
 test.beforeEach(async ({ page }) => {
-  console.log(`Running ${test.info().title}`);
   await page.goto('/guide');
 });
 

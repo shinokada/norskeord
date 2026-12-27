@@ -26,7 +26,7 @@
     "check:i18n": "node scripts/check-message-keys.mjs && node scripts/check-unused-keys.mjs && npx tsx scripts/check-category-keys.ts",
     "format": "prettier --write . --log-level error",
     "lint": "prettier --check . && eslint .",
-    "test:unit": "vitest --run",
+    "test:unit": "vitest --run --reporter=dot --silent=passed-only",
     "test": "pnpm run test:unit && pnpm run test:e2e",
     "test:e2e": "playwright test --reporter=dot",
     "ch": "npx changeset && pnpm stats",

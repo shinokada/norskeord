@@ -16,7 +16,8 @@
   } from '#lib/progress.ts';
   import type { ActivityCell } from '#lib/progress.ts';
   import { getLiveOwner, purgeParkedProgress } from '#lib/parked-progress.ts';
-  import { CATEGORIES_BY_LEVEL } from '#lib/config.ts';
+  import { CONTENT_INDEX } from '#lib/content-index.ts';
+  import { estimateCefr, TARGET_SHARE, type Area, type LevelMastery } from '#lib/cefr-estimate.ts';
   import { resolveEntry, type ResolvedEntry } from '#lib/content-lookup.ts';
   import { filterProgressForPlan, freeGrammarRows, freeStatRows } from '#lib/free-progress.ts';
   import { isFreeGrammarTopic } from '#lib/access.ts';
@@ -436,68 +437,52 @@
   const grammarMasteredForActiveLevel = $derived(grammarProgress.byLevel[activeLevel].review);
 
   // ── CEFR estimate ─────────────────────────────────────────────────────────────
-  const categoryCountByLevel: Record<CEFRLevel, number> = {
-    A1: CATEGORIES_BY_LEVEL.A1.length,
-    A2: CATEGORIES_BY_LEVEL.A2.length,
-    B1: CATEGORIES_BY_LEVEL.B1.length,
-    B2: CATEGORIES_BY_LEVEL.B2.length,
-    C: CATEGORIES_BY_LEVEL.C.length
+  // Plus only: free users can reach too little above A1 for a level to mean anything.
+  // Null while the data is incomplete, so a failed read never shows a level that is too low.
+  const cefrEstimate = $derived.by(() => {
+    if (!isPlus || loadFailed || grammarStatus !== 'ok') return null;
+    const byLevel = Object.fromEntries(
+      levels.map((level) => {
+        const words = (type: 'vocab' | 'uttrykk') => ({
+          total: Object.values(CONTENT_INDEX[level][type]).reduce(
+            (sum, ids) => sum + ids.length,
+            0
+          ),
+          mastered: resolvedCards.filter(
+            (rc) =>
+              rc.resolved.level === level &&
+              rc.resolved.type === type &&
+              progressBucket(rc.card) === 'review'
+          ).length
+        });
+        const grammar = grammarProgress.byLevel[level];
+        return [
+          level,
+          {
+            vocab: words('vocab'),
+            uttrykk: words('uttrykk'),
+            grammar: { total: grammar.total, mastered: grammar.review }
+          }
+        ];
+      })
+    ) as Record<CEFRLevel, LevelMastery>;
+    return estimateCefr(byLevel);
+  });
+
+  const cefrText = $derived.by(() => {
+    if (!cefrEstimate) return '';
+    const { reached, next } = cefrEstimate;
+    if (!next) return m.stats_level_top();
+    if (!reached) return m.stats_level_none();
+    return m.stats_level_reached({ level: reached, next });
+  });
+
+  const areas: Area[] = ['vocab', 'uttrykk', 'grammar'];
+  const areaLabels: Record<Area, () => string> = {
+    vocab: () => m.stats_vocabulary_heading(),
+    uttrykk: () => m.stats_uttrykk_heading(),
+    grammar: () => m.stats_grammar_heading()
   };
-
-  function getCefrEstimate(cards: ResolvedCard[]): string {
-    const seenCategoriesByLevel: Record<CEFRLevel, Set<string>> = {
-      A1: new Set(),
-      A2: new Set(),
-      B1: new Set(),
-      B2: new Set(),
-      C: new Set()
-    };
-    // Live-resolved location (Phase 5, permanent-structural-fix.md), not the
-    // stored CardProgress.level/.category — a card moved to a different
-    // level/category since it was last reviewed now counts toward its
-    // *current* location's coverage immediately.
-    for (const { resolved } of cards) {
-      seenCategoriesByLevel[resolved.level].add(resolved.category);
-    }
-
-    const coverage = levels.map((level) => ({
-      level,
-      pct: Math.min(
-        100,
-        Math.round((seenCategoriesByLevel[level].size / categoryCountByLevel[level]) * 100)
-      )
-    }));
-
-    let solidLevel: CEFRLevel | null = null;
-    let growingLevel: CEFRLevel | null = null;
-    for (const { level, pct } of coverage) {
-      if (pct >= 50) solidLevel = level;
-      else if (pct > 0 && !growingLevel) growingLevel = level;
-    }
-
-    if (!solidLevel && !growingLevel) {
-      return m.stats_cefr_no_cards();
-    }
-    if (solidLevel && growingLevel) {
-      const sPct = coverage.find((c) => c.level === solidLevel)?.pct ?? 0;
-      const gPct = coverage.find((c) => c.level === growingLevel)?.pct ?? 0;
-      return m.stats_cefr_solid_and_growing({
-        solidPct: String(sPct),
-        solidLevel,
-        growingPct: String(gPct),
-        growingLevel
-      });
-    }
-    if (solidLevel) {
-      const sPct = coverage.find((c) => c.level === solidLevel)?.pct ?? 0;
-      return m.stats_cefr_solid_only({ solidPct: String(sPct), solidLevel });
-    }
-    const a1pct = coverage.find((c) => c.level === 'A1')?.pct ?? 0;
-    const a2pct = coverage.find((c) => c.level === 'A2')?.pct ?? 0;
-    return m.stats_cefr_getting_started({ a1pct: String(a1pct), a2pct: String(a2pct) });
-  }
-
-  const cefrEstimate = $derived(getCefrEstimate(resolvedCards));
 
   // ── Share / clipboard ───────────────────────────────────────────────────────
   let copied = $state(false);
@@ -511,9 +496,9 @@
       parts.push(m.stats_share_explored({ count: totalSeen }));
     }
 
-    // Extract the highest solid CEFR level from the estimate string
-    const levelMatch = cefrEstimate.match(/\b(A1|A2|B1|B2|C)\b/);
-    if (levelMatch) parts.push(m.stats_share_currently_at({ level: levelMatch[0] }));
+    if (cefrEstimate?.reached) {
+      parts.push(m.stats_share_currently_at({ level: cefrEstimate.reached }));
+    }
 
     if (streak >= 3) parts.push(m.stats_share_streak({ count: streak }));
 
@@ -596,8 +581,12 @@
       if (saved && isCEFRLevel(saved)) {
         activeLevel = saved;
       } else {
-        const match = cefrEstimate.match(/\b(A1|A2|B1|B2|C)\b/);
-        if (match) activeLevel = match[0] as CEFRLevel;
+        // The level with the most cards seen.
+        const counts = levels.map(
+          (level) => resolvedCards.filter((rc) => rc.resolved.level === level).length
+        );
+        const most = Math.max(...counts);
+        if (most > 0) activeLevel = levels[counts.indexOf(most)];
       }
     } catch {
       /* ignore */
@@ -1020,14 +1009,78 @@
     </div>
 
     <!-- ── CEFR estimate and activity chart ─────────────────────────────────────────────── -->
-    {#if totalSeen > 0}
+    {#if (totalSeen > 0 || grammarSeen > 0) && cefrEstimate}
       <div
-        class="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-800 dark:bg-blue-900/20"
+        class="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-3 sm:p-5 dark:border-blue-800 dark:bg-blue-900/20"
       >
         <p class="text-sm font-semibold tracking-wide text-blue-600 uppercase dark:text-blue-400">
           {m.stats_cefr_label()}
         </p>
-        <p class="mt-1 text-base text-gray-800 dark:text-gray-200">{cefrEstimate}</p>
+        <p class="mt-1 text-base text-gray-800 dark:text-gray-200">{cefrText}</p>
+        <table class="mt-3 w-full table-fixed text-left text-gray-800 dark:text-gray-200">
+          <caption class="mb-2 text-left text-xs text-gray-600 dark:text-gray-400">
+            {m.stats_level_caption()}
+          </caption>
+          <thead>
+            <tr>
+              <td class="w-8 sm:w-12"></td>
+              {#each areas as area (area)}
+                <th
+                  scope="col"
+                  class="pl-2 text-xs font-semibold wrap-break-word sm:pl-4 sm:text-sm"
+                >
+                  {areaLabels[area]()}
+                  <span class="block font-normal text-gray-600 dark:text-gray-400">
+                    {m.stats_level_goal({ goal: String(Math.round(TARGET_SHARE[area] * 100)) })}
+                  </span>
+                </th>
+              {/each}
+            </tr>
+          </thead>
+          <tbody>
+            {#each cefrEstimate.levels as row (row.level)}
+              <tr>
+                <th
+                  scope="row"
+                  class="text-sm font-semibold {row.level === cefrEstimate.next
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : ''}"
+                >
+                  {row.level}
+                </th>
+                {#each areas as area (area)}
+                  {const result = $derived(row.areas.find((a) => a.area === area))}
+                  <td class="py-1.5 pl-2 align-top sm:pl-4">
+                    {#if result}
+                      <!-- The percentage below carries the value, so the bar is decorative. -->
+                      <div
+                        class="relative h-2 rounded-full bg-gray-200 dark:bg-gray-700"
+                        aria-hidden="true"
+                      >
+                        <div
+                          class="h-full rounded-full {result.passed
+                            ? 'bg-green-500'
+                            : 'bg-blue-500'}"
+                          style:width="{result.pct}%"
+                        ></div>
+                        <div
+                          class="absolute -top-0.5 -bottom-0.5 w-0.5 bg-gray-700 dark:bg-gray-200"
+                          style:left="{result.targetPct}%"
+                        ></div>
+                      </div>
+                      <span class="text-xs tabular-nums">
+                        {result.pct}%
+                        {#if result.passed}<span aria-hidden="true">✓</span>{/if}
+                      </span>
+                    {:else}
+                      <span class="text-xs">–</span>
+                    {/if}
+                  </td>
+                {/each}
+              </tr>
+            {/each}
+          </tbody>
+        </table>
       </div>
     {/if}
 
