@@ -17,12 +17,7 @@
   import type { ActivityCell } from '#lib/progress.ts';
   import { getLiveOwner, purgeParkedProgress } from '#lib/parked-progress.ts';
   import { CONTENT_INDEX } from '#lib/content-index.ts';
-  import {
-    estimateCefr,
-    TARGET_SHARE,
-    type Area,
-    type LevelMastery
-  } from '#lib/cefr-estimate.ts';
+  import { estimateCefr, TARGET_SHARE, type Area, type LevelMastery } from '#lib/cefr-estimate.ts';
   import { resolveEntry, type ResolvedEntry } from '#lib/content-lookup.ts';
   import { filterProgressForPlan, freeGrammarRows, freeStatRows } from '#lib/free-progress.ts';
   import { isFreeGrammarTopic } from '#lib/access.ts';
@@ -1014,7 +1009,7 @@
     </div>
 
     <!-- ── CEFR estimate and activity chart ─────────────────────────────────────────────── -->
-    {#if totalSeen > 0 && cefrEstimate}
+    {#if (totalSeen > 0 || grammarSeen > 0) && cefrEstimate}
       <div
         class="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-3 sm:p-5 dark:border-blue-800 dark:bg-blue-900/20"
       >
@@ -1030,7 +1025,10 @@
             <tr>
               <td class="w-8 sm:w-12"></td>
               {#each areas as area (area)}
-                <th scope="col" class="pl-2 text-xs font-semibold wrap-break-word sm:pl-4 sm:text-sm">
+                <th
+                  scope="col"
+                  class="pl-2 text-xs font-semibold wrap-break-word sm:pl-4 sm:text-sm"
+                >
                   {areaLabels[area]()}
                   <span class="block font-normal text-gray-600 dark:text-gray-400">
                     {m.stats_level_goal({ goal: String(Math.round(TARGET_SHARE[area] * 100)) })}

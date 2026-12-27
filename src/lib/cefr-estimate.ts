@@ -43,7 +43,8 @@ const share = ({ total, mastered }: MasteryCounts) => (total === 0 ? 0 : mastere
 const areaResults = (level: LevelMastery): AreaResult[] =>
   AREAS.filter((area) => level[area].total > 0).map((area) => ({
     area,
-    pct: Math.floor(share(level[area]) * 100),
+    // Multiply before dividing: (29 / 50) * 100 is 57.999..., which would floor to 57.
+    pct: Math.floor((level[area].mastered * 100) / level[area].total),
     targetPct: Math.round(TARGET_SHARE[area] * 100),
     passed: share(level[area]) >= TARGET_SHARE[area]
   }));

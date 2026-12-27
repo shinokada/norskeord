@@ -46,6 +46,12 @@ describe('estimateCefr', () => {
     ]);
   });
 
+  it('rounds the share down from the counts, without floating-point loss', () => {
+    const a1: LevelMastery = { vocab: of(29, 50), uttrykk: of(2, 3), grammar: of(0, 0) };
+    const result = estimateCefr(levels({ A1: a1 }));
+    expect(result.levels[0].areas.map((a) => a.pct)).toEqual([58, 66]);
+  });
+
   it('reports every level, including those above the next one', () => {
     const result = estimateCefr(levels({ B1: level(0, 0, 40) }));
     expect(result.levels.map((l) => l.level)).toEqual(['A1', 'A2', 'B1', 'B2', 'C']);
