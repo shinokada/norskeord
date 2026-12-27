@@ -67,9 +67,11 @@ test.describe('/my-progress page — free user (unauthenticated)', () => {
     await expect(page.getByRole('link', { name: /upgrade to plus/i })).toHaveCount(1);
   });
 
-  // CEFR estimate is free for all users — must still be visible
-  test('shows CEFR estimate section for free user', async ({ page }) => {
-    await expect(page.getByText('Estimated CEFR Level')).toBeVisible();
+  // The level box is Plus only: a free user can reach too little above A1 for it to mean anything.
+  test('does not show the level section to a free user', async ({ page }) => {
+    // Wait for the cards first, so the check can't pass before the page has loaded.
+    await expect(page.locator('#tab-vocab')).toBeVisible();
+    await expect(page.getByText('Vocabulary and grammar level')).toHaveCount(0);
   });
 });
 
