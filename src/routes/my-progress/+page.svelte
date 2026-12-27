@@ -1049,7 +1049,7 @@
                   {row.level}
                 </th>
                 {#each areas as area (area)}
-                  {@const result = row.areas.find((a) => a.area === area)}
+                  {const result = $derived(row.areas.find((a) => a.area === area))}
                   <td class="py-1.5 pl-2 align-top sm:pl-4">
                     {#if result}
                       <!-- The percentage below carries the value, so the bar is decorative. -->
