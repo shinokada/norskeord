@@ -740,7 +740,7 @@
   "guide_faq_due_again_relaxed": "Avslappet: 17, 145 og så 915 dager",
   "guide_faq_due_again_standard": "Standard: 5, 23 og så 89 dager",
   "guide_faq_due_again_intensive": "Intensiv: 3, 7 og så 17 dager",
-  "guide_faq_due_again_note": "Intervallene blir andre hvis du svarer sent, gjør en feil eller velger en annen vurdering. Å repetere noe samme dag gir lite. Avslappet og Intensiv er Plus-innstillinger; gratisbrukere har Standard.",
+  "guide_faq_due_again_note": "Intervallene blir andre hvis du svarer sent, gjør en feil eller velger en annen vurdering. I quiz vurderes svarene annerledes enn på flashkortene. Å repetere noe samme dag gir lite. Avslappet og Intensiv er Plus-innstillinger; gratisbrukere har Standard.",
   "guide_faq_download_q": "Hvordan laster jeg ned fremgangsrapporten min?",
   "guide_faq_download_a": "Gå til Profil → Konto og klikk Last ned fremgangsrapport. Dette eksporterer all korthistorikken din som en fil du kan lagre eller dele.",
   "guide_faq_quiz_q": "Hva viser Quiz-fanen i fremgangsoversikten?",
