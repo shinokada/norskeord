@@ -57,6 +57,17 @@
       answer: m.guide_faq_intensity_a()
     },
     {
+      id: 15,
+      question: m.guide_faq_due_again_q(),
+      answer: m.guide_faq_due_again_a(),
+      list: [
+        m.guide_faq_due_again_relaxed(),
+        m.guide_faq_due_again_standard(),
+        m.guide_faq_due_again_intensive()
+      ],
+      note: m.guide_faq_due_again_note()
+    },
+    {
       id: 9,
       question: m.guide_faq_download_q(),
       answer: m.guide_faq_download_a(),
@@ -128,6 +139,18 @@
             </span>
           {/if}
         </p>
+
+        {#if faq.list}
+          <ul class="mt-2 list-disc pl-6 text-base text-gray-600 dark:text-gray-300">
+            {#each faq.list as item (item)}
+              <li>{item}</li>
+            {/each}
+          </ul>
+        {/if}
+
+        {#if faq.note}
+          <p class="mt-2 text-base text-gray-600 dark:text-gray-300">{faq.note}</p>
+        {/if}
       </details>
     {/each}
   </div>

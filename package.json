@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=24.15.0 <25.0.0"
   },
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "pnpm stats && pnpm content:index && vite dev",
     "build": "pnpm stats && pnpm grammar:split && pnpm content:index && vite build",
