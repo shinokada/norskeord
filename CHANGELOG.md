@@ -1,5 +1,16 @@
 # norske-flashcard
 
+## 2.130.1
+
+### Patch Changes
+
+- - **New Features**
+    - Added a FAQ entry explaining why correctly answered items may come up for review again, with example review intervals and factors that can affect timing.
+    - FAQ answers can now include lists and additional notes.
+    - Added the FAQ content in German, English, Spanish, Norwegian, and Ukrainian.
+  - **Chores**
+    - Updated the declared package manager version.
+
 ## 2.130.0
 
 ### Minor Changes
