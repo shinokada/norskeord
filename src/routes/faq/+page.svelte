@@ -68,6 +68,11 @@
       note: m.guide_faq_due_again_note()
     },
     {
+      id: 16,
+      question: m.guide_faq_inactive_q(),
+      answer: m.guide_faq_inactive_a()
+    },
+    {
       id: 9,
       question: m.guide_faq_download_q(),
       answer: m.guide_faq_download_a(),

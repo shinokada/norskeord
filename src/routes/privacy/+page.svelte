@@ -8,7 +8,7 @@
 
 <div class="mx-auto max-w-3xl px-4 py-10 text-left">
   <h1 class="mb-2">Privacy Policy</h1>
-  <p class="mb-8 text-gray-600 dark:text-gray-300">Last updated: 1 November 2026</p>
+  <p class="mb-8 text-gray-600 dark:text-gray-300">Last updated: 29 December 2026</p>
 
   <div class="space-y-4 text-base text-gray-700 dark:text-gray-300">
     <p>
@@ -33,7 +33,8 @@
       </li>
       <li>
         <strong>Learning data.</strong> Your language preference and your study progress and review schedule,
-        so that your progress can sync across devices.
+        so that your progress can sync across devices. We also record the date and time you were last
+        active.
       </li>
       <li>
         <strong>Subscription data.</strong> If you buy Norskeord Plus, your plan and its status and end
@@ -83,6 +84,10 @@
         to offer (legitimate interest).
       </li>
       <li>
+        To delete accounts that are no longer used, so we do not keep personal data longer than
+        needed (legitimate interest).
+      </li>
+      <li>
         To send reminders and welcome emails (legitimate interest or consent, where required).
       </li>
     </ul>
@@ -128,6 +133,13 @@
       One further exception is the free-trial hash described above. It is kept for 12 months, also
       after your account is deleted, and then deleted automatically. The trial start date is part of
       your account data and is deleted with the account.
+    </p>
+    <p>
+      We record when you last used Norskeord while signed in, to within about a day. If you have not
+      used your account for about 6 months, we may delete it and your saved learning progress. We
+      email you a warning at least 30 days before, and a second one shortly before the date. To keep
+      your account, open Norskeord while signed in. Accounts on Norskeord Plus are not deleted for
+      inactivity.
     </p>
     <p>
       Technical and usage data (such as IP address, browser information and pages visited) is kept

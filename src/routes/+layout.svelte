@@ -16,6 +16,7 @@
   import InAppBrowserBanner from './components/InAppBrowserBanner.svelte';
   import TrialBanner from '#lib/components/TrialBanner.svelte';
   import TrialEndedNotice from '#lib/components/TrialEndedNotice.svelte';
+  import RetentionNotice from '#lib/components/RetentionNotice.svelte';
   import OnboardingSlides from '#lib/components/OnboardingSlides.svelte';
   import Toast from '#lib/components/ui/Toast.svelte';
   import CelebrationOverlay from '#lib/components/CelebrationOverlay.svelte';
@@ -156,6 +157,7 @@
   {/if}
   <TrialBanner />
   <TrialEndedNotice />
+  <RetentionNotice />
 
   <!-- The border is the divider above the footer, so it goes where the footer is hidden (shell
        routes below md); the bottom bar has its own top border. -->
