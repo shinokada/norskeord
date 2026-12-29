@@ -8,6 +8,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import * as m from '#lib/paraglide/messages.js';
+  import { authStore } from '#lib/stores/auth.svelte.ts';
 
   const KEY = 'retention-notice-dismissed';
 
@@ -23,8 +24,12 @@
     ready = true;
   });
 
+  // Prerendered and edge-cached pages have no server user; authStore fills it in on the client.
   const visible = $derived(
-    ready && !dismissed && !!page.data.user && !page.url.pathname.startsWith('/privacy')
+    ready &&
+      !dismissed &&
+      !!(page.data.user ?? authStore.user) &&
+      !page.url.pathname.startsWith('/privacy')
   );
 
   function dismiss() {

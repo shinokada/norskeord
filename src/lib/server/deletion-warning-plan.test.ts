@@ -22,7 +22,7 @@ describe('planWarnings', () => {
   it('sends the first warning with 30 days notice, even to a long-inactive account', () => {
     const [warning] = planWarnings([account({ last_seen_at: daysAgo(400) })], now, 10);
     expect(warning.type).toBe('delete_warn_30');
-    expect(warning.deletionDate).toBe('2027-07-31');
+    expect(warning.deletionDate).toBe('2027-08-01');
   });
 
   it('skips accounts inactive for less than 150 days', () => {

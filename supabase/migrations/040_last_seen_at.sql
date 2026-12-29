@@ -10,7 +10,7 @@ alter table public.profiles
   add column if not exists last_seen_at timestamptz not null default now();
 
 comment on column public.profiles.last_seen_at is
-  'Last signed-in request, updated at most once a day. Used to find inactive accounts.';
+  'Last signed-in request. The app records it at most once a day per browser. Used to find inactive accounts.';
 
 create or replace function public.touch_last_seen()
 returns void
@@ -20,8 +20,7 @@ set search_path = ''
 as $$
   update public.profiles
   set last_seen_at = now()
-  where id = auth.uid()
-    and last_seen_at < now() - interval '1 day';
+  where id = auth.uid();
 $$;
 
 revoke execute on function public.touch_last_seen() from public, anon;

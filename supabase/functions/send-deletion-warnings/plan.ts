@@ -30,6 +30,12 @@ export interface Warning {
   deletionDate: string;
 }
 
+/** Rounded up to the next UTC day, so "on or after" never gives less notice than promised. */
+function deletionDay(now: Date, noticeDays: number): string {
+  const earliest = now.getTime() + noticeDays * DAY_MS;
+  return new Date(Math.ceil(earliest / DAY_MS) * DAY_MS).toISOString().slice(0, 10);
+}
+
 /** A warning sent before the user's last visit belongs to an earlier lapse. */
 function sentSinceLastVisit(sentAt: string | null, lastSeenAt: string): number | null {
   if (!sentAt) return null;
@@ -67,7 +73,7 @@ export function planWarnings(accounts: InactiveAccount[], now: Date, limit: numb
       email: account.email,
       type,
       lastSeenAt: account.last_seen_at,
-      deletionDate: new Date(now.getTime() + noticeDays * DAY_MS).toISOString().slice(0, 10)
+      deletionDate: deletionDay(now, noticeDays)
     });
   }
 

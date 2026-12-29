@@ -26,6 +26,8 @@ import { FIRST_WARNING_DAY, planWarnings, type InactiveAccount, type Warning } f
 
 const DEFAULT_EMAIL_DAILY_BUDGET = 60;
 const DEFAULT_LIFECYCLE_DAILY_CAP = 20;
+/** A claim still undelivered after this long belongs to a run that stopped. */
+const STALE_CLAIM_MS = 60 * 60 * 1000;
 
 function readCount(name: string, fallback: number): number {
   const n = Number.parseInt(Deno.env.get(name) ?? '', 10);
@@ -150,12 +152,23 @@ Deno.serve(async (req: Request) => {
 
   for (const warning of warnings) {
     // Rows from an earlier lapse would block the once-per-type unique index.
-    const { error: clearError } = await supabase
+    const { error: oldError } = await supabase
       .from('email_log')
       .delete()
       .eq('user_id', warning.userId)
       .in('email_type', ['delete_warn_30', 'delete_warn_7'])
       .lt('sent_at', warning.lastSeenAt);
+
+    // So would a claim from a run that stopped before the email was accepted.
+    const { error: staleError } = await supabase
+      .from('email_log')
+      .delete()
+      .eq('user_id', warning.userId)
+      .eq('email_type', warning.type)
+      .is('delivered_at', null)
+      .lt('sent_at', new Date(Date.now() - STALE_CLAIM_MS).toISOString());
+
+    const clearError = oldError ?? staleError;
 
     // Claim before sending, so overlapping runs cannot email anyone twice.
     const { data: claim, error: claimError } = clearError
@@ -192,12 +205,16 @@ Deno.serve(async (req: Request) => {
       break;
     }
 
-    const { error: sendError } = await resend.emails.send({
-      from: emailFrom,
-      to: warning.email,
-      subject: subject(warning),
-      html: buildEmail(warning, appUrl)
-    });
+    const { error: sendError } = await resend.emails.send(
+      {
+        from: emailFrom,
+        to: warning.email,
+        subject: subject(warning),
+        html: buildEmail(warning, appUrl)
+      },
+      // A retry with the same content is not sent twice while Resend still holds the key.
+      { idempotencyKey: `${warning.type}/${warning.userId}/${warning.deletionDate}` }
+    );
 
     if (sendError) {
       console.error(
@@ -208,6 +225,17 @@ Deno.serve(async (req: Request) => {
       failed++;
     } else {
       sent++;
+      const { error: markError } = await supabase
+        .from('email_log')
+        .update({ delivered_at: new Date().toISOString() })
+        .eq('id', claim.id);
+      if (markError) {
+        // The claim goes stale and the warning is sent again on a later run.
+        console.error(
+          `[deletion-warnings] sent but not marked, email_log row ${claim.id}:`,
+          markError.message
+        );
+      }
     }
 
     await new Promise((r) => setTimeout(r, 600));
