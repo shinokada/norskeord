@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  // Outlives a remount (e.g. a language change) even when the storage write fails.
+  let dismissedThisVisit = false;
+</script>
+
 <script lang="ts">
   /**
    * One-off notice about deleting inactive accounts (ai-docs/implementation/inactive-accounts.md).
@@ -17,9 +22,9 @@
 
   onMount(() => {
     try {
-      dismissed = localStorage.getItem(KEY) === '1';
+      dismissed = dismissedThisVisit || localStorage.getItem(KEY) === '1';
     } catch {
-      dismissed = false;
+      dismissed = dismissedThisVisit;
     }
     ready = true;
   });
@@ -34,6 +39,7 @@
 
   function dismiss() {
     dismissed = true;
+    dismissedThisVisit = true;
     try {
       localStorage.setItem(KEY, '1');
     } catch {

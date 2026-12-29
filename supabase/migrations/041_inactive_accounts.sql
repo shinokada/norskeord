@@ -33,11 +33,12 @@ as $$
   where p.last_seen_at <= now() - make_interval(days => p_min_days)
     and u.email is not null
     and not exists (
-      -- An expired trial keeps plan = 'plus', so it is not exempt.
+      -- Exempt: active, paused or retrying (past_due, can resume billing), or paid ahead.
+      -- Lapsed cancellations and expired trials keep plan = 'plus' but are not exempt.
       select 1 from public.subscriptions s
       where s.user_id = u.id
         and s.plan = 'plus'
-        and not (s.status = 'trial' and coalesce(s.valid_until <= now(), false))
+        and (s.status in ('active', 'past_due') or coalesce(s.valid_until > now(), false))
     );
 $$;
 
