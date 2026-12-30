@@ -1,5 +1,12 @@
 # norske-flashcard
 
+## 2.132.1
+
+### Patch Changes
+
+- - The retention notice is shown only to signed-in free accounts, not Plus accounts, and is hidden on privacy pages.
+    - The notice is displayed only before April 1, 2027. Existing dismissal behavior remains unchanged.
+
 ## 2.132.0
 
 ### Minor Changes
