@@ -54,7 +54,7 @@ begin
       or r.status_code >= 300
       or r.timed_out
       -- The send functions answer 200 even when some emails failed.
-      or r.content ~ '"failed":\s*[1-9]'
+      or r.content ~ '"(email_)?failed":\s*[1-9]'
     );
 
   if v_count = 0 and not p_test then
