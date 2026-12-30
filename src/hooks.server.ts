@@ -6,6 +6,7 @@ import { isCacheExcluded } from '#lib/server/edge-cache.ts';
 import { hasSupabaseSession } from '#lib/server/supabase-session.ts';
 import { deriveTrialFlags } from '#lib/trial.ts';
 import { legacyGrammarRedirect } from '#lib/grammar/legacy-redirects.ts';
+import { touchLastSeen } from '#lib/server/last-seen.ts';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { PUBLIC_SUPABASE_URL } from '$app/env/public';
 
@@ -137,6 +138,8 @@ const originalHandle: Handle = async ({ event, resolve }) => {
       const trial = deriveTrialFlags(data, event.locals.plan, true);
       event.locals.trialEndsAt = trial.trialEndsAt;
       event.locals.trialEligible = trial.trialEligible;
+
+      await touchLastSeen(supabase, event.cookies, user.id);
     } else {
       event.locals.plan = 'free';
       event.locals.trialEndsAt = null;

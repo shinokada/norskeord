@@ -243,8 +243,15 @@ Deno.serve(async (req: Request) => {
 
   // ── Env vars ────────────────────────────────────────────────────────────────
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const secretKeys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
-  const serviceKey = secretKeys['default'];
+  // Prefer the secret key named "default", then any other, then the legacy service role key.
+  const secretKeys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}') as Record<
+    string,
+    string
+  >;
+  const serviceKey =
+    secretKeys['default'] ??
+    Object.values(secretKeys)[0] ??
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   const vapidSubject = Deno.env.get('VAPID_SUBJECT');
   const vapidPublicKey = Deno.env.get('VAPID_PUBLIC_KEY');
   const vapidPrivateKey = Deno.env.get('VAPID_PRIVATE_KEY');
@@ -322,12 +329,11 @@ Deno.serve(async (req: Request) => {
       .eq('email_type', 'daily_reminder')
       .gte('sent_at', todayStart)
       .in('user_id', eligibleIds),
-    // Daily budget: every reminder sent today, including to users who have since
-    // opted out, so an opt-out never frees budget.
+    // Daily budget: every logged email sent today (reminders and deletion warnings),
+    // including to users who have since opted out, so an opt-out never frees budget.
     supabase
       .from('email_log')
       .select('id', { count: 'exact', head: true })
-      .eq('email_type', 'daily_reminder')
       .gte('sent_at', todayStart)
   ]);
 
@@ -550,7 +556,6 @@ Deno.serve(async (req: Request) => {
     const { count: totalNow, error: recountErr } = await supabase
       .from('email_log')
       .select('id', { count: 'exact', head: true })
-      .eq('email_type', 'daily_reminder')
       .gte('sent_at', todayStart);
 
     if (recountErr || totalNow === null || totalNow > emailBudget) {

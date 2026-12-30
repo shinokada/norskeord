@@ -28,7 +28,12 @@ function createLocaleStore() {
   }
 
   function init() {
-    const saved = localStorage.getItem('locale');
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('locale');
+    } catch {
+      return; /* storage blocked: keep the default locale */
+    }
     if (saved && Object.values(LANGUAGES).some((l) => l.code === saved)) {
       set(saved as Locale, { reload: false });
     }
