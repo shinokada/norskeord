@@ -55,6 +55,8 @@ begin
       or r.timed_out
       -- The send functions answer 200 even when some emails failed.
       or r.content ~ '"(email_)?failed":\s*[1-9]'
+      -- send-push-reminders skips every email, still with 200, if it cannot read email_log.
+      or r.content ~ '"email_log_readable":\s*false'
     );
 
   if v_count = 0 and not p_test then
@@ -82,6 +84,16 @@ end;
 $$;
 
 revoke execute on function public.alert_failed_jobs(boolean) from public, anon, authenticated, service_role;
+
+-- The send functions reply only after the last email, so give the calls time to finish.
+-- Otherwise a slow run is recorded as timed out and raises a false alert.
+select cron.alter_job(
+  job_id := jobid,
+  command := replace(command, 'body', 'timeout_milliseconds := 60000, body')
+)
+from cron.job
+where command like '%/functions/v1/send-%'
+  and command not like '%timeout_milliseconds%';
 
 -- cron.schedule with an existing name updates that job.
 select cron.schedule('alert-failed-jobs', '0 20 * * *', 'select public.alert_failed_jobs();');
