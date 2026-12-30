@@ -1,5 +1,15 @@
 # norske-flashcard
 
+## 2.131.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added a localized account-inactivity notice for signed-in users, with a link to the privacy policy.
+    - Accounts and saved learning progress may be deleted after about six months without signed-in use. Two advance email notices are sent; signing in and opening Norskeord keeps an account active. Plus accounts are excluded.
+  - **Documentation**
+    - Updated the privacy policy and FAQ with details about inactivity, advance notices, account retention, and the Plus-account exemption.
+
 ## 2.130.1
 
 ### Patch Changes
