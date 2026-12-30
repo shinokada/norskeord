@@ -23,6 +23,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { Resend } from 'npm:resend';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { FIRST_WARNING_DAY, planWarnings, type InactiveAccount, type Warning } from './plan.ts';
+import { readAll } from '../_shared/read-all.ts';
 
 const DEFAULT_EMAIL_DAILY_BUDGET = 60;
 const DEFAULT_LIFECYCLE_DAILY_CAP = 20;
@@ -120,7 +121,10 @@ Deno.serve(async (req: Request) => {
       .gte('sent_at', todayStart);
 
   const [accountsRes, countRes] = await Promise.all([
-    supabase.rpc('get_inactive_accounts', { p_min_days: FIRST_WARNING_DAY }),
+    readAll<InactiveAccount>((afterId, limit) => {
+      const query = supabase.rpc('get_inactive_accounts', { p_min_days: FIRST_WARNING_DAY });
+      return (afterId ? query.gt('id', afterId) : query).order('id').limit(limit);
+    }),
     countToday()
   ]);
 
@@ -133,7 +137,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Read failed' }, 500);
   }
 
-  const accounts = ((accountsRes.data ?? []) as InactiveAccount[]).filter((a) => !exempt.has(a.id));
+  const accounts = (accountsRes.data ?? []).filter((a) => !exempt.has(a.id));
   const limit = Math.min(cap, Math.max(0, budget - countRes.count));
   const warnings = planWarnings(accounts, new Date(), limit);
 
