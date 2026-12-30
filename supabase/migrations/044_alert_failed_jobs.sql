@@ -89,7 +89,7 @@ revoke execute on function public.alert_failed_jobs(boolean) from public, anon, 
 -- Otherwise a slow run is recorded as timed out and raises a false alert.
 select cron.alter_job(
   job_id := jobid,
-  command := replace(command, 'body', 'timeout_milliseconds := 60000, body')
+  command := regexp_replace(command, '(\mbody\s*:=)', 'timeout_milliseconds := 60000, \1')
 )
 from cron.job
 where command like '%/functions/v1/send-%'
