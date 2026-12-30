@@ -18,6 +18,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { DELETE_AFTER_DAYS, canDelete, type InactiveAccount } from './plan.ts';
+import { readAll } from '../_shared/read-all.ts';
 
 const DEFAULT_DELETE_CAP = 10;
 
@@ -62,17 +63,18 @@ Deno.serve(async (req: Request) => {
 
   // Returns null when the read fails, so nothing is deleted on bad data.
   const eligible = async (): Promise<InactiveAccount[] | null> => {
-    const { data, error } = await supabase.rpc('get_inactive_accounts', {
-      p_min_days: DELETE_AFTER_DAYS
-    });
+    const { data, error } = await readAll<InactiveAccount>((from, to) =>
+      supabase
+        .rpc('get_inactive_accounts', { p_min_days: DELETE_AFTER_DAYS })
+        .order('id')
+        .range(from, to)
+    );
     if (error) {
       console.error('[delete-inactive] read failed:', error.message);
       return null;
     }
     const now = new Date();
-    return ((data ?? []) as InactiveAccount[]).filter(
-      (a) => !exempt.has(a.id) && canDelete(a, now)
-    );
+    return (data ?? []).filter((a) => !exempt.has(a.id) && canDelete(a, now));
   };
 
   const accounts = await eligible();
