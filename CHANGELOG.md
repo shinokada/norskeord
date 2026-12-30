@@ -1,5 +1,18 @@
 # norske-flashcard
 
+## 2.132.0
+
+### Minor Changes
+
+- - **New Features**
+    - Added automated cleanup for accounts inactive for at least 180 days, after both warnings have been sent and their stated dates have passed.
+    - Accounts with active or qualifying paid subscriptions are excluded from cleanup.
+    - Cleanup previews eligible accounts by default; deletion batches are limited.
+  - **Bug Fixes**
+    - Improved processing of large account lists so all pages are considered and incomplete results aren’t used after a fetch error.
+  - **Tests**
+    - Added coverage for account eligibility, warning timing, inactivity periods, and unreadable dates.
+
 ## 2.131.0
 
 ### Minor Changes
