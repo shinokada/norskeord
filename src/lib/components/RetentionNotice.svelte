@@ -7,8 +7,8 @@
   /**
    * One-off notice about deleting inactive accounts (ai-docs/implementation/inactive-accounts.md).
    * The privacy policy says significant changes are announced by email or on the site.
-   * Shown to signed-in users until dismissed. Renders after mount only, because the dismissal
-   * lives in the browser.
+   * Shown to signed-in free users until dismissed or SHOW_UNTIL. Renders after mount only, because
+   * the dismissal lives in the browser.
    */
   import { onMount } from 'svelte';
   import { page } from '$app/state';
@@ -16,6 +16,8 @@
   import { authStore } from '#lib/stores/auth.svelte.ts';
 
   const KEY = 'retention-notice-dismissed';
+  /** The announcement ends here; the rule stays in the privacy policy and FAQ. */
+  const SHOW_UNTIL = Date.parse('2027-04-01T00:00:00Z');
 
   let ready = $state(false);
   let dismissed = $state(false);
@@ -26,15 +28,19 @@
     } catch {
       dismissed = dismissedThisVisit;
     }
-    ready = true;
+    ready = Date.now() < SHOW_UNTIL;
   });
 
   // Prerendered and edge-cached pages have no server user; authStore fills it in on the client.
+  // Plus accounts are not deleted for inactivity, so they do not see the notice.
+  const isFreeUser = $derived(
+    page.data.user
+      ? page.data.plan !== 'plus'
+      : authStore.initialized && !!authStore.user && !authStore.isPlus
+  );
+
   const visible = $derived(
-    ready &&
-      !dismissed &&
-      !!(page.data.user ?? authStore.user) &&
-      !page.url.pathname.startsWith('/privacy')
+    ready && !dismissed && isFreeUser && !page.url.pathname.startsWith('/privacy')
   );
 
   function dismiss() {
