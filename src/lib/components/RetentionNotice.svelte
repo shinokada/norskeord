@@ -28,7 +28,7 @@
     } catch {
       dismissed = dismissedThisVisit;
     }
-    ready = Date.now() < SHOW_UNTIL;
+    ready = true;
   });
 
   // Prerendered and edge-cached pages have no server user; authStore fills it in on the client.
@@ -39,8 +39,13 @@
       : authStore.initialized && !!authStore.user && !authStore.isPlus
   );
 
+  // The date is checked here, not only at mount, so it applies on the next navigation.
   const visible = $derived(
-    ready && !dismissed && isFreeUser && !page.url.pathname.startsWith('/privacy')
+    ready &&
+      !dismissed &&
+      isFreeUser &&
+      !page.url.pathname.startsWith('/privacy') &&
+      Date.now() < SHOW_UNTIL
   );
 
   function dismiss() {
