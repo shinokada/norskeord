@@ -63,12 +63,10 @@ Deno.serve(async (req: Request) => {
 
   // Returns null when the read fails, so nothing is deleted on bad data.
   const eligible = async (): Promise<InactiveAccount[] | null> => {
-    const { data, error } = await readAll<InactiveAccount>((from, to) =>
-      supabase
-        .rpc('get_inactive_accounts', { p_min_days: DELETE_AFTER_DAYS })
-        .order('id')
-        .range(from, to)
-    );
+    const { data, error } = await readAll<InactiveAccount>((afterId, limit) => {
+      const query = supabase.rpc('get_inactive_accounts', { p_min_days: DELETE_AFTER_DAYS });
+      return (afterId ? query.gt('id', afterId) : query).order('id').limit(limit);
+    });
     if (error) {
       console.error('[delete-inactive] read failed:', error.message);
       return null;

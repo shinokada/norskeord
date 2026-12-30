@@ -121,12 +121,10 @@ Deno.serve(async (req: Request) => {
       .gte('sent_at', todayStart);
 
   const [accountsRes, countRes] = await Promise.all([
-    readAll<InactiveAccount>((from, to) =>
-      supabase
-        .rpc('get_inactive_accounts', { p_min_days: FIRST_WARNING_DAY })
-        .order('id')
-        .range(from, to)
-    ),
+    readAll<InactiveAccount>((afterId, limit) => {
+      const query = supabase.rpc('get_inactive_accounts', { p_min_days: FIRST_WARNING_DAY });
+      return (afterId ? query.gt('id', afterId) : query).order('id').limit(limit);
+    }),
     countToday()
   ]);
 
