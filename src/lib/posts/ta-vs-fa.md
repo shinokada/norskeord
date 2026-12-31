@@ -3,9 +3,8 @@ title: 'Ta vs Få — Ta førerkort eller få førerkort?'
 description: 'Ta brukes når du selv gjennomfører noe, som i ta eksamen. Få brukes når noe kommer til deg, som i få en gave. Lær forskjellen med førerkort, eksamen og jobb.'
 slug: ta-vs-fa
 cefr: [A1, A2]
-type: guide
-publishedAt: 2027-01-08
-updatedAt: 2027-01-08
+publishedAt: 2027-01-15
+updatedAt: 2027-01-15
 tags: [verbs, vocabulary]
 decks:
   - level: a1

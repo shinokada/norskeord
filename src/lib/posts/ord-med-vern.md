@@ -3,9 +3,8 @@ title: 'Ord med -vern — sammensetninger for beskyttelse og sikring'
 description: '-vern er et vanlig norsk sammensetningsledd som betyr beskyttelse eller sikring. Miljøvern, personvern, barnevern og smittevern er blant de vanligste. Lær mønsteret og forskjellen fra beskyttelse.'
 slug: ord-med-vern
 cefr: [B1, B2]
-type: guide
-publishedAt: 2027-01-13
-updatedAt: 2027-01-13
+publishedAt: 2027-01-22
+updatedAt: 2027-01-22
 tags: [nouns, vocabulary, word-formation]
 decks:
   - level: b1

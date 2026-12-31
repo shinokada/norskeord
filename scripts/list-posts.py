@@ -5,6 +5,7 @@ List blog posts sorted by publishedAt date.
 Usage (from the project root):
     python scripts/list-posts.py
     python scripts/list-posts.py --all      # include future/undated posts too
+    python scripts/list-posts.py --write    # rebuild the table in draft/posts/_post-dates.md
 """
 
 import argparse
@@ -13,6 +14,7 @@ from datetime import date
 from pathlib import Path
 
 POSTS_DIR = Path(__file__).parent.parent / "src" / "lib" / "posts"
+DATES_FILE = Path(__file__).parent.parent / "draft" / "posts" / "_post-dates.md"
 TODAY = date.today()
 
 RESET  = "\033[0m"
@@ -53,13 +55,65 @@ def status(published_at_str: str | None) -> tuple[str, str]:
     return "live    ", GREEN        # published
 
 
+def write_dates_file() -> None:
+    """Rebuild the table in _post-dates.md, keeping the surrounding text."""
+    lines = DATES_FILE.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, l in enumerate(lines) if re.match(r"^\|\s*slug\s*\|", l)), None)
+    if start is None:
+        raise SystemExit(f"No table with a 'slug' column in {DATES_FILE}")
+    end = start
+    while end < len(lines) and lines[end].startswith("|"):
+        end += 1
+
+    # Existing rows, skipping the header and separator lines
+    old = [[c.strip() for c in l.strip("|").split("|")] for l in lines[start + 2:end]]
+
+    rows = []
+    for md in sorted(POSTS_DIR.glob("*.md")):
+        fm = parse_frontmatter(md)
+        try:
+            d = date.fromisoformat(fm.get("publishedAt", ""))
+        except ValueError:
+            print(f"Skipped (no valid publishedAt): {md.name}")
+            continue
+        status_text = "scheduled" if d > TODAY else "live"
+        rows.append((fm.get("slug", md.stem), d.isoformat(), status_text))
+
+    # Keep "-" placeholder rows unless a post now has that date
+    taken = {r[1] for r in rows}
+    rows += [("-", r[1], r[2]) for r in old if r[0] == "-" and r[1] not in taken]
+    rows.sort(key=lambda r: r[1], reverse=True)
+
+    header = ("slug", "Published", "Status")
+    widths = [max(len(r[i]) for r in [header, *rows]) for i in range(3)]
+
+    def fmt(row) -> str:
+        return "| " + " | ".join(c.ljust(w) for c, w in zip(row, widths)) + " |"
+
+    lines[start:end] = [fmt(header), fmt(["-" * w for w in widths]), *map(fmt, rows)]
+    DATES_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    dropped = {r[0] for r in old} - {r[0] for r in rows} - {"-"}
+    if dropped:
+        print(f"Removed (no post with this slug): {', '.join(sorted(dropped))}")
+    print(f"Wrote {len(rows)} rows to {DATES_FILE}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="List posts by publishedAt date.")
     parser.add_argument(
         "--all", action="store_true",
         help="Include posts with no date or a future date (drafts/scheduled)"
     )
+    parser.add_argument(
+        "--write", action="store_true",
+        help="Rebuild the table in draft/posts/_post-dates.md"
+    )
     args = parser.parse_args()
+
+    if args.write:
+        write_dates_file()
+        return
 
     posts = []
     for md in sorted(POSTS_DIR.glob("*.md")):

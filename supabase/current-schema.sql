@@ -74,6 +74,7 @@ CREATE TABLE public.profiles (
   grammar_limit integer DEFAULT 20 CHECK (grammar_limit IS NULL OR (grammar_limit = ANY (ARRAY[10, 20, 30, 50]))),
   last_streak_milestone integer NOT NULL DEFAULT 0 CHECK (last_streak_milestone >= 0),
   last_plus_milestone integer NOT NULL DEFAULT 0 CHECK (last_plus_milestone >= 0),
+  last_seen_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT profiles_pkey PRIMARY KEY (id),
   CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
 );
@@ -122,6 +123,7 @@ CREATE TABLE public.email_log (
   user_id uuid NOT NULL,
   email_type text NOT NULL,
   sent_at timestamp with time zone NOT NULL DEFAULT now(),
+  delivered_at timestamp with time zone,
   CONSTRAINT email_log_pkey PRIMARY KEY (id),
   CONSTRAINT email_log_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
 );

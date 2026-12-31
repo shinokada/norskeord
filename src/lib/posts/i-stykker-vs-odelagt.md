@@ -3,8 +3,8 @@ title: 'I stykker vs Ødelagt — To måter å si at noe er ødelagt'
 description: 'I stykker er et fast, ubøyelig uttrykk som brukes med være og gå, om ting som er knust, revet eller slutter å fungere. Ødelagt er et bøyelig adjektiv som også dekker overført betydning, som en ødelagt kveld.'
 slug: i-stykker-vs-odelagt
 cefr: A2
-publishedAt: 2027-01-22
-updatedAt: 2027-01-22
+publishedAt: 2027-02-10
+updatedAt: 2027-02-10
 tags: [adjectives, vocabulary]
 decks:
   - level: a2

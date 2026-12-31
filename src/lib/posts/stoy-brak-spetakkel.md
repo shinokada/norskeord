@@ -3,7 +3,7 @@ title: 'Støy vs Bråk vs Spetakkel — Tre nyanser av lyd og uro'
 description: 'Støy, bråk og spetakkel betyr alle uønsket lyd, men styrken øker for hvert ord — fra nøytral støy til vilt spetakkel.'
 slug: stoy-brak-spetakkel
 cefr: C
-publishedAt: 2027-02-12
+publishedAt: 2027-03-24
 tags: [nouns, vocabulary, comparison]
 decks:
   - level: c

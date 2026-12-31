@@ -3,7 +3,6 @@ title: 'Fortelle vs Snakke vs Tale vs Si — Verb for å snakke'
 description: 'Snakke er å prate, fortelle er å dele innhold, si er å gjengi ord, og tale er formelt. Lær forskjellen mellom de fire verbene, og hvorfor «si meg hva klokken er» er riktig, men «fortelle meg» ikke er det.'
 slug: fortelle-snakke-tale-si
 cefr: [A2, B1]
-type: guide
 publishedAt: 2026-10-28
 updatedAt: 2026-10-28
 tags: [verbs, vocabulary]

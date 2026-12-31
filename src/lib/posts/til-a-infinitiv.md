@@ -3,8 +3,8 @@ title: 'Til å + infinitiv — når trenger du «til» foran å + verb?'
 description: '«Til» hører med i faste uttrykk som «ha tid til å», «ha lyst til å» og «være flink til å». Verb og adjektiver som «prøve å» og «vanskelig å» tar infinitiv uten «til». Lær forskjellen med eksempler.'
 slug: til-a-infinitiv
 cefr: B1
-publishedAt: 2027-02-10
-updatedAt: 2027-02-10
+publishedAt: 2027-03-17
+updatedAt: 2027-03-17
 tags: [grammar]
 decks:
   - level: b1

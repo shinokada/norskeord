@@ -3,7 +3,7 @@ title: 'Ved vs På — nær noe eller på en overflate'
 description: 'Ved betyr «ved siden av» eller «i nærheten av». På beskriver en overflate eller et sted/en aktivitet. Fisken ligger på disken, men du kjøper den ved ferskvaredisken.'
 slug: ved-vs-pa
 cefr: A2
-publishedAt: 2027-01-20
+publishedAt: 2027-02-03
 updatedAt: 2026-09-12
 tags: [grammar, prepositions, vocabulary]
 decks:

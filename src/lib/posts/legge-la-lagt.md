@@ -3,8 +3,8 @@ title: 'Legge-verb — planlegge, pålegge, nedlegge (-legge → -la → -lagt)'
 description: 'Mange norske verb ender på -legge: planlegge, pålegge, nedlegge, fastlegge. I preteritum blir -legge til -la, og i perfektum til -lagt.'
 slug: legge-la-lagt
 cefr: B1
-publishedAt: 2027-01-27
-updatedAt: 2027-01-27
+publishedAt: 2027-02-17
+updatedAt: 2027-02-17
 tags: [verbs, grammar]
 decks:
   - level: b1

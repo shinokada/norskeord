@@ -3,8 +3,8 @@ title: 'By vs Tettsted — hva er egentlig forskjellen?'
 description: 'Tettsted er SSBs statistiske begrep for tett bebyggelse, uavhengig av størrelse. By er en betegnelse kommunene selv kan vedta. De to overlapper, men er ikke det samme.'
 slug: by-vs-tettsted
 cefr: A2
-publishedAt: 2027-02-19
-updatedAt: 2027-02-19
+publishedAt: 2027-04-07
+updatedAt: 2027-04-07
 tags: [nouns, vocabulary]
 ---
 

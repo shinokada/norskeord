@@ -3,8 +3,8 @@ title: 'Synes synd på vs være lei for vs det er synd — tre måter å vise me
 description: 'Synes synd på retter medfølelsen mot en person. Være lei for og det er synd retter seg mot en hendelse. Lær forskjellen, og unngå å blande dem med lei av.'
 slug: lei-vs-synd
 cefr: B1
-publishedAt: 2027-01-29
-updatedAt: 2027-01-29
+publishedAt: 2027-02-24
+updatedAt: 2027-02-24
 tags: [expressions, vocabulary]
 decks:
   - level: b1
