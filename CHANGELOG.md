@@ -1,5 +1,16 @@
 # norske-flashcard
 
+## 2.132.2
+
+### Patch Changes
+
+- - **Bug Fixes**
+    - Blog search results now show each post only once, even when it matches multiple reading levels.
+
+  - **Content Updates**
+    - Updated publication and revision dates across several articles, keeping the displayed article timeline current.
+    - Adjusted article dates to reflect their revised publication order, so readers can more easily follow when content was published.
+
 ## 2.132.1
 
 ### Patch Changes
