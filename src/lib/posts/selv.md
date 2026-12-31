@@ -3,8 +3,8 @@ title: 'Selv — meg selv, selv om og selv i (even)'
 description: 'Selv har tre hovedbetydninger: forsterkende pronomen (meg selv), subjunksjon i selv om (although) og forsterker foran preposisjonsuttrykk som selv i (even in). Her er forskjellen med eksempler.'
 slug: selv
 cefr: B1
-publishedAt: 2027-02-17
-updatedAt: 2027-02-17
+publishedAt: 2027-03-31
+updatedAt: 2027-03-31
 tags: [pronouns, conjunctions, vocabulary]
 decks:
   - level: b1

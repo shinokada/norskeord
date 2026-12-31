@@ -3,9 +3,8 @@ title: 'Ord på -vis — vanligvis, gradvis, henholdsvis og flere'
 description: '-vis er en produktiv endelse som danner adverb av adjektiv (vanligvis, heldigvis) og av substantiv (parvis, trinnvis, delvis). Lær mønstrene, henholdsvis, og noen unaturlige former å unngå.'
 slug: visord
 cefr: [A2, B1, B2]
-type: guide
-publishedAt: 2027-01-15
-updatedAt: 2027-01-15
+publishedAt: 2027-01-29
+updatedAt: 2027-01-29
 tags: [adverbs, vocabulary, word-formation]
 decks:
   - level: a2

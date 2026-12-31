@@ -3,7 +3,6 @@ title: 'I, På, og Om — Tidspreposisjoner (del 2)'
 description: 'En grundig gjennomgang av tidspreposisjonene i, på og om på norsk. Vi ser på vaner vs. enkelthendelser, varighet, fremtid med «om X tid», og forskjellen mellom i kveld og på kvelden.'
 slug: tidspreposisjoner-2
 cefr: [A2, B1]
-type: guide
 publishedAt: 2026-10-30
 updatedAt: 2026-10-30
 tags: [grammar]

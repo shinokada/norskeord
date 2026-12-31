@@ -79,7 +79,8 @@
   const PAGE_SIZE = 8;
   let visibleCount = $state(PAGE_SIZE);
 
-  const allFilteredPosts = $derived(grouped.flatMap((g) => g.posts));
+  // A post with several levels appears in several groups, so de-duplicate.
+  const allFilteredPosts = $derived([...new Set(grouped.flatMap((g) => g.posts))]);
   // "Guide" topic pill: show only guides matching the search term — but only
   // when no level is also selected, since guides don't belong to a single CEFR
   // level and shouldn't survive a level filter. Otherwise, any other level/tag

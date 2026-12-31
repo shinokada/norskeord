@@ -3,8 +3,8 @@ title: 'Oppføre seg vs opptre vs arte seg — tre verb som ofte forveksles'
 description: 'Oppføre seg handler om hvordan en person oppfører seg. Opptre handler om å handle i en bestemt situasjon, eller å vise seg foran et publikum. Arte seg handler om hvordan noe utvikler seg. Lær forskjellen med eksempler.'
 slug: oppfore-vs-opptre
 cefr: B1
-publishedAt: 2027-02-05
-updatedAt: 2027-02-05
+publishedAt: 2027-03-10
+updatedAt: 2027-03-10
 tags: [verbs, vocabulary]
 decks:
   - level: b1

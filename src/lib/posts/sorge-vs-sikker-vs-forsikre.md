@@ -3,8 +3,8 @@ title: 'Sørge for vs være sikker på vs forsikre seg om — tre uttrykk for an
 description: 'Sørge for handler om å ta ansvar for at noe skjer. Være sikker på handler om hva du vet eller tror. Forsikre seg om handler om å sjekke noe for å bli sikker. Lær forskjellen med eksempler og unngå vanlige feil.'
 slug: sorge-vs-sikker-vs-forsikre
 cefr: B1
-publishedAt: 2027-02-03
-updatedAt: 2027-02-03
+publishedAt: 2027-03-03
+updatedAt: 2027-03-03
 tags: [verbs, expressions]
 decks:
   - level: b1

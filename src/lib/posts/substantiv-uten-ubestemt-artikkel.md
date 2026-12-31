@@ -3,7 +3,6 @@ title: 'Substantiv uten ubestemt artikkel — Når du dropper «en» og «et»'
 description: 'På norsk utelater man noen ganger den ubestemte artikkelen – ved yrker, nasjonaliteter, roller og ikke-tellelige substantiv. Lær når du skal droppe «en/et», og når du må ha den med.'
 slug: substantiv-uten-ubestemt-artikkel
 cefr: [B1, B2]
-type: guide
 publishedAt: 2026-11-04
 updatedAt: 2026-11-04
 tags: [grammar, nouns]

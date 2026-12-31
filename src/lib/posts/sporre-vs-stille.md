@@ -3,7 +3,7 @@ title: 'Spørre vs Stille — To måter å stille et spørsmål'
 description: 'Spørre tar en person (spørre ham) eller et tema (spørre om hjelp). Stille brukes med «et spørsmål». «Ask a question» blir «stille et spørsmål», ikke «spørre et spørsmål».'
 slug: sporre-vs-stille
 cefr: A2
-publishedAt: 2027-01-06
+publishedAt: 2027-01-08
 updatedAt: 2026-09-12
 tags: [verbs, vocabulary]
 decks:
