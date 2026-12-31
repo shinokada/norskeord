@@ -2,25 +2,39 @@ You are able to use the Svelte MCP server, where you have access to comprehensiv
 
 ## Blog post tags — canonical taxonomy
 
-All posts in `src/lib/posts/` must use **only** the following 9 tags in their frontmatter.
-Do not invent new tags. Pick the 1–2 that best fit.
+All posts in `src/lib/posts/` must use **only** tags from `CANONICAL_TAGS` in
+`src/lib/admin/blogUtils.ts`, which is the source of truth. Usually pick 2 tags; 3 is fine when
+each one is accurate. If a needed tag does not exist, add it to `CANONICAL_TAGS` (and its test)
+and to this table.
 
-| Tag             | Use for                                                         |
-| --------------- | --------------------------------------------------------------- |
-| `adjectives`    | posts about adjective meaning, choice, or nuance                |
-| `adverbs`       | posts about adverb meaning, choice, or nuance                   |
-| `verbs`         | verb meaning, modal verbs, verb conjugation                     |
-| `nouns`         | nouns, professions, compound words, gender                      |
-| `grammar`       | word order, sentence structure, negation, prepositions, clauses |
-| `vocabulary`    | word choice, near-synonyms, nuance between words                |
-| `expressions`   | phrases, idioms, fixed expressions, colloquialisms              |
-| `pronunciation` | spoken vs written register, sounds, rhythm                      |
-| `study-tips`    | learning strategy, app usage guides                             |
+| Tag                  | Use for                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| `adjectives`         | posts about adjective meaning, choice, or nuance                |
+| `adverbs`            | posts about adverb meaning, choice, or nuance                   |
+| `verbs`              | verb meaning, modal verbs, verb conjugation                     |
+| `nouns`              | nouns, professions, compound words, gender                      |
+| `grammar`            | word order, sentence structure, negation, prepositions, clauses |
+| `vocabulary`         | word choice, near-synonyms, nuance between words                |
+| `expressions`        | phrases, idioms, fixed expressions, colloquialisms              |
+| `pronunciation`      | spoken vs written register, sounds, rhythm                      |
+| `study-tips`         | learning strategy, app usage guides                             |
+| `prepositions`       | preposition choice and use                                      |
+| `word-order`         | placement of words, for example the V2 rule                     |
+| `sentence-structure` | how clauses and sentences are built                             |
+| `conjunctions`       | conjunctions and subjunctions                                   |
+| `spelling`           | spelling and written forms                                      |
+| `comparison`         | posts that compare similar words or forms                       |
+| `word-formation`     | prefixes, suffixes, compound words                              |
+| `modal-verbs`        | modal verbs                                                     |
+| `phrases`            | useful phrases                                                  |
+| `questions`          | questions and question words                                    |
+| `pronouns`           | pronoun meaning and use                                         |
+| `muntlig`            | spoken Norwegian                                                |
+| `culture`            | Norwegian culture and society                                   |
 
 **Notes:**
 
-- `comparison` is NOT a tag — almost every post is a comparison, so it adds no value
-- `professions`, `word-order`, `sentence-structure` are NOT tags — use `nouns` and `grammar` instead
+- `professions` is NOT a tag — use `nouns`
 - Guide posts (`type: guide`) typically use `study-tips`
 - Most word-pair posts need just 2 tags: the part-of-speech tag + `vocabulary`
 
