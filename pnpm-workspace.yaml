@@ -32,3 +32,5 @@ minimumReleaseAgeExclude:
   - '@lix-js/sdk-linux-x64@0.12.0'
   - '@lix-js/sdk-win32-x64@0.12.0'
   - '@lix-js/sdk@0.12.0'
+  - runes-meta-tags@0.6.0
+  - runes-webkit@0.13.0
