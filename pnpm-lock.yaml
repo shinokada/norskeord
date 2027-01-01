@@ -192,8 +192,8 @@ importers:
         specifier: ^2.121.0
         version: 2.121.0
       resend:
-        specifier: ^6.51.2
-        version: 6.51.2
+        specifier: ^6.51.3
+        version: 6.51.3
       svelte-confetti:
         specifier: ^2.3.2
         version: 2.3.2(svelte@5.64.0(@typescript-eslint/types@8.79.0))
@@ -211,8 +211,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
       '@inlang/paraglide-js':
-        specifier: ^3.5.1
-        version: 3.5.1(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))
+        specifier: ^3.5.2
+        version: 3.5.2(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -262,8 +262,8 @@ importers:
         specifier: ^10.2.0
         version: 10.2.0(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-svelte:
-        specifier: ^3.24.1
-        version: 3.24.1(eslint@10.17.0(jiti@2.7.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
+        specifier: ^3.25.0
+        version: 3.25.0(eslint@10.17.0(jiti@2.7.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       flowbite:
         specifier: ^4.0.2
         version: 4.0.2
@@ -762,8 +762,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@inlang/paraglide-js@3.5.1':
-    resolution: {integrity: sha512-zm5ybmb7LFY1K/6LwP4ePJ0BX0zrNH7+xqT4pv+Qsw1KE/IrMKoqLXl8K9YN3qQunD+wRXM+08nAWDjHfQ7ozw==}
+  '@inlang/paraglide-js@3.5.2':
+    resolution: {integrity: sha512-3byKao7SbVQbeukm+Hozufe1JbVsalyUlBvoCJ356MlPrZgVSbGa/8NVhLS2DPu0kQ9v8yks3OmRejJw+YFPaw==}
     hasBin: true
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -1779,8 +1779,8 @@ packages:
     peerDependencies:
       eslint: '>=7.0.0'
 
-  eslint-plugin-svelte@3.24.1:
-    resolution: {integrity: sha512-XYzp318u8UkDH4ZdRkdSomOYnwMTeJP2Zw9u6DuBj3mViFZD8zS+mhfTYq34plm3SH9eF7ZaiYJfQYq2xMhPHg==}
+  eslint-plugin-svelte@3.25.0:
+    resolution: {integrity: sha512-SEhyy93EdghZz+Xdx1q5W8l2aa7W/ibPw3vYK/BO2yxQTrPg+f/U0hA2u1EFEZBexl76IuXrq0HNRmTjANCx+g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.1 || ^9.0.0 || ^10.0.0
@@ -2503,8 +2503,8 @@ packages:
     resolution: {integrity: sha512-6tDA8g98We0zd0GvVeMT9arEOnTw9qM03L9cJXaCjrip1OO764RDBLBfrB4cwzNGDj5OA5ioymC9GkizgWJDUg==}
     engines: {node: '>=8'}
 
-  resend@6.51.2:
-    resolution: {integrity: sha512-SG+QU7OrPSetQ+4IdL37cfn9wKC9XZeZvudV7cAcBopzZEvG1d/1lOigvcTyPuRROY4o7fqrXssi778D1+eu/w==}
+  resend@6.51.3:
+    resolution: {integrity: sha512-ct1Mn5Ze8I8fVi0QM06gpMmGl3QC00XtPDvrqtmxOJaJ0ezZwVR/a/aF+rVA9KejsXnvE/4YtazW1K9A8FHSIA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -3309,7 +3309,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@inlang/paraglide-js@3.5.1(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))':
+  '@inlang/paraglide-js@3.5.2(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)(vite@8.4.6(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))':
     dependencies:
       '@inlang/recommend-sherlock': 0.2.2
       '@inlang/sdk': 4.3.2
@@ -4243,7 +4243,7 @@ snapshots:
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)
 
-  eslint-plugin-svelte@3.24.1(eslint@10.17.0(jiti@2.7.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
+  eslint-plugin-svelte@3.25.0(eslint@10.17.0(jiti@2.7.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -4912,7 +4912,7 @@ snapshots:
       indent-string: 4.0.0
       strip-indent: 3.0.0
 
-  resend@6.51.2:
+  resend@6.51.3:
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
